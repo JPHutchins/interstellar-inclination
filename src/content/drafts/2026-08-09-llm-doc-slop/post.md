@@ -1,0 +1,154 @@
+---
+title: "LLM Doc-slop: the Dangers of Specifications, Documentation, and Code Comments"
+author: JP Hutchins
+date: 2026-08-09
+tags: [oss, ai, llm, rant, "functional programming"]
+preview: "Specification-driven development, documentation, and verbose code comments, are an existential threat to software."
+---
+
+<style>
+	.quote-mark {
+		float: left;
+		font-family: Georgia, serif;
+		font-size: 4rem;
+		line-height: 1;
+		margin: -0.4em 0.2em -0.3em 0;
+		opacity: 0.6;
+	}
+
+	.quote img {
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+	}
+</style>
+
+I'd love to take more time with this and develop a more nuanced take, backed up with industry statistics, token-consumption benchmarks, and attempt to tease out some notion of "outcomes" -- and perhaps I will, someday -- but I am feeling like the problem of __excess prose within code-bases__ is metastasizing so quickly that I should at least get this _rant_ published.
+
+## The Single Source of Truth
+
+<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">Humans are the architects and maintainers regardless of how much code is written by an LLM.</span>
+
+Software development has a principle that some (TODO: joke citation "me") hold sacred: the "**S**ingle **S**ource **O**f **T**ruth" principle, usually abbreviated to "SSOT". SSOT is the philosophy that expands _The Pragmatic Programmer's_ (TODO: citation) "**D**on't **R**epeat **Y**ourself" ("DRY") beyond the code and into the documentation and other long-lived assets like databases or other records.
+
+Applied with an engineer's intuition, these principles result in more maintainable software. As time goes on, custody may shift hands multiple times, and the SSOT makes transferring and rebuilding _context_ for the code base easier. Here are some mundane examples from an engineer's day-to-day:
+
+> **Functions**
+> 
+> A function is updated and yields consistent behavior throughout the system (or fails loudly at compile-or-test time).
+> 
+> The opposite: _a function is updated and the behavior is only applied to a few locations because another function duplicated its behavior and the maintainer didn't see it._
+
+> **Documentation**
+>
+>API docs are generated as build artifacts so that drift between concrete type-schemas, their comment lines, and the documentation is _impossible_.
+>
+>The opposite: _a maintainer doesn't find the correct location(s!?!) of the API docs and leaves it to the users to find the inconsistencies._
+
+> **Types (AKA data)**
+> 
+>A type is updated and results in errors across the code base signaling all the places that this change needs to be accounted for.
+>
+> The opposite: _the type is narrowly scoped and loosely-coupled (or type-erased) so that the maintainer doesn't realize that more changes were needed until bug reports start coming in._
+
+SSOT is the principle that makes humans capable of having useful context for the code base in which they are working -- the architecture, the design, and the implementation. So, do LLMs benefit the same for their own context? It does not matter: humans are the _architects and maintainers_ of these code bases regardless of how much of the _implementation_ was written by an LLM.
+
+## This is a New Problem
+
+<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">An existential risk to computer programs and systems that rely on them</span>
+
+I know there were some folks "vibe-coding" or doing AI-assisted development for years, but I think that my experience is shared with others to some extent: I found LLM-generated code completely unusable until the release of Anthropic's Claude Code Opus 4.5 on November 24th, 2025 (TODO: citation to the release announcement). Prior to this, I had been using various agents and harnesses primarily as a rubber-duck (citation), research aid, code-completer (GH Copilot), and syntax- or api-lookup machine. Sometimes I might give it a sandbox to experiment in and bring back its kills (TODO improve cat metaphor) but I was always reading and applying the changes myself.
+
+### December 2025
+
+The industry response to Opus 4.5 was rapid, and this was not a collective hallucination: agents could ship _good_ code. Enjoy some selected (over)reactions from within a _month_ of Opus 4.5's release.
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>A few software engineers at some of the best tech cos told me this week "My entire job these days is prompting Cursor or Claude Code with Opus 4.5 to do what I need and sanity checking it."
+>
+> We've crossed some intangible threshold of AI generalizing to "most" software.
+> <cite>Deedy ([X, 2025-12-14](https://x.com/deedydas/status/2000472514854825985))</cite>
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>I've never felt this much behind as a programmer. The profession is being dramatically refactored as the bits contributed by the programmer are increasingly sparse and between. I have a sense that I could be 10X more powerful if I just properly string together what has become available over the last ~year and a failure to claim the boost feels decidedly like skill issue. There's a new programmable layer of abstraction to master (in addition to the usual layers below) involving agents, subagents, their prompts, contexts, memory, modes, permissions, tools, plugins, skills, hooks, MCP, LSP, slash commands, workflows, IDE integrations, and a need to build an all-encompassing mental model for strengths and pitfalls of fundamentally stochastic, fallible, unintelligible and changing entities suddenly intermingled with what used to be good old fashioned engineering. Clearly some powerful alien tool was handed around except it comes with no manual and everyone has to figure out how to hold it and operate it, while the resulting magnitude 9 earthquake is rocking the profession. Roll up your sleeves to not fall behind.
+> <cite>Andrej Karpathy ([X, 2025-12-26](https://x.com/karpathy/status/2004607146781278521))</cite>
+>
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>Claude Code is writing itself. 
+>
+> Claude Code’s creator: 
+>
+> “In the last thirty days, I landed 259 PRs -- 497 commits, 40k lines added, 38k lines removed. Every single line was written by Claude Code + Opus 4.5. Claude.”
+> <cite>Cory House quoting Boris Cherny ([X, 2025-12-26](https://x.com/housecor/status/2004920297053725091))
+
+> [!NOTE] Author's note
+> 
+> The statement "Claude Code is writing itself" is factually inaccurate and misrepresents what Boris Cherny was saying. But the internet had a field day with it,  to Anthropic's (presumed) delight, since it helps prop up AGI delusions like self-improving models and the "singularity".
+
+### Today
+
+I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731) everyday. I "haven't written much code" in 2026 yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even developing projects that require or support LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
+
+This is all to say that I think LLM-assisted development is a good thing -- setting aside economic and environmental problems for sake of argument -- that can be a net positive for the pace of important technological developments across all industries.
+
+But I'm deeply concerned by how it's being used.
+
+Doc slop is a new problem because writing documentation used to be hard, undervalued, work. Now, it requires little effort -- or thought -- to produce mountains of specifications, documentation, and code comments. In fact, this production of prose is often the default operating mode of LLMs (find citation(s)). Something that used to be in the realm of chiding from CS profs, senior engineers, and tongue-in-cheeck maxims like _"Code stoned, debug sober, document drunk"_ -- then pushed to the last possible moment in delivery schedule -- has suddenly become included in every repository line of code.
+
+And it is an existential risk to computer programs and systems that rely on them.
+
+> I am guilty of this myself; I have let a doc-slop README proliferate in [camas](https://github.com/JPHutchins/camas/blob/main/README.md) and left comments festering elsewhere.
+
+## Prose
+
+Checkout this reply to Karpathy's tweet from Yuchen Jin.
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>AI didn't replace programmers. It replaced the programming language.
+>
+> ![Screenshot attached to Yuchen Jin's tweet reply](yuchen-jin-screenshot.jpg "Screenshot attached to Yuchen Jin's tweet, 2025-12-26")
+>
+> <cite>Yuchen Jin ([X, 2025-12-26](https://x.com/Yuchenj_UW/status/2004612206403444973))</cite>
+
+In as much as this rant HAS a thesis, it is that prose is not suitable to replace programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have invented a _good programming language_. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or tech more widely, right now than a _faith_ in existing technology. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
+
+A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them. Stochastics instead of determinism.
+
+**Prose instead of code.**
+
+### Code is the Spec
+
+So, why is code better than prose for defining computer programs?
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span><span style="font-size:1.4rem; font-weight: bold">A sufficiently detailed spec is code</span>
+> 
+> <cite>Gabriella Gonzalez, [Haskell for all, 2026-03-24](https://haskellforall.com/2026/03/a-sufficiently-detailed-spec-is-code)</cite>
+
+That article, which I suggest reading, leads with this comic by CommitStrip.com (from 2016!):
+
+> <h4 style="margin-top: 0; text-align: center;">A comprehensive and precise spec</h4>
+> 
+> ![A very comprehensive and precise spec](comic.jpg "Panel 1, Person Left: Some day we won't even need coders any more. We'll be able to just write the specification and the program will write itself. Panel 2, Person Right: Oh wow, you're right! We'll be able to write a comprehensive and precise spec and bam, we won't need programmers any more! Person Left: Exactly! Panel 3, Person Right: And do you know the industry term for a project specification that is comprehensive and precise enough to generate a program? Person Left: Uh... no... Panel 4, Person Right: Code. It's called code.")
+>
+> <cite>A comprehensive and precise spec, [CommitStrip.com, 2016-08-25](https://web.archive.org/web/20260521130335/https://www.commitstrip.com/en/2016/08/25/a-very-comprehensive-and-precise-spec/)</cite>
+
+Gonzalez argues that there are two primary misconceptions that advocates of spec-driven-development put forward.
+
+> **_Misconception 1: specification documents are simpler than the corresponding code_**
+>
+> She demonstrates that by the time the specification document sufficiently covers the required specificity, not only has it become complex, but it has stumbled and can only proceed on the crutch of _code snippets themselves_.
+
+<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">Code without a program</span>
+
+For my thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT.
+
+> **_Misconception 2: specification work must be more thoughtful than coding work_**
+>
+> Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will poor all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, and review of these detailed specification documents -- a so-called higher level of abstraction.
+> 
+
+At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable ot this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
+
+In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work being described?
+
+### The Higher Level of Abstraction
+
+It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development is a deadend. This is because functional programmers are engaged in building the higher level of abstraction that makes programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
+
