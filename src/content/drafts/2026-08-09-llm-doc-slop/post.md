@@ -1,8 +1,8 @@
 ---
-title: "LLM Doc-slop: the Dangers of Specifications, Documentation, and Code Comments"
+title: "LLM Doc-slop: the Risk of Specifications, Documentation, and Code Comments"
 author: JP Hutchins
 date: 2026-08-09
-tags: [oss, ai, llm, rant, "functional programming"]
+tags: [ai, llm, rant, "functional programming"]
 preview: "Specification-driven development, documentation, and verbose code comments, are an existential threat to software."
 ---
 
@@ -20,6 +20,10 @@ preview: "Specification-driven development, documentation, and verbose code comm
 		display: block;
 		margin-left: auto;
 		margin-right: auto;
+	}
+
+	.quote img[alt*="Screenshot"] {
+		max-width: 550px;
 	}
 </style>
 
@@ -107,7 +111,7 @@ Checkout this reply to Karpathy's tweet from Yuchen Jin.
 >
 > <cite>Yuchen Jin ([X, 2025-12-26](https://x.com/Yuchenj_UW/status/2004612206403444973))</cite>
 
-In as much as this rant HAS a thesis, it is that prose is not suitable to replace programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have invented a _good programming language_. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or tech more widely, right now than a _faith_ in existing technology. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
+In as much as this rant has a thesis, it is that prose is not suitable to replace programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
 
 A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them. Stochastics instead of determinism.
 
@@ -121,7 +125,7 @@ So, why is code better than prose for defining computer programs?
 > 
 > <cite>Gabriella Gonzalez, [Haskell for all, 2026-03-24](https://haskellforall.com/2026/03/a-sufficiently-detailed-spec-is-code)</cite>
 
-That article, which I suggest reading, leads with this comic by CommitStrip.com (from 2016!):
+[That article](https://haskellforall.com/2026/03/a-sufficiently-detailed-spec-is-code), which I suggest you read, leads with this comic by CommitStrip.com (from 2016!):
 
 > <h4 style="margin-top: 0; text-align: center;">A comprehensive and precise spec</h4>
 > 
@@ -150,5 +154,103 @@ In industry practice, it's worse than you might think: **_we are writing the spe
 
 ### The Higher Level of Abstraction
 
-It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development is a deadend. This is because functional programmers are engaged in building the higher level of abstraction that makes programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
+It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
+
+LLMs are very good at writing in functional programming languages and styles because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
+
+## Code Comments
+
+I'm OK with code comments that I have written or reviewed, and have a very narrow purpose, such as helping users understand how to use an API.
+
+Mostly, I don't think code needs to have comments because they are commonly a dangerous SSOT violation, and I can finally describe an alternative that works with-or-without LLMs.
+
+First, an example of harmful code comments so that it's clear _I am not f#$&ing around_.
+
+> I am using python & docstrings as an example, but all programming languages share these features.
+
+### File Level
+
+```python
+"""BLE transport module.
+
+This module provides an async context manager `connection` that
+provides a safe way to manage connection lifecycle. Use of 
+`Transport` itself would required careful try/finally blocks.
+The `Transport` class itself has 2 required arguments...
+```
+These comments create the unacceptable maintenance burden of needing to restate the contents of the module in the module docstring. The contents of the module are known. It's what's in the file 🤦‍♀️. Specificity should never be in prose, so this -- or nothing at all -- would be acceptable:
+```python
+"""BLE transport module."""
+```
+
+### Type Level
+
+Docstrings, _if needed_, should be tightly coupled to the field, not the container, to mitigate the risk of drift when fields are edited.
+
+### Function Level
+
+Docstrings, _if needed_, should be tightly coupled to the parameters themselves. Function level docstrings should be vague enough that they are not falsifiable as the function is edited. Specifically, it should never say the name of type of a parameter or the type of output. The real documentation for the function is the code contained within the function, but a comment may be necessary to explain _why_ something is done, or _how_ users should use the function.
+
+When possible -- if the language supports it -- docstrings should have examples under test. It's beautiful because it allows writing type-safe, statically analyzed, runtime checkable documentation. LLMs are very good at writing them and SSOT violations are mostly mitigated deterministically.
+
+Here's an example of some uncheckable SSOT violations from a [numpy function](https://github.com/numpy/numpy/blob/87310db7f2a791b4a4e8503d4111359d85052cd4/numpy/matrixlib/defmatrix.py#L36-L70):
+```python
+def asmatrix(data, dtype=None):
+	"""
+	Interpret the input as a matrix.
+
+	Unlike `matrix`, `asmatrix` does not make a copy if the input is already
+	a matrix or an ndarray.  Equivalent to ``matrix(data, copy=False)``.
+
+	Parameters
+	----------
+	data : array_like
+		Input data.
+	dtype : data-type
+	   Data-type of the output matrix.
+
+	Returns
+	-------
+	mat : matrix
+		`data` interpreted as a matrix.
+
+	Examples
+	--------
+	>>> import numpy as np
+	>>> x = np.array([[1, 2], [3, 4]])
+	>>> m = np.asmatrix(x)
+	>>> x[0,0] = 5
+	>>> m
+	matrix([[5, 2],
+			[3, 4]])
+	"""
+	return matrix(data, dtype=dtype, copy=False)
+```
+Numpy uses doctests which is awesome! That last line is an _assertion_, run in the test suite, that `m == matrix([[5,2], [3,4]])`, demonstrating that there is no copy and `m` is holding a mutable ref to `x`. Yet, the docstring has many SSOT violations that are redundant and uncheckable, therefore creating surface area for drift. Some portions are especially egregious, done just for the sake of useless ceremony, such as naming the the return value `mat`, which is an untyped "matrix", I guess? `date : array_like Input data.`... yeahhhh, no shit? Here's a corrected version. Now it returns a `Matrix` which you might expect from a function called `asmatrix`!
+```python
+def asmatrix(data: ArrayLike, dtype: DTypeLike | None = None) -> _Matrix:
+	"""Unlike `matrix`, does not make a copy if the input is already
+	a matrix or an ndarray.  Equivalent to ``matrix(data, copy=False)``.
+
+	>>> import numpy as np
+	>>> x = np.array([[1, 2], [3, 4]])
+	>>> m = np.asmatrix(x)
+	>>> x[0,0] = 5
+	>>> m
+	matrix([[5, 2], [3, 4]])
+	"""
+	return matrix(data, dtype=dtype, copy=False)
+```
+> [!NOTE] Author's Note
+>
+> You could (pedantically) argue that the leading prose is made unnecessary by the `doctest`. I would, but I also would have made the behavior that the `doctest` is showing more clear. And I'm trying not to scare people off with how strict my rules are... ultimately this kind of thing must always be up to the programmer's judgement.
+>
+> Also, I'm not picking on `numpy` -- it's really old and I don't envy the maintenance effort of adding all the static typing!
+>
+> I also know how docs are generated from the docstrings, Python doc string "standards", etc. But, those generated docs, when they rely on uncheckable prose -- yep, you guessed it -- are a dangerous SSOT violation.
+
+
+
+
+
 
