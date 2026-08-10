@@ -107,11 +107,11 @@ Checkout this reply to Karpathy's tweet from Yuchen Jin.
 
 > <span class="quote-mark" aria-hidden="true">&ldquo;</span>AI didn't replace programmers. It replaced the programming language.
 >
-> ![Screenshot attached to Yuchen Jin's tweet reply](yuchen-jin-screenshot.jpg "Screenshot attached to Yuchen Jin's tweet, 2025-12-26")
+> ![Screenshot attached to Yuchen Jin's tweet reply](yuchen-jin-screenshot.jpg "Screenshot attached to Yuchen Jin's tweet, 2025-12-26: Andrej Karpathy tweeted on 2023-01-24 The hottest new programming language is English")
 >
 > <cite>Yuchen Jin ([X, 2025-12-26](https://x.com/Yuchenj_UW/status/2004612206403444973))</cite>
 
-In as much as this rant has a thesis, it is that prose is not suitable to replace programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
+In as much as this rant has a thesis, it is that prose is not suitable to replace -- or even assist -- programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
 
 A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them. Stochastics instead of determinism.
 
@@ -226,11 +226,10 @@ def asmatrix(data, dtype=None):
 	"""
 	return matrix(data, dtype=dtype, copy=False)
 ```
-Numpy uses doctests which is awesome! That last line is an _assertion_, run in the test suite, that `m == matrix([[5,2], [3,4]])`, demonstrating that there is no copy and `m` is holding a mutable ref to `x`. Yet, the docstring has many SSOT violations that are redundant and uncheckable, therefore creating surface area for drift. Some portions are especially egregious, done just for the sake of useless ceremony, such as naming the the return value `mat`, which is an untyped "matrix", I guess? `date : array_like Input data.`... yeahhhh, no shit? Here's a corrected version. Now it returns a `Matrix` which you might expect from a function called `asmatrix`!
+Numpy uses doctests which is awesome! That last line is an _assertion_, run in the test suite, that `m == matrix([[5,2], [3,4]])`, demonstrating that there is no copy and `m` is holding a mutable ref to `x`. Yet, the docstring has many SSOT violations that are redundant and uncheckable, therefore creating surface area for drift. Some portions are especially egregious, done just for the sake of useless ceremony, such as naming the the return value `mat`, which is an untyped "matrix", I guess? `date : array_like Input data.`... yeahhhh, no shit? Here's an improved version.
 ```python
 def asmatrix(data: ArrayLike, dtype: DTypeLike | None = None) -> _Matrix:
-	"""Unlike `matrix`, does not make a copy if the input is already
-	a matrix or an ndarray.  Equivalent to ``matrix(data, copy=False)``.
+	"""Equivalent to ``matrix(data, copy=False)``.
 
 	>>> import numpy as np
 	>>> x = np.array([[1, 2], [3, 4]])
