@@ -39,21 +39,18 @@ Applied with an engineer's intuition, these principles result in more maintainab
 
 > **Functions**
 > 
-> A function is updated and yields consistent behavior throughout the system (or fails loudly at compile-or-test time).
-> 
-> The opposite: _a function is updated and the behavior is only applied to a few locations because another function duplicated its behavior and the maintainer didn't see it._
+> 1. **SSOT**: A function is updated and yields consistent behavior throughout the system (or fails loudly at compile-or-test time).
+> 2. **Where's Waldo**: A function is updated and the behavior is only applied to a few locations because another function duplicated its behavior and the maintainer didn't see it.
 
 > **Documentation**
 >
->API docs are generated as build artifacts so that drift between concrete type-schemas, their comment lines, and the documentation is _impossible_.
->
->The opposite: _a maintainer doesn't find the correct location(s!?!) of the API docs and leaves it to the users to find the inconsistencies._
+> 1. **SSOT**: API docs are generated as build artifacts so that drift between concrete type-schemas, their comment lines, and the documentation is _impossible_.
+> 2. **RTFM**: A maintainer doesn't notice _every_ location(s!?!) of the API docs and leaves it to the users to find the inconsistencies.
 
 > **Types (AKA data)**
 > 
->A type is updated and results in errors across the code base signaling all the places that this change needs to be accounted for.
->
-> The opposite: _the type is narrowly scoped and loosely-coupled (or type-erased) so that the maintainer doesn't realize that more changes were needed until bug reports start coming in._
+> 1. **SSOT**: A type is updated and results in errors across the code base signaling all the places that this change needs to be accounted for.
+> 2. **If it quacks like a duck**: The type is narrowly scoped and loosely-coupled (or type-erased) so that the maintainer doesn't realize that more changes were needed until bug reports start coming in.
 
 SSOT is the principle that makes humans capable of having useful context for the code base in which they are working -- the architecture, the design, and the implementation. So, do LLMs benefit the same for their own context? It does not matter: humans are the _architects and maintainers_ of these code bases regardless of how much of the _implementation_ was written by an LLM.
 
@@ -61,7 +58,7 @@ SSOT is the principle that makes humans capable of having useful context for the
 
 <span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">An existential risk to computer programs and systems that rely on them</span>
 
-I know there were some folks "vibe-coding" or doing AI-assisted development for years, but I think that my experience is shared with others to some extent: I found LLM-generated code completely unusable until the release of Anthropic's Claude Code Opus 4.5 on November 24th, 2025 (TODO: citation to the release announcement). Prior to this, I had been using various agents and harnesses primarily as a rubber-duck (citation), research aid, code-completer (GH Copilot), and syntax- or api-lookup machine. Sometimes I might give it a sandbox to experiment in and bring back its kills (TODO improve cat metaphor) but I was always reading and applying the changes myself.
+I know there were some folks "vibe-coding" or doing AI-assisted development for years before 2026, but I think that my experience is shared with others to some extent: I found LLM-generated code completely unusable until the release of Anthropic's Claude Code Opus 4.5 on November 24th, 2025. Prior to this, I had been using various agents and harnesses primarily as a rubber-ducky (citation), research aid, code-completer (GH Copilot), and syntax- or api-lookup machine. Sometimes I might give it a sandbox to experiment in and bring back its kills (TODO improve cat metaphor) but I was always reading and applying the changes myself.
 
 ### December 2025
 
@@ -89,15 +86,15 @@ The industry response to Opus 4.5 was rapid, and this was not a collective hallu
 
 ### Today
 
-I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731) everyday. I "haven't written much code" in 2026 yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even developing projects that require or support LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
+I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost (citation) -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731) everyday. I "haven't written much code" in 2026, yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even creating tools that use, or are used by, LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
 
-This is all to say that I think LLM-assisted development is a good thing -- setting aside economic and environmental problems for sake of argument -- that can be a net positive for the pace of important technological developments across all industries.
+This is all to say that I think LLM-assisted development is a good thing -- setting aside economic (citation) and environmental problems (citation) for sake of argument -- that can be a net positive for the pace of important technological developments across all industries.
 
 But I'm deeply concerned by how it's being used.
 
-Doc slop is a new problem because writing documentation used to be hard, undervalued, work. Now, it requires little effort -- or thought -- to produce mountains of specifications, documentation, and code comments. In fact, this production of prose is often the default operating mode of LLMs (find citation(s)). Something that used to be in the realm of chiding from CS profs, senior engineers, and tongue-in-cheeck maxims like _"Code stoned, debug sober, document drunk"_ -- then pushed to the last possible moment in delivery schedule -- has suddenly become included in every repository line of code.
+Doc slop is a new problem because writing documentation used to be hard, undervalued, work. Now, it requires little effort -- or thought -- to produce mountains of specifications, documentation, and code comments. In fact, this production of prose is often the default operating mode of LLMs (find citation(s)). Something that used to be in the realm of chiding from CS profs, senior engineers, and tongue-in-cheek maxims like _"Code stoned, debug sober, document drunk"_ -- then pushed to the last possible moment in delivery schedule -- has suddenly become included in every LLM-assisted code repository.
 
-And it is an existential risk to computer programs and systems that rely on them.
+And it is an existential risk to computer programs and the systems that rely on them.
 
 > I am guilty of this myself; I have let a doc-slop README proliferate in [camas](https://github.com/JPHutchins/camas/blob/main/README.md) and left comments festering elsewhere.
 
@@ -111,7 +108,7 @@ Checkout this reply to Karpathy's tweet from Yuchen Jin.
 >
 > <cite>Yuchen Jin ([X, 2025-12-26](https://x.com/Yuchenj_UW/status/2004612206403444973))</cite>
 
-In as much as this rant has a thesis, it is that prose is not suitable to replace -- or even assist -- programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
+In as much as this rant _has_ a thesis, it is that prose is not suitable to replace -- or even augment -- programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
 
 A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them. Stochastics instead of determinism.
 
@@ -150,7 +147,7 @@ For my thesis, I'll add that the code snippets are remarkably dangerous _because
 
 At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable ot this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
 
-In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work being described?
+In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work that we've enabled?
 
 ### The Higher Level of Abstraction
 
@@ -163,6 +160,8 @@ LLMs are very good at writing in functional programming languages and styles bec
 I'm OK with code comments that I have written or reviewed, and have a very narrow purpose, such as helping users understand how to use an API.
 
 Mostly, I don't think code needs to have comments because they are commonly a dangerous SSOT violation, and I can finally describe an alternative that works with-or-without LLMs.
+
+TODO: this section is boring and should be an appendix or something. Move on directly to the "sampling theory" concept of WHERE to put the new wealth of prose where it can't do further harm.
 
 First, an example of harmful code comments so that it's clear _I am not f#$&ing around_.
 
