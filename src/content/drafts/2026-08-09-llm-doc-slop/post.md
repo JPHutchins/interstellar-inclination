@@ -7,12 +7,23 @@ preview: "Specification-driven development, documentation, and verbose code comm
 ---
 
 <style>
+	.pull-quote {
+		display: block;
+		font-family: Georgia, serif;
+		font-size: 1.4rem;
+		line-height: 1.35;
+		font-style: italic;
+		border-left: 2px solid currentColor;
+		padding: 0.25rem 0 0.25rem 1rem;
+		margin: 1.5rem 0;
+	}
+
 	.quote-mark {
 		float: left;
 		font-family: Georgia, serif;
-		font-size: 4rem;
+		font-size: 5rem;
 		line-height: 1;
-		margin: -0.4em 0.2em -0.3em 0;
+		margin: -0.4em 0.2em -0.3em -0.2em;
 		opacity: 0.6;
 	}
 
@@ -31,7 +42,7 @@ I'd love to take more time with this and develop a more nuanced take, backed up 
 
 ## The Single Source of Truth
 
-<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">Humans are the architects and maintainers regardless of how much code is written by an LLM.</span>
+<span class="pull-quote">Humans are the architects and maintainers regardless of how much code is written by an LLM.</span>
 
 Software development has a principle that some (TODO: joke citation "me") hold sacred: the "**S**ingle **S**ource **O**f **T**ruth" principle, usually abbreviated to "SSOT". SSOT is the philosophy that expands _The Pragmatic Programmer's_ (TODO: citation) "**D**on't **R**epeat **Y**ourself" ("DRY") beyond the code and into the documentation and other long-lived assets like databases or other records.
 
@@ -56,7 +67,7 @@ SSOT is the principle that makes humans capable of having useful context for the
 
 ## This is a New Problem
 
-<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">An existential risk to computer programs and systems that rely on them</span>
+<span class="pull-quote">An existential risk to computer programs and systems that rely on them</span>
 
 I know there were some folks "vibe-coding" or doing AI-assisted development for years before 2026, but I think that my experience is shared with others to some extent: I found LLM-generated code completely unusable until the release of Anthropic's Claude Code Opus 4.5 on November 24th, 2025. Prior to this, I had been using various agents and harnesses primarily as a rubber-ducky (citation), research aid, code-completer (GH Copilot), and syntax- or api-lookup machine. Sometimes I might give it a sandbox to experiment in and bring back its kills (TODO improve cat metaphor) but I was always reading and applying the changes myself.
 
@@ -73,7 +84,7 @@ The industry response to Opus 4.5 was rapid, and this was not a collective hallu
 > <cite>Andrej Karpathy ([X, 2025-12-26](https://x.com/karpathy/status/2004607146781278521))</cite>
 >
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>Claude Code is writing itself. 
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>**Claude Code is writing itself.** 
 >
 > Claude Code’s creator: 
 >
@@ -86,7 +97,7 @@ The industry response to Opus 4.5 was rapid, and this was not a collective hallu
 
 ### Today
 
-I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost (citation) -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731) everyday. I "haven't written much code" in 2026, yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even creating tools that use, or are used by, LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
+I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost (citation) -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731 and deepseek-pro-v4-0813) everyday. I "haven't written much code" in 2026, yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even creating tools that use, or are used by, LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
 
 This is all to say that I think LLM-assisted development is a good thing -- setting aside economic (citation) and environmental problems (citation) for sake of argument -- that can be a net positive for the pace of important technological developments across all industries.
 
@@ -96,6 +107,8 @@ Doc slop is a new problem because writing documentation used to be hard, underva
 
 And it is an existential risk to computer programs and the systems that rely on them.
 
+
+TODO: move to footnote
 > I am guilty of this myself; I have let a doc-slop README proliferate in [camas](https://github.com/JPHutchins/camas/blob/main/README.md) and left comments festering elsewhere.
 
 ## Prose
@@ -136,13 +149,13 @@ Gonzalez argues that there are two primary misconceptions that advocates of spec
 >
 > She demonstrates that by the time the specification document sufficiently covers the required specificity, not only has it become complex, but it has stumbled and can only proceed on the crutch of _code snippets themselves_.
 
-<span class="pull-quote" style="display:block; font-family:Georgia, serif; font-size:1.4rem; line-height:1.35; font-style:italic; border-left:4px solid currentColor; padding:0.25rem 0 0.25rem 1rem; margin:1.5rem 0;">Code without a program</span>
+<span class="pull-quote">Code without a program</span>
 
 For my thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT.
 
 > **_Misconception 2: specification work must be more thoughtful than coding work_**
 >
-> Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will poor all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, and review of these detailed specification documents -- a so-called higher level of abstraction.
+> Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will pour all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, and review of these detailed specification documents -- a so-called higher level of abstraction.
 > 
 
 At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable ot this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
@@ -156,6 +169,70 @@ It should surprise no one that proponents of functional programming, like myself
 LLMs are very good at writing in functional programming languages and styles because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
 
 ## Code Comments
+
+Because code comments exist in a channel outside of the program itself, they are subject to taste and culture. Shortly after joining a new company, my manager said *"Comments are future lies."* Back then it came across as a pragmatic perspective -- don't overspecify -- won through years of experience across diverse teams. The code comments that drift from the code and become lies sow confusion, and while wrong comments may not be "future _bugs_", they are certainly future annoyances.
+
+Fast forward again to today, the summer of 2026, and I think that the saying should be:
+
+<span class="pull-quote">"Comments are future context rot."</span>
+
+And that context rot will likely cause bugs because judgement is no longer held by a meticulous maintainer but instead a stochastic agent easily swayed by an overspecified code comment, perhaps written by an LLM itself.
+
+So you see that I am not going to let code comments escape from their category without a fight; comments are prose and we must treat them as such. Before you navigate away muttering "heretic..." under your breath, let's make some definitions, because I think that my point of view is quite mainstream among professional programmers.
+
+Of course, not all code comments are equal, and I'm putting forward this hierarchy of how worthy they are to exist within a code base.
+
+> [!NOTE] Terminology
+>
+> - _doctest_: a program that executes example code
+> - _docstring_: structured code comment supported by a language
+> - _inline comment_ or _comment_: any code comment that is not a docstring
+> 
+> The terms _doctest_ and _docstring_ originate from Python and are used to describe equivalent attributes of all languages. These particular terms are chosen for their clarity and ubiquity.
+
+**Doctests**
+
+Doctests are embedded within prose but they are _not prose_, they are not "code without a program", and they should be used always; no notes 💅. For the uninitiated -- first, sorry that you're just hearing this! -- doctests are example code in a docstring, or other prose, that are executable. They have their origins in Literate Programming (citation needed) and the modern design is lead by Python's introduction of the builtin [`doctest`](https://docs.python.org/3/library/doctest.html) module [in 2001](https://docs.python.org/3/whatsnew/2.1.html). Since then, other languages (or libraries), have added support in C++, Haskell, Elm, Rust, Elixir, and more. (citation wikipedia doctest)
+
+TODO: establish through-line that the reason these are acceptable is because they are checkable. An LLM can "check its work".
+
+**Docstrings**
+
+Docstrings _are prose_, but their syntax is narrowly defined in ways that enable programmatic capabilities. Some common examples include editor hints, editor linking (in-editor hyperlinks to other `<file>:<line>`), and pretty documentation generation (like [rustdoc](https://doc.rust-lang.org/rustdoc/what-is-rustdoc.html)).
+
+Docstrings are valuable; they enable fluent navigation of code, the generation of pretty, publishable, documentation, and a place to explain how the code is meant to be used with examples in doctest blocks to prevent drift.
+
+ **Inline Comments**
+
+Inline comments are prose that is ignored by the compilers/interpreters/linters. I will be putting forward the position that they are rarely justified, and actively harmful, especially in the LLM-generated code era.
+
+<hr>
+<br>
+
+Serendipitously, Jon Gjengset published a post, [On comments](https://blog.helsing.ai/posts/on-comments/), on August 7th 2026, just a few weeks before publication of this post. I recommend jumping to that now since it establishes some principles that Gjengset and I agree on, but also many that I will be arguing against, with urgency. Let's begin with common ground: when we need to communicate in prose, we should be answer **_"Why?"_, not _"What?"_**.
+
+Gjengset gives nine examples of inline code comments justifying some aspect of the code. I'll add: in the era of LLMs, those explanations can help to avoid tedious relitigation with every agent that comes upon it!
+
+1. **TODOs**: why something is incomplete
+2. **References**: why the code has this shape
+3. **Correctness**: why the steps produce the outcome (consider mutex)
+4. **Hard-learned lessons**: why the workaround is needed
+5. **Rationale for constants**: why this value is chosen
+6. **Load-bearing choices**: why this invariant must hold
+7. "**Why not X"**: why not X alternative
+8. **Intentional trade-offs**: why X over Y
+
+The last one is not a _why_, which we will discuss later, in specificity:
+
+9. **Algorithm outlines**: _what_ and/or _how_ this algorithm works (the _why_ overlaps with the first 8 examples)
+
+Examples 1 - 8 are places where prose is required because they are inexpressible in the code itself -- they originate from a different domain entirely. For example "why something is incomplete" may be a business decision; "references" and "tradeoffs" may be grounded by institutional knowledge; "load-bearing choices" may be made due to requirements given by stakeholders.
+
+Where Gjengset and I diverge is in the chosen channel for this prose; Gjengset is providing broad encouragement for that channel being _inline comments_, whereas I will only concede the most critical examples and suggest other channels as much as possible.
+
+
+
+
 
 I'm OK with code comments that I have written or reviewed, and have a very narrow purpose, such as helping users understand how to use an API.
 
