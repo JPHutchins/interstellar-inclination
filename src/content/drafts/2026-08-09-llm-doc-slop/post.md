@@ -162,11 +162,11 @@ At the same time, the industry is in a race to capitalize on efficiency gains by
 
 In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work that we've enabled?
 
-### The Higher Level of Abstraction
-
-It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
-
-LLMs are very good at writing in functional programming languages and styles because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
+> [!NOTE] The Higher Level of Abstraction
+>
+> It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
+>
+> LLMs are very good at writing in functional programming languages and styles (citation needed) because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
 
 ## Code Comments
 
@@ -228,11 +228,113 @@ The last one is not a _why_, which we will discuss later, in specificity:
 
 Examples 1 - 8 are places where prose is required because they are inexpressible in the code itself -- they originate from a different domain entirely. For example "why something is incomplete" may be a business decision; "references" and "tradeoffs" may be grounded by institutional knowledge; "load-bearing choices" may be made due to requirements given by stakeholders.
 
-Where Gjengset and I diverge is in the chosen channel for this prose; Gjengset is providing broad encouragement for that channel being _inline comments_, whereas I will only concede the most critical examples and suggest other channels as much as possible.
+Where Gjengset and I diverge is in the chosen _channel for this prose; Gjengset is providing broad encouragement for that channel being _inline comments_, whereas I will only concede the most critical examples and suggest other channels as much as possible. For example, sometimes inline comments are justified by severity of absence and code convention itself, like Rust's `// SAFETY:` prose. Rust is not always capable of providing safety AND performance, so it provides the `unsafe { }` block escape hatch -- "out of the fryer and into the frying pan" (the frying pan is C) -- and encourages that the safety of the unsafe block be documented in this _external channel_; an inline comment explaining what safety the unsafe block has and _why Rust cannot express it_.
+
+Before I suggest alternative channels and the coercion of agent compliance, let's explore the channels already discussed that are _usually_ more appropriate than inline comments: the language itself, including its own doctests and docstrings. Indeed it's another point of agreement between Gjengset and I:
+
+> <span class="quote-mark" aria-hidden="true">&ldquo;</span>Hopefully it goes without saying that you should avoid writing code with such invisible invariants if at all possible (eg, using types in languages with expressive type systems). And that having good assertions and testing is important to catch things like this. After all, sometimes people don't read comments even if they're perfectly placed and phrased. But sometimes the best we can do is a strategically placed comment.
+>
+> <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
+
+Unfortunately, the given examples are demonstrably not "the best we can do" because they do not take advantage of the features that would harbor them in the language rather than set them to sea in prose.
+
+**Types**
+
+> we must collect into a BTreeSet here as the code below assumes that iteration is ordered
+>
+> these kinds of load-bearing code invariants are vital to write down. Without them, an innocent developer may come along much later and swap the BTreeSet for a HashSet to improve performance
+>
+> <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
+
+Prose is the wrong channel because we never need for Rust to "assume" anything about the types. We can make the following improvements:
+
+- Remove "This map's key is really (Tag, Key, requesting_shard)" in favor of self-documenting types
+- Remove "Buffered upquery responses waiting for more replay pieces" in favor of its already expressive type name
+
+:::tabbed-code
+
+```rust tab="Original"
+/// Buffered upquery responses that are waiting for
+/// more replay pieces.
+///
+/// Stored as a btreemap so that when we iterate, we
+/// first get all the replays of one tag, then
+/// all the records of another tag, etc. This lets us
+/// avoid looking up info related to the same tag more
+/// than once. By placing the upquery key in the
+/// btreemap key, we can also effectively check the
+/// replay pieces for all values of `requesting_shard`
+/// (the `usize`) if we do find a key match for an
+/// update.
+///
+/// This map's key is really (Tag, Key, requesting_shard)
+replay_pieces: BTreeMap<
+	(Tag, Vec<DataType>, usize),
+	ReplayPieces
+>,
+```
+
+```rust tab="Suggested"
 
 
 
+/// Upquery key: one value per key column, in output column order.
+type Key = Vec<DataType>;
 
+/// Index of the downstream shard that issued the upquery.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+struct RequestingShard(usize);
+
+/// Ordered so iteration groups by tag, then by key, then by
+/// requesting shard. Grouping by tag lets us look up per-tag
+/// info once per group; grouping by key lets one key match
+/// serve every `RequestingShard` waiting on it.
+replay_pieces: BTreeMap<
+	(Tag, Key, RequestingShard),
+	ReplayPieces
+>,
+```
+
+:::
+
+> [!TIP] Structs self-document better than anonymous tuples
+>
+> <details><summary>Boop!</summary>
+> ```rust
+> #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+> struct ReplayKey {
+>   tag: Tag,
+>   key: Key,
+>   requesting_shard: RequestingShard,
+> }
+> ```
+> </details>
+> 
+
+**Constants**
+
+> We've all read (and, let's be honest, written) code like this:
+> ...
+> ```ini
+> max_packet_size = 1492
+> ```
+> ...
+> But do you remember why the max packet size was 1492? Was it required for correctness?
+> ...
+> For constants like these (often called "magic numbers"), a comment explaining what the constant represents (if it doesn't have a name already), how it was chosen, and the consequences of changing it, is usually warranted. Sometimes, merely giving the constant a name is sufficient, whereas other times several paragraphs about testing methodology may be worthwhile. Use your judgement!
+> 
+> <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
+
+Agreed, and my judgement is that the constant should be tied to the protocol using expression of the language itself.
+
+```rust
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Mtu(u16);
+
+const ETHERNET_RFC_894_MTU: Mtu = Mtu(1500);
+const PPPOE_OVERHEAD: u16 = 8;
+const MTU_PPPOE: Mtu = Mtu(EETHERNET_RFC_894_MTU.0 - PPPOE_OVERHEAD);
+```
 
 I'm OK with code comments that I have written or reviewed, and have a very narrow purpose, such as helping users understand how to use an API.
 
