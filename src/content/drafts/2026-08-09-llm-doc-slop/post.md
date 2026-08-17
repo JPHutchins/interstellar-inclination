@@ -35,6 +35,7 @@ preview: "Specification-driven development, documentation, and verbose code comm
 
 	.quote img[alt*="Screenshot"] {
 		max-width: 550px;
+		width: 100%;
 	}
 </style>
 
@@ -162,13 +163,268 @@ At the same time, the industry is in a race to capitalize on efficiency gains by
 
 In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work that we've enabled?
 
+"What about planning and iterating with an LLM?" you might ask. Continue to generate these documents, but avoid the impulse to commit the documents to a code base unless the sole purpose of that code base is for collaborating and iterating on a massive agent-assisted planning phase. Treat the plans and specs as either private context between you and your agents or put it in a channel outside of the code base. I plan extensively when working with agents -- I even "plan the plans that plan plans" -- and my new favorite place to store this information is in a ticketing system like GitHub Issues, Jira, Linear, et. al. This provides a redundant durable storage location for local agent session, visibility of the process, enables handoff to other programmers or agents, and is does not rot the context of the code base the first time the code deviates from the ephemeral spec.
+
 > [!NOTE] The Higher Level of Abstraction
 >
 > It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
 >
 > LLMs are very good at writing in functional programming languages and styles (citation needed) because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
 
-## Code Comments
+### Documentation
+
+> TODO: overlaps with specs and comments. Support user-facing prose that lacks specificity and is not falsifiable. Note that documentation can be enhanced to be more safe; use doctests if documentation must be in a document format; but prefer generating documentation from code comments to get tight-coupling. You (or an LLM) are more likely to remember to update the docs if they are right next to one another in code. The key is to avoid SSOT violations.
+
+Overspecification has given you a head start at context rotted spaghetti code, so now it's time to add the sauce: precise out-of-band documentation that contradicts both your specification and code!
+
+Internal, maintainer-facing documentation that is not tightly coupled to the code is never necessary. The justification is straightforward: the audience is programmers who can read the code in order to understand what it does. As we invent better programming languages, this becomes more efficient. In the meanwhile we have tools like docstrings, debug logs, linters, test suites, formatters, static analysis, LLMs, and more. On the other hand, external, user-facing documentation, particularly that intended for non-programmers, _may_ benefit from loosely-coupled prose describing _how_ or _why_ to use the program.
+
+This post will close with my suggestions and discuss the evolution of my own workflow, but documentation is a special case that doesn't really fit with my overall recommendation.
+
+1. You probably don't need documentation yet. How many people are on the project? How complex is it? How settled is the architecture? A good way to tell whether or not you would benefit from documentation is by your tolerance to breaking changes. If your tolerance is "zero, and we backport every LTS release", your project much more _ready_ for documentation because it is relatively static compared with the pace of most software in 2026.
+2. Documentation does not have to be in the same repository. It doesn't even need to be in a repository at all. Documentation can be published as an article highlighting some "cool stuff".
+3. Documentation can be generated from the code. This is a preview of the next section on code comments, but it is my preferred means of producing "pretty" documentation if I want it (I don't). TODO: warnings about bad docstrings
+
+Where does that leave documentation for developers? This is something I am very passionate about as a so-called _self-taught_ programmer because I remember the bitter frustration seeing obscure `sh` incantations and lacking the context to know how to use them. Fortunately things have gotten much better! I am older, wiser, and understand that `sh`-descendants are trash languages that should _never_ be used anyway. So, other than avoiding archaic, error-prone, boomer tooling, am I actually recommending something for onboarding new developers to your project?
+
+Yeah: code, not prose.
+
+Here's what I want to see in a README.md or CONTRIBUTING.md:
+
+```markdown
+## Development Setup
+
+### Requirements
+- `nix`: https://nix.dev/install-nix.html
+
+### Development Environment
+'''
+nix develop
+'''
+Use `camas` to see and run tasks.
+```
+
+"Wow. There's nothing here, this is useless." After they enter `nix develop` -- which configured a reproducible environment on their machine -- they will find `camas --list` and figure out _what_ tasks are available:
+```console
+➜ nix develop
+...nix things happen
+➜ camas
+...camas runs the default task, cool, but...
+Ctrl-C!
+➜ camas --help
+...aw OK, too much info though!
+➜ camas --list
+Available tasks from /home/jp/llm-doc-slop/tasks.py:
+  all                  rust | cross | vscode.all
+  check                rust_check | cross | vscode.all
+  clippy_fix_fast      cargo clippy --fix --allow-dirty --allow-staged --all-targets --all-features  ~1.77s
+  test_fast            cargo nextest run --all-features  ~6.19s
+```
+
+That's everything that most contributors are going to need for now. But when they get curious, they now know _where_ those tasks are defined: `tasks.py`.
+```python
+from camas import Parallel, Sequential, Task
+clippy_fix_fast = Task(
+	"cargo clippy --fix --allow-dirty --allow-staged --all-targets --all-features",
+	mutates=True,
+	when=RUST,
+)
+check = Parallel(rust_check, cross, vscode)
+rust = Sequential(rust_fix, rust_check)
+all = Parallel(rust, cross, vscode)
+```
+This is great! Knowing _where_ tasks were defined lead them to learn _how_ to define tasks. And that notation for `all` makes more sense now -- `rust | cross | vscode.all` -- "It's a parallel composition of three task nodes... wow, I wonder if that's fully hierarchical and type safe?" they think.
+
+If they get even more curious about the project dependencies, they can dig all the way into the `flake.nix` to understand where these dependencies came from and how to declare others.
+```nix
+inputs = {
+	nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+	crane.url = "github:ipetkov/crane";
+	flake-utils.url = "github:numtide/flake-utils";
+	rust-overlay = {
+		url = "github:oxalica/rust-overlay";
+		inputs.nixpkgs.follows = "nixpkgs";
+	};
+	camas = {
+		url = "github:JPHutchins/camas/0.1.29";
+		inputs.nixpkgs.follows = "nixpkgs";
+	};
+};
+```
+
+There is no benefit to repeating in prose "we use `camas` for running tasks" or "use `camas test` to run tests.
+
+Finally, there is no truer SSOT for development environment setup than the continuous integration itself:
+```yaml
+validate:
+	runs-on: ubuntu-latest
+	steps:
+		- uses: actions/checkout@v7
+		- uses: nixbuild/nix-quick-install-action@v35
+		- run: nix develop --command camas
+```
+
+I am (painfully) aware that it's not possible to have such a clean development environment for most projects and most tooling, so it's really helpful to have a procedural example -- like the GitHub Actions "steps" above -- when declarative tooling is not available.
+
+
+
+
+Anti-patterns from https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1420-L1444
+- function inputs -- `X`, `y`, and `groups` -- lack types
+- names are repeated in docs (SSOT violation)
+- function lacks return type
+- the documentation is not checkable
+
+The "Improved" version eliminates the SSOT violations by creating new types for the parameters and return types allowing tight-coupling of the docstring to the type (and parameter).
+
+:::tabbed-code
+
+```python tab="Original"
+def split(self, X, y=None, groups=None):
+	"""Generate indices to split data into training and test set.
+
+	Parameters
+	----------
+	X : array-like of shape (n_samples, n_features)
+		Training data, where `n_samples` is the number of samples
+		and `n_features` is the number of features.
+
+	y : array-like of shape (n_samples,), default=None
+		The target variable for supervised learning problems.
+
+	groups : array-like of shape (n_samples,)
+		Group labels for the samples used while splitting the dataset into
+		train/test set.
+
+	Yields
+	------
+	train : ndarray
+		The training set indices for that split.
+
+	test : ndarray
+		The testing set indices for that split.
+	"""
+	return super().split(X, y, groups)
+```
+
+```python tab="Types, newtypes, & doctests"
+DesignMatrix: TypeAlias = npt.ArrayLike
+"""Shape ``(n_samples, n_features)``. Anything ``indexable`` accepts."""
+
+PerSample: TypeAlias = npt.ArrayLike
+"""Shape ``(n_samples,)``."""
+
+Targets: TypeAlias = PerSample | None
+GroupLabels: TypeAlias = PerSample
+
+RowIndices: TypeAlias = np.ndarray[tuple[int], np.dtype[np.intp]]
+"""Row positions, in ascending order."""
+
+TrainTest: TypeAlias = tuple[RowIndices, RowIndices]
+"""Train first, then test."""
+
+
+def split(
+	self,
+	X: DesignMatrix,
+	y: Targets = None,
+	*,
+	groups: GroupLabels,
+) -> Iterator[TrainTest]:
+	"""Hold out one group per split.
+
+	>>> X = np.zeros((4, 2))
+	>>> groups = np.array([1, 1, 2, 2])
+	>>> def folds(**kw):
+	...     return [(a.tolist(), b.tolist())
+	...             for a, b in LeaveOneGroupOut().split(X, **kw)]
+	>>> folds(groups=groups)
+	[([2, 3], [0, 1]), ([0, 1], [2, 3])]
+
+	>>> folds(groups=groups) == folds(y=np.arange(4), groups=groups)
+	True
+
+	>>> next(LeaveOneGroupOut().split(X, y=np.arange(3), groups=groups))
+	Traceback (most recent call last):
+		...
+	ValueError: Found input variables with inconsistent numbers of samples: [4, 3, 4]
+	"""
+	return super().split(X, y, groups)
+```
+
+```python tab="PEP 727"
+def split(
+	self,
+	X: A[
+		npt.ArrayLike,
+		Doc("Shape ``(n_samples, n_features)``. Anything ``indexable`` accepts."),
+	],
+	y: A[
+		npt.ArrayLike | None,
+		Doc("Shape ``(n_samples,)``."),
+	] = None,
+	*,
+	groups: A[
+		npt.ArrayLike,
+		Doc("Shape ``(n_samples,)``."),
+	],
+) -> A[
+	Iterator[tuple[RowIndices, RowIndices]],
+	Doc("Train first, then test."),
+]:
+	"""Hold out one group per split.
+
+	>>> X = np.zeros((4, 2))
+	>>> groups = np.array([1, 1, 2, 2])
+	>>> def folds(**kw):
+	...     return [(a.tolist(), b.tolist())
+	...             for a, b in LeaveOneGroupOut().split(X, **kw)]
+	>>> folds(groups=groups)
+	[([2, 3], [0, 1]), ([0, 1], [2, 3])]
+
+	>>> folds(groups=groups) == folds(y=np.arange(4), groups=groups)
+	True
+	"""
+	return super().split(X, y, groups)
+```
+
+```python tab="Structs for input -> output"
+class GroupSplit(NamedTuple):
+	X: npt.ArrayLike
+	"""Shape ``(n_samples, n_features)``. Anything ``indexable`` accepts."""
+	groups: npt.ArrayLike
+	"""Shape ``(n_samples,)``."""
+	y: npt.ArrayLike | None = None
+	"""Shape ``(n_samples,)``."""
+
+
+type RowIndices np.ndarray[tuple[int], np.dtype[np.intp]]
+"""Row positions, in ascending order."""
+
+
+class Fold(NamedTuple):
+	train: RowIndices
+	test: RowIndices
+
+
+def split(self, inputs: GroupSplit, /) -> Iterator[Fold]:
+	"""Hold out one group per split.
+
+	>>> X = np.zeros((4, 2))
+	>>> groups = np.array([1, 1, 2, 2])
+	>>> for fold in LeaveOneGroupOut().split(GroupSplit(X, groups)):
+	...     print(fold.test)
+	[0 1]
+	[2 3]
+	"""
+	return super().split(inputs.X, inputs.y, inputs.groups)
+```
+
+:::
+
+<span class="pull-quote">The code is the documentation.</span>
+
+### Code Comments
 
 Because code comments exist in a channel outside of the program itself, they are subject to taste and culture. Shortly after joining a new company, my manager said *"Comments are future lies."* Back then it came across as a pragmatic perspective -- don't overspecify -- won through years of experience across diverse teams. The code comments that drift from the code and become lies sow confusion, and while wrong comments may not be "future _bugs_", they are certainly future annoyances.
 
