@@ -13,6 +13,7 @@ import rehypeTocWrap from "./src/utils/rehype-toc-wrap.ts";
 import rehypeTableWrap from "./src/utils/rehype-table-wrap.ts";
 import sitemap from "@astrojs/sitemap";
 import { mermaid } from "./src/plugins/mermaid";
+import { remarkAnnotatedCode } from "./src/plugins/remark-annotated-code.ts";
 import { remarkTabbedCode } from "./src/plugins/remark-tabbed-code.ts";
 
 // https://astro.build/config
@@ -37,6 +38,7 @@ export default defineConfig({
 			remarkGfm,
 			remarkDirective,
 			remarkTabbedCode,
+			remarkAnnotatedCode,
 			remarkMath,
 			[remarkToc, { heading: "Table of Contents", maxDepth: 3 }],
 		],

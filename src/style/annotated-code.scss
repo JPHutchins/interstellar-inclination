@@ -1,0 +1,38 @@
+.annotated-code {
+	margin-top: 22px;
+	margin-bottom: 22px;
+
+	.astro-code {
+		margin: 0;
+	}
+
+	& {
+		@media (max-width: 1024px) {
+			margin-left: -0.75rem;
+			margin-right: -0.75rem;
+			font-size: 0.75rem;
+		}
+	}
+
+	font-family:
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		Segoe UI,
+		Roboto,
+		Helvetica Neue,
+		Arial,
+		Noto Sans,
+		sans-serif;
+	font-size: 0.85rem;
+	background-color: var(--background-color-aside);
+}
+
+.tabbed-code-container .annotated-code {
+	margin: 0;
+}
+
+.code-header,
+.code-footer {
+	padding: 0.5rem 0.75rem;
+}
