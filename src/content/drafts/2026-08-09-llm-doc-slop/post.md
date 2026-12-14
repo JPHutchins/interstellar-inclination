@@ -39,7 +39,7 @@ preview: "Specification-driven development, documentation, and verbose code comm
 	}
 </style>
 
-I'd love to take more time with this and develop a more nuanced take, backed up with industry statistics, token-consumption benchmarks, and attempt to tease out some notion of "outcomes" -- and perhaps I will, someday -- but I am feeling like the problem of __excess prose within code-bases__ is metastasizing so quickly that I should at least get this _rant_ published.
+I'd love to take more time with this and develop a more nuanced take, backed up with industry statistics, token-consumption benchmarks, and attempt to tease out some notion of "outcomes" -- and perhaps I will, someday -- but I am feeling like the problem of __excess prose within computer programs__ is metastasizing so quickly that I should at least get this _rant_ published.
 
 ## The Single Source of Truth
 
@@ -64,7 +64,7 @@ Applied with an engineer's intuition, these principles result in more maintainab
 > 1. **SSOT**: A type is updated and results in errors across the code base signaling all the places that this change needs to be accounted for.
 > 2. **If it quacks like a duck**: The type is narrowly scoped and loosely-coupled (or type-erased) so that the maintainer doesn't realize that more changes were needed until bug reports start coming in.
 
-SSOT is the principle that makes humans capable of having useful context for the code base in which they are working -- the architecture, the design, and the implementation. So, do LLMs benefit the same for their own context? It does not matter: humans are the _architects and maintainers_ of these code bases regardless of how much of the _implementation_ was written by an LLM.
+SSOT is the principle that makes humans capable of having meaningful context for the code base in which they are working -- the architecture, the design, and the implementation. So, do LLMs benefit the same for their own context? It does not matter: humans are the _architects and maintainers_ of these code bases regardless of how much of the _implementation_ was written by an LLM.
 
 ## This is a New Problem
 
@@ -152,18 +152,18 @@ Gonzalez argues that there are two primary misconceptions that advocates of spec
 
 <span class="pull-quote">Code without a program</span>
 
-For my own thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT. (TODO: cite doctesters etc, link to future section)
+For my thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT.
 
 > **_Misconception 2: specification work must be more thoughtful than coding work_**
 >
-> Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will pour all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, and review of these detailed specification documents -- a so-called higher level of abstraction.
+> Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will pour all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, review, and maintenance of these detailed specification documents -- a so-called higher level of abstraction.
 > 
 
 At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable of this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
 
 In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. (citation needed to people suggesting this, popularity of grilling) Is that the "more thoughtful" work that we've enabled?
 
-TODO: the section below starts prognosticating and I'm not sure it's the right place.
+In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work that we've enabled?
 
 "What about planning and iterating with an LLM?" you might ask. Continue to generate these documents, but avoid the impulse to commit the documents to a code base unless the sole purpose of that code base is for collaborating and iterating on a massive agent-assisted planning phase. Treat the plans and specs as either private context between you and your agents or put it in a channel outside of the code base. I plan extensively when working with agents -- I even "plan the plans that plan plans" -- and my new favorite place to store this information is in a ticketing system like GitHub Issues, Jira, Linear, et. al. This provides a redundant durable storage location for local agent session, visibility of the process, enables handoff to other programmers or agents, and is does not rot the context of the code base the first time the code deviates from the ephemeral spec.
 
@@ -171,7 +171,9 @@ TODO: the section below starts prognosticating and I'm not sure it's the right p
 >
 > It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
 >
-> LLMs are very good at writing in functional programming languages and styles (citation needed) because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving extremely rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing, terse, expressive, provably correct code, not those writing prose specifications and tacitly accepting the _ad-absurdum_ outcome that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
+> LLMs are very good at writing in functional programming languages and styles (citation needed) because at allows writing the program _declaratively_ -- describing **what** the program is doing -- rather than _imperatively_ -- defining **how** the program works. Code is provably correct by the type system, statically analyzed for further characteristics, and runtime-tested when required. That said, we still don't have "the perfect programming language". Languages are evolving rapidly -- with help from LLMs! -- and I'm betting on the programmers that continue to produce elegant abstractions for writing terse, expressive, provably correct code, rather than those writing prose specifications and tacitly accepting the _ad-absurdum_ future that LLMs should be allowed to write code that only they can understand, or even byte-code itself.
+
+"What about planning and iterating with an LLM?" you might ask. I'd say that you should continue to generate these documents -- I do. Treat these plans and specs as either private context for you and your agents or put it in a channel outside of the code repository. I plan extensively when working with agents -- I even "plan the plans that plan plans" -- and my new favorite place to store them is in a ticketing system like GitHub Issues, Jira, Linear, et. al., but anythong works. This provides redundant durable storage for local agents, organizational visibility of your process, and enables handoff to other programmers or agents. Most importantly, it does not rot the context of the repository the first time the code deviates from this ephemeral plan.
 
 ### Documentation
 
@@ -183,17 +185,20 @@ Overspecification has given you a head start at context-rotted spaghetti-code, s
 
 Hmmmm, this is sorta the main thesis, so it probably needs to be tighter and earlier. This section is just an aside about "user facing documentation".
 
-Internal, maintainer-facing documentation that is not tightly coupled to the code is never necessary. The justification is straightforward: the audience is programmers who can read the program in order to understand what it does. As we invent better programming languages, this becomes more efficient. In the meanwhile we have tools like docstrings, debug logs, linters, test suites, formatters, static analysis, LLMs, and more. On the other hand, external, user-facing documentation, particularly that intended for non-programmers, _may_ benefit from loosely-coupled prose describing _how_ or _why_ to use the program.
+Internal, maintainer-facing documentation that is not tightly coupled to the code is never necessary. The justification is straightforward: the audience is programmers who can read the code in order to understand what it does. As we invent better programming languages, this becomes more efficient. In the meanwhile we have tools like docstrings, debug logs, linters, test suites, formatters, static analysis, LLMs, and more. On the other hand, external, user-facing documentation, particularly that intended for non-programmers, _may_ benefit from loosely-coupled prose describing _how_ or _why_ to use the program.
 
-This post will close with my suggestions and discuss the evolution of my own workflow, but documentation is a special case that doesn't really fit with my overall recommendation.
+This post will close with proactive suggestions and discuss the evolution of my own workflow, but documentation is a special case that has diverse needs.
 
-1. You probably don't need documentation yet. How many people are on the project? How complex is it? How settled is the architecture? A good way to tell whether or not you would benefit from documentation is by your tolerance to breaking changes. If your tolerance is "zero, and we backport every LTS release", your project much more _ready_ for documentation because it is relatively static compared with the pace of most software in 2026.
-2. Documentation does not have to be in the same repository. It doesn't even need to be in a repository at all. Documentation can be published as an article highlighting some "cool stuff".
+1. You probably don't need documentation (yet). How many people are on the project? How complex is it? How settled is the architecture? A good way to tell whether or not you would benefit from documentation is by your tolerance to breaking changes. If your tolerance is "zero, and we backport every LTS release", your project much more _ready_ for documentation because it is relatively static compared with the pace of most software in 2026.
+2. Documentation does not have to be in the same repository. It doesn't even need to be in a repository at all. Documentation can be published as an article highlighting some "cool stuff you did".
 3. Documentation can be generated from the code. This is a preview of the next section on code comments, but it is my preferred means of producing "pretty" documentation if I want it (I don't). TODO: warnings about bad docstrings
+4. Consider having contributors write the documentation instead of LLMs -- 😲 -- so that it really captures the most important points succinctly.
 
-Where does that leave documentation for developers? This is something I am very passionate about as a so-called _self-taught_ programmer because I remember the bitter frustration seeing obscure `sh` incantations and lacking the context to know how to use them. Fortunately things have gotten much better! I am older, wiser, and understand that `sh`-descendants are trash languages that should _never_ be used anyway. So, other than avoiding archaic, error-prone, boomer tooling, am I actually recommending something for onboarding new developers to your project?
+Where does that leave documentation for developers? This is something I am very passionate about as a so-called _self-taught_ programmer because I remember the bitter frustration I'd feel seeing obscure `sh` incantations and lacking the background to know how/where to use them. Fortunately things have gotten much better! I am older, wiser, and understand that `sh`-descendants are trash languages that should _never_ be used anyway. So, other than avoiding archaic, error-prone, boomer tooling, am I actually recommending something for onboarding new developers to your project?
 
-Yeah: code, not prose.
+Yeah.
+
+#### Code, Not Prose
 
 Here's what I want to see in a README.md or CONTRIBUTING.md:
 
@@ -210,7 +215,7 @@ nix develop
 Use `camas` to see and run tasks.
 ```
 
-"Wow. There's nothing here, this is useless." After they enter `nix develop` -- which configured a reproducible environment on their machine -- they will find `camas --list` and figure out _what_ tasks are available:
+Imagine a new contributor seeing this for the first time -- they might be pretty worried. "Wow. There's nothing here, this is useless." But, after they enter `nix develop` -- which configured a reproducible environment on their machine -- they will find `camas --list` and figure out _what_ tasks are available:
 ```console
 ➜ nix develop
 ...nix things happen
@@ -227,7 +232,7 @@ Available tasks from /home/jp/llm-doc-slop/tasks.py:
   test_fast            cargo nextest run --all-features  ~6.19s
 ```
 
-That's everything that most contributors are going to need for now. But when they get curious, they now know _where_ those tasks are defined: `tasks.py`.
+That's everything that most contributors are going to need for now: they have a development environment and know how to build the software and run the tests. When they get curious, they also know _where_ those tasks are defined: `tasks.py`.
 ```python
 from camas import Parallel, Sequential, Task
 clippy_fix_fast = Task(
@@ -241,7 +246,7 @@ all = Parallel(rust, cross, vscode)
 ```
 This is great! Knowing _where_ tasks were defined lead them to learn _how_ to define tasks. And that notation for `all` makes more sense now -- `rust | cross | vscode.all` -- "It's a parallel composition of three task nodes... wow, I wonder if that's fully hierarchical and type safe?" they think.
 
-If they get even more curious about the project dependencies, they can dig all the way into the `flake.nix` to understand where these dependencies came from and how to declare others.
+If they get even more curious about the project dependencies, they can look at the `flake.nix` to understand where these dependencies came from and how to declare others.
 ```nix
 inputs = {
 	nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -258,9 +263,9 @@ inputs = {
 };
 ```
 
-There is no benefit to repeating in prose "we use `camas` for running tasks" or "use `camas test` to run tests.
+There is no benefit to repeating in prose "use `camas check` to run the tests and linters" or "we use crane for building rust in nix", but there is harm: the code will no longer be the SSOT.
 
-Finally, there is no truer SSOT for development environment setup than the continuous integration itself:
+Finally, there is no truer "rubber meets the road" location for development environment setup than the continuous integration itself:
 ```yaml
 validate:
 	runs-on: ubuntu-latest
@@ -272,16 +277,48 @@ validate:
 
 I am (painfully) aware that it's not possible to have such a clean development environment for most projects and most tooling, so it's really helpful to have a procedural example -- like the GitHub Actions "steps" above -- when declarative tooling is not available.
 
+Eliminating documentation from the loosely-coupled prose documents in your repository is not enough. Even the tightly-coupled documentation on your types, constants, and functions can violate SSOT with the very lines of code it's meant to document.
 
+Even the tightly-coupled documentation on your types, constants, and functions can violate SSOT with the very lines of code it's meant to document. Exhibit: [`LeaveOneGroupOut.split`](https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1420-L1444) from scikit-learn.
 
+```python
+def split(self, X, y=None, groups=None):
+```
 
-Anti-patterns from https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1420-L1444
-- function inputs -- `X`, `y`, and `groups` -- lack types
-- names are repeated in docs (SSOT violation)
-- function lacks return type
-- the documentation is not checkable
+The signature tells us almost nothing -- `X` is required, `y` and `groups` are optional, and something gets split, probably `X`? -- so a two-dozen-line docstring (the "Original" tab below) steps in to do the type system's job in prose:
 
-The "Improved" version eliminates the SSOT violations by creating new types for the parameters and return types allowing tight-coupling of the docstring to the type (and parameter).
+- the parameters and return value lack types
+- parameter names are repeated in the docs (SSOT violation)
+- none of the prose is checkable
+- and some of it is *false*
+
+That last one deserves a closer look. The signature says `groups=None`: optional. But the docstring entry for `groups` quietly omits the `default=None` notation that `X` and `y` carry, and the sibling method `get_n_splits` [says the quiet part out loud](https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1404-L1408):
+
+```text
+groups : array-like of shape (n_samples,), default=None
+    ... This 'groups' parameter must always be specified to
+    calculate the number of splits, though the other parameters can be
+    omitted.
+```
+
+"Default is `None`; must always be specified." The parameter is *required*, and the truth lives in a third place entirely -- [the runtime](https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1378-L1379):
+
+```python
+if groups is None:
+    raise ValueError("The 'groups' parameter should not be None.")
+```
+
+One parameter's contract, smeared across three channels: a signature that says "optional," a docstring that says "actually, required," and a `ValueError` that enforces it -- at runtime, in your notebook or CI, instead of in your editor. (`split` is a generator, so it won't even raise when you call it -- only when you begin iterating.) Why doesn't the signature just require it? Because `split` is one signature shared by *every* cross-validator, including those, like `KFold`, for which `groups` is meaningless. `=None` is the ambiguity that lets two incompatible contracts share a signature, and the docstring is left absorbing the difference -- in uncheckable prose.
+
+And what does `LeaveOneGroupOut.split` actually *do*?
+
+```python
+    return super().split(X, y, groups)
+```
+
+That's the whole body. The override doesn't change behavior; it exists to host the docstring. Meanwhile, the things prose is uniquely qualified to tell us go unsaid: splits are yielded in [sorted group-label order](https://github.com/scikit-learn/scikit-learn/blob/cedc9d8c5f868b70eeae8b18f18c83675cdd1a36/sklearn/model_selection/_split.py#L1384-L1391), the number of splits equals the number of unique groups, and fewer than two groups raises -- at runtime, again. The prose budget was spent restating the types, badly, leaving nothing for the semantics that only prose can carry.
+
+The "Improved" version eliminates the SSOT violations by creating new types, tightly coupling each docstring to its type. It also makes `groups` keyword-only and required -- honest, but breaking for positional callers, which is why this work has to happen *before* an API is public.
 
 :::tabbed-code
 
