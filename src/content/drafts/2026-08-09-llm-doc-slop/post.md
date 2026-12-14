@@ -47,7 +47,7 @@ I'd love to take more time with this and develop a more nuanced take, backed up 
 
 Software development has a principle that some (TODO: joke citation "me") hold sacred: the "**S**ingle **S**ource **O**f **T**ruth" principle, usually abbreviated to "SSOT". SSOT is the philosophy that expands _The Pragmatic Programmer's_ (TODO: citation) "**D**on't **R**epeat **Y**ourself" ("DRY") beyond the code and into the documentation and other long-lived assets like databases or other records.
 
-Applied with an engineer's intuition, these principles result in more maintainable software. As time goes on, custody may shift hands multiple times, and the SSOT makes transferring and rebuilding _context_ for the code base easier. Here are some mundane examples from an engineer's day-to-day:
+Applied with an engineer's intuition, these principles result in more maintainable software. As time goes on, custody may change hands multiple times, and the SSOT makes transferring and rebuilding _context_ for the code base easier. Here are some mundane examples from an engineer's day-to-day:
 
 > **Functions**
 > 
@@ -94,13 +94,13 @@ The industry response to Opus 4.5 was rapid, and this was not a collective hallu
 
 > [!NOTE] Author's note
 > 
-> The statement "Claude Code is writing itself" is factually inaccurate and misrepresents what Boris Cherny was saying. But the internet had a field day with it,  to Anthropic's (presumed) delight, since it helps prop up AGI delusions like self-improving models and the "singularity".
+> The statement "Claude Code is writing itself" is factually inaccurate and misrepresents what Boris Cherny was saying. But the internet had a field day with it,  to Anthropic's (presumed) delight, since it helps prop up artificial general intelligence delusions like recursive self improvement and the "singularity".
 
 ### Today
 
 I may have been skeptical about LLM-assisted development throughout the "vibe-coding" era -- and I am still skeptical about the true cost (citation) -- but I use Claude Code with Opus 5 (or lately deepseek-flash-v4-0731 and deepseek-pro-v4-0813) everyday. I "haven't written much code" in 2026, yet I've produced more code than ever. Not only do I use LLMs for professional and hobby development, I am even creating tools that use, or are used by, LLMs: [camas, a task runner with MCP support (static analysis guard rails for LLM slop)](https://github.com/JPhutchins/camas) and [code-review, which is working really well for me and changing how I iterate on OSS](TODO link to blog article here).
 
-This is all to say that I think LLM-assisted development is a good thing -- setting aside economic (citation) and environmental problems (citation) for sake of argument -- that can be a net positive for the pace of important technological developments across all industries.
+This is all to say that I think LLM-assisted development is a good thing -- setting aside economic (citation) and environmental problems (citation) for sake of argument -- that can be a net positive for the pace of software-assisted research and development across industries.
 
 But I'm deeply concerned by how it's being used.
 
@@ -122,9 +122,9 @@ Checkout this reply to Karpathy's tweet from Yuchen Jin.
 >
 > <cite>Yuchen Jin ([X, 2025-12-26](https://x.com/Yuchenj_UW/status/2004612206403444973))</cite>
 
-In as much as this rant _has_ a thesis, it is that prose is not suitable to replace -- or even augment -- programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, right now than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
+In as much as this rant _has_ a thesis, it is that prose is not suitable to replace -- or even augment -- programming languages. The view that it can, stems from a _belief_ -- a faith, a manifestation -- that we have already invented a _good programming language_, on top of which we are now building further abstractions. We have not. We have not developed "the perfect programming language" or "the perfect machine architecture" or "the perfect instruction sets". I feel there is nothing more dangerous in software, or the wider tech industry, than a _faith in existing technology_. It's a nihilistic "end of history" kind of capitulation to the AI-hype wave.
 
-A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them. Stochastics instead of determinism.
+A new paradigm instead of progress. A cash-in instead of continued investment. Replace workers instead of empower them (TODO doctorow citation or subsection). Stochastics instead of determinism.
 
 **Prose instead of code.**
 
@@ -148,24 +148,26 @@ Gonzalez argues that there are two primary misconceptions that advocates of spec
 
 > **_Misconception 1: specification documents are simpler than the corresponding code_**
 >
-> She demonstrates that by the time the specification document sufficiently covers the required specificity, not only has it become complex, but it has stumbled and can only proceed on the crutch of _code snippets themselves_.
+> She demonstrates that by the time the specification document sufficiently covers the required specificity, not only has it become complex, but it has stumbled and can only prop itself up on the crutches of _code snippets themselves_.
 
 <span class="pull-quote">Code without a program</span>
 
-For my thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT.
+For my own thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT. (TODO: cite doctesters etc, link to future section)
 
 > **_Misconception 2: specification work must be more thoughtful than coding work_**
 >
 > Gonzalez argues that spec-driven-development relies on a misplaced belief that workers will pour all of their "new found extra time" (citation needed to justify the scare quotes) into the construction, reading, and review of these detailed specification documents -- a so-called higher level of abstraction.
 > 
 
-At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable ot this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
+At the same time, the industry is in a race to capitalize on efficiency gains by laying off workers (citations), no longer investing in training engineers capable of this work (citations), or arguing that some jobs can be replaced completely (who writes that spec then?) (citations).
 
-In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. Is that the "more thoughtful" work that we've enabled?
+In industry practice, it's worse than you might think: **_we are writing the spec documents using LLMs_**. (citation needed to people suggesting this, popularity of grilling) Is that the "more thoughtful" work that we've enabled?
+
+TODO: the section below starts prognosticating and I'm not sure it's the right place.
 
 "What about planning and iterating with an LLM?" you might ask. Continue to generate these documents, but avoid the impulse to commit the documents to a code base unless the sole purpose of that code base is for collaborating and iterating on a massive agent-assisted planning phase. Treat the plans and specs as either private context between you and your agents or put it in a channel outside of the code base. I plan extensively when working with agents -- I even "plan the plans that plan plans" -- and my new favorite place to store this information is in a ticketing system like GitHub Issues, Jira, Linear, et. al. This provides a redundant durable storage location for local agent session, visibility of the process, enables handoff to other programmers or agents, and is does not rot the context of the code base the first time the code deviates from the ephemeral spec.
 
-> [!NOTE] The Higher Level of Abstraction
+> [!NOTE] The Higher Level of Abstraction (TOO RANTY and self-congratulatory)
 >
 > It should surprise no one that proponents of functional programming, like myself and Gonzalez, are included in the chorus proclaiming that spec-driven-development will not work. That is because functional programmers are engaged in building the higher levels of abstraction that make programs more complete, expressive, efficient, and above all, provably (citation to program correctness problem) correct.
 >
@@ -174,10 +176,14 @@ In industry practice, it's worse than you might think: **_we are writing the spe
 ### Documentation
 
 > TODO: overlaps with specs and comments. Support user-facing prose that lacks specificity and is not falsifiable. Note that documentation can be enhanced to be more safe; use doctests if documentation must be in a document format; but prefer generating documentation from code comments to get tight-coupling. You (or an LLM) are more likely to remember to update the docs if they are right next to one another in code. The key is to avoid SSOT violations.
+>
+> And actually, this is again presenting solutions instead of explaining problems. So ideally we move to a solutions section, then link, or say "but we address this later".
 
-Overspecification has given you a head start at context rotted spaghetti code, so now it's time to add the sauce: precise out-of-band documentation that contradicts both your specification and code!
+Overspecification has given you a head start at context-rotted spaghetti-code, so now it's time to add the sauce: precise out-of-band documentation that contradicts both your specification and code!
 
-Internal, maintainer-facing documentation that is not tightly coupled to the code is never necessary. The justification is straightforward: the audience is programmers who can read the code in order to understand what it does. As we invent better programming languages, this becomes more efficient. In the meanwhile we have tools like docstrings, debug logs, linters, test suites, formatters, static analysis, LLMs, and more. On the other hand, external, user-facing documentation, particularly that intended for non-programmers, _may_ benefit from loosely-coupled prose describing _how_ or _why_ to use the program.
+Hmmmm, this is sorta the main thesis, so it probably needs to be tighter and earlier. This section is just an aside about "user facing documentation".
+
+Internal, maintainer-facing documentation that is not tightly coupled to the code is never necessary. The justification is straightforward: the audience is programmers who can read the program in order to understand what it does. As we invent better programming languages, this becomes more efficient. In the meanwhile we have tools like docstrings, debug logs, linters, test suites, formatters, static analysis, LLMs, and more. On the other hand, external, user-facing documentation, particularly that intended for non-programmers, _may_ benefit from loosely-coupled prose describing _how_ or _why_ to use the program.
 
 This post will close with my suggestions and discuss the evolution of my own workflow, but documentation is a special case that doesn't really fit with my overall recommendation.
 
@@ -448,15 +454,17 @@ Of course, not all code comments are equal, and I'm putting forward this hierarc
 
 **Doctests**
 
-Doctests are embedded within prose but they are _not prose_, they are not "code without a program", and they should be used always; no notes 💅. For the uninitiated -- first, sorry that you're just hearing this! -- doctests are example code in a docstring, or other prose, that are executable. They have their origins in Literate Programming (citation needed) and the modern design is lead by Python's introduction of the builtin [`doctest`](https://docs.python.org/3/library/doctest.html) module [in 2001](https://docs.python.org/3/whatsnew/2.1.html). Since then, other languages (or libraries), have added support in C++, Haskell, Elm, Rust, Elixir, and more. (citation wikipedia doctest)
+Doctests are embedded within prose but they are _not prose_, they are not "code without a program", and they should be used always; no notes 💅. For the uninitiated -- oh, how exciting! -- doctests are example code in a docstring, or other prose, that are executable. They have their origins in Literate Programming (citation needed) and the modern design is lead by Python's introduction of the builtin [`doctest`](https://docs.python.org/3/library/doctest.html) module [in 2001](https://docs.python.org/3/whatsnew/2.1.html). Since then, other languages (or libraries), have added support in C++, Haskell, Elm, Rust, Elixir, and more. (citation wikipedia doctest)
 
-TODO: establish through-line that the reason these are acceptable is because they are checkable. An LLM can "check its work".
+TODO: establish through-line that the reason these are acceptable is because they are checkable. An LLM can "check its work". TODO: add section on epistimology
 
 **Docstrings**
 
 Docstrings _are prose_, but their syntax is narrowly defined in ways that enable programmatic capabilities. Some common examples include editor hints, editor linking (in-editor hyperlinks to other `<file>:<line>`), and pretty documentation generation (like [rustdoc](https://doc.rust-lang.org/rustdoc/what-is-rustdoc.html)).
 
-Docstrings are valuable; they enable fluent navigation of code, the generation of pretty, publishable, documentation, and a place to explain how the code is meant to be used with examples in doctest blocks to prevent drift.
+Docstrings are valuable; they enable fluent navigation of code, the generation of pretty, publishable, documentation, as well as a place for the programmer -- not an LLM -- to explain how public types and functions are meant to be used, with examples in doctest blocks as verification. Indeed, docstrings are (usually) required to enable doctests, and it is perfectly reasonable for the doctest to be the only thing contained within the docstring.
+
+TODO: do we well-enough cover that docstrings that violate SSOT? Can be avoided with good names and types.
 
  **Inline Comments**
 
@@ -465,7 +473,7 @@ Inline comments are prose that is ignored by the compilers/interpreters/linters.
 <hr>
 <br>
 
-Serendipitously, Jon Gjengset published a post, [On comments](https://blog.helsing.ai/posts/on-comments/), on August 7th 2026, just a few weeks before publication of this post. I recommend jumping to that now since it establishes some principles that Gjengset and I agree on, but also many that I will be arguing against, with urgency. Let's begin with common ground: when we need to communicate in prose, we should be answer **_"Why?"_, not _"What?"_**.
+Serendipitously, Jon Gjengset published a post, [On comments](https://blog.helsing.ai/posts/on-comments/), on August 7th 2026, just a few weeks before publication of this post. I recommend jumping to that now since it establishes some principles that Gjengset and I agree on, but also many that I will be arguing against, with urgency. Let's begin with common ground: when we need to communicate in prose, we should answer **_"Why?"_, not _"What?"_**.
 
 Gjengset gives nine examples of inline code comments justifying some aspect of the code. I'll add: in the era of LLMs, those explanations can help to avoid tedious relitigation with every agent that comes upon it!
 
@@ -482,17 +490,17 @@ The last one is not a _why_, which we will discuss later, in specificity:
 
 9. **Algorithm outlines**: _what_ and/or _how_ this algorithm works (the _why_ overlaps with the first 8 examples)
 
-Examples 1 - 8 are places where prose is required because they are inexpressible in the code itself -- they originate from a different domain entirely. For example "why something is incomplete" may be a business decision; "references" and "tradeoffs" may be grounded by institutional knowledge; "load-bearing choices" may be made due to requirements given by stakeholders.
+Examples 1 - 8 are places where prose is required because they are inexpressible in the programming language itself -- they originate from a different domain entirely. For example "why something is incomplete" may be a business decision; "references" and "tradeoffs" may be grounded by institutional knowledge; "load-bearing choices" may be made due to requirements given by stakeholders.
 
-Where Gjengset and I diverge is in the chosen _channel for this prose; Gjengset is providing broad encouragement for that channel being _inline comments_, whereas I will only concede the most critical examples and suggest other channels as much as possible. For example, sometimes inline comments are justified by severity of absence and code convention itself, like Rust's `// SAFETY:` prose. Rust is not always capable of providing safety AND performance, so it provides the `unsafe { }` block escape hatch -- "out of the fryer and into the frying pan" (the frying pan is C) -- and encourages that the safety of the unsafe block be documented in this _external channel_; an inline comment explaining what safety the unsafe block has and _why Rust cannot express it_.
+Where Gjengset and I diverge is in the chosen _channel_ for this prose; Gjengset is providing broad encouragement for that channel being _inline comments_, something I will concede for only the most critical examples, and suggest other channels as much as possible. For example, sometimes inline comments are justified by severity of absence and code convention itself, like Rust's `// SAFETY:` prose. Rust is not always capable of providing safety AND performance, so it provides the `unsafe { }` block escape hatch -- "out of the fryer and into the frying pan" (the frying pan is C) -- and encourages that the safety of the unsafe block be documented in this _external channel_; an unverifiable (TODO link Miri, or is it Kani?) inline comment explaining what safety the unsafe block has and _why Rust cannot express it_. Which is all to say that it is possible to write safe, unsafe Rust, just like it is possible to write safe C; it needs a programmer's reasoning and intuition.
 
-Before I suggest alternative channels and the coercion of agent compliance, let's explore the channels already discussed that are _usually_ more appropriate than inline comments: the language itself, including its own doctests and docstrings. Indeed it's another point of agreement between Gjengset and I:
+Before I suggest alternative channels and the coercion of agent compliance, let's explore the channels already discussed that are _usually_ more appropriate than inline comments: the language itself -- its syntax, type system, doctests and docstrings. Indeed it's another point of agreement between Gjengset and I:
 
 > <span class="quote-mark" aria-hidden="true">&ldquo;</span>Hopefully it goes without saying that you should avoid writing code with such invisible invariants if at all possible (eg, using types in languages with expressive type systems). And that having good assertions and testing is important to catch things like this. After all, sometimes people don't read comments even if they're perfectly placed and phrased. But sometimes the best we can do is a strategically placed comment.
 >
 > <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
 
-Unfortunately, the given examples are demonstrably not "the best we can do" because they do not take advantage of the features that would harbor them in the language rather than set them to sea in prose.
+Unfortunately, the given examples are demonstrably not "the best we can do" because they do not take advantage of the features that would harbor them in the language rather than set them adrift in a sea of prose.
 
 **Types**
 
@@ -502,7 +510,7 @@ Unfortunately, the given examples are demonstrably not "the best we can do" beca
 >
 > <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
 
-Prose is the wrong channel because we never need for Rust to "assume" anything about the types. We can make the following improvements:
+Prose is the wrong channel because we don't need Rust to "assume" anything about the types. We can make the following improvements:
 
 - Remove "This map's key is really (Tag, Key, requesting_shard)" in favor of self-documenting types
 - Remove "Buffered upquery responses waiting for more replay pieces" in favor of its already expressive type name
@@ -595,6 +603,100 @@ const MTU_PPPOE: Mtu = Mtu(EETHERNET_RFC_894_MTU.0 - PPPOE_OVERHEAD);
 I'm OK with code comments that I have written or reviewed, and have a very narrow purpose, such as helping users understand how to use an API.
 
 Mostly, I don't think code needs to have comments because they are commonly a dangerous SSOT violation, and I can finally describe an alternative that works with-or-without LLMs.
+
+TODO: Another beat. Carefully written prose interleaved with code assumes that we are still in the era of "carefully written code" or "a software engineer only writes 50 lines of code a day". I don't think people will argue with this. So now, if we don't have that careful pace, with meticulously crafted prose and thorough peer review, should we keep up the same practices. I am arguing no, we need more sophisticated languages that provide the deterministic guard rails for generative programming.
+
+I've got some preliminary numbers here. And it feels right. I've been feeling like "I" write 3,000 lines a day. Lately it's been bloated by unattended "review loop" runs that I am experimenting with via code-review (link), but that is exactly the kind of pace that we're seeing right now. I have to say that I feel strange sense of shame about it; that I couldn't possibly vouch for it all, review it all. And to be fair, the vast majority it is on my own personal OSS projects, not professional work, so I am putting only my credibility, not my job, in peril. But that's what this article is about. How to enforce quality with such a pace!
+
+```
+Here they are.
+
+Headline
+
+┌──────────────────────┬──────────────────────────────────────────────────────┐
+│                      │                                                      │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ Commits              │ 974 (826 on default branches)                        │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ PRs opened           │ 247 — 199 merged, 48 still open                      │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ Code written         │ 108,836 additions / 29,226 deletions = 138,062 churn │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ Raw churn incl. junk │ 184,198                                              │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ Active days          │ 29 of 31, mean 33.6 commits/active day               │
+└──────────────────────┴──────────────────────────────────────────────────────┘
+
+By org
+
+owner                     PRs    code +   code -  code churn  raw churn
+JPHutchins                205    62,199   14,118      76,317     87,543
+client-1                    8    28,939   10,322      39,261     51,600
+client-2                   17     9,171    2,615      11,786     16,212
+client-3                   11     8,321    1,825      10,146     27,947
+s-zeng                      1         0      299         299        532
+intercreate                 2        85       11          96         96
+pyserial                    1        85       11          96         96
+zephyrproject-rtos          1        36       25          61         61
+makerspet                   1         0        0           0        111
+
+client-1 is the density outlier — 8 PRs carrying 39k lines, ~4,900 per PR. And client-3 is where the junk concentrates: 10,146 code lines out of 27,947 raw, because that generated netlist lives there.
+
+Top repos
+
+client-1/client-1-project-1       5 PRs    34,942
+JPHutchins/salix                 55 PRs    33,650
+JPHutchins/code-review           49 PRs    17,161
+JPHutchins/jphfmt                62 PRs    10,823
+JPHutchins/camas                 22 PRs     9,480
+client-2/client-2-project-1       6 PRs     8,410
+client-3/client-3-project-1      10 PRs     6,623
+JPHutchins/dhall-python          10 PRs     4,731
+
+jphfmt has the most PRs (62) but a third of client-1-project-1' lines from 5 — tight iterative loop vs. big drops.
+
+By language
+
+.py     596 files    55,392 +   12,640 -   68,032   49.3%
+.c      252 files    17,686 +    7,006 -   24,692   17.9%
+.ts     307 files    16,062 +    2,760 -   18,822   13.6%
+.rs     214 files    13,503 +    4,058 -   17,561   12.7%
+.h       85 files     2,150 +      430 -    2,580    1.9%
+.tsx     36 files     1,304 +      902 -    2,206    1.6%
+.dhall  379 files       884 +    1,196 -    2,080    1.5%
+
+Python is half your month. .dhall is the interesting one — 379 files touched for only 2,080 lines, and net negative. Lots of small edits across a wide surface.
+
+PR size
+
+Median 243 lines, mean 772 — so the mean is a lie told by three PRs over 5k.
+
+tiny  <50        41 PRs
+small 50-200     69 PRs
+medium 200-1k   100 PRs   <- the real center of gravity
+large 1k-5k      34 PRs
+huge  >5k         3 PRs   (largest: 50,921)
+
+Cadence
+
+2026-07-31 Fri 148 ████████████████████████████████████████
+2026-08-15 Sat 115 ███████████████████████████████
+2026-08-04 Tue  84 ███████████████████████
+2026-08-14 Fri  67 ██████████████████
+2026-08-16 Sun  51 ██████████████
+
+By weekday — Friday and Saturday are your heaviest, Wednesday your lightest:
+
+Mon   85 ██████████████
+Tue  160 ███████████████████████████
+Wed   64 ███████████
+Thu   96 ████████████████
+Fri  267 █████████████████████████████████████████████
+Sat  204 ██████████████████████████████████
+Sun   98 █████████████████
+
+Only two zero days: Jul 25 and Aug 2, both weekends. Peak hours are 16:00–19:00 UTC with a long tail past midnight — though those are the timezone offsets as recorded in the commits, so read them as UTC, not as your local clock.
+```
 
 TODO: this section is boring and should be an appendix or something. Move on directly to the "sampling theory" concept of WHERE to put the new wealth of prose where it can't do further harm.
 
