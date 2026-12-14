@@ -8,21 +8,43 @@ const { tags } = Astro.props;
 
 {
 	tags.length > 0 ? (
-		<div class="tag-filter" role="group" aria-label="Filter posts by tag">
-			<button type="button" class="filter-pill is-active" data-tag="" aria-pressed="true">
-				All
-			</button>
-			{tags.map((tag) => (
-				<button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
-					{tag}
+		<details class="tag-filter-details">
+			<summary>Filter by tagged topics</summary>
+			<div class="tag-filter" role="group" aria-label="Filter posts by tag">
+				<button type="button" class="filter-pill is-active" data-tag="" aria-pressed="true">
+					All
 				</button>
-			))}
-		</div>
+				{tags.map((tag) => (
+					<button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
+						{tag}
+					</button>
+				))}
+			</div>
+		</details>
 	) : null
 }
 
 <style lang="scss">
 	@use "../../style/pill" as *;
+
+	.tag-filter-details {
+		font-size: 0.9rem;
+		opacity: 0.8;
+		font-family:
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			Segoe UI,
+			Roboto,
+			Helvetica Neue,
+			Arial,
+			Noto Sans,
+			sans-serif;
+		summary {
+			cursor: pointer;
+			margin-bottom: 0.5rem;
+		}
+	}
 
 	.tag-filter {
 		display: flex;

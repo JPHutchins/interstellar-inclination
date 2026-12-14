@@ -13,14 +13,10 @@ const allTags = [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => 
 	title="Crumpled Paper"
 	description="The personal blog of JP Hutchins — technical writing on firmware, Python, developer experience, functional programming, and type systems."
 >
-	<div class="post-header container">
-		<h1 class="post-title">Posts</h1>
-	</div>
 	<div class="content container">
 		<p class="llm-note">All posts written without LLM assistance unless otherwise noted.</p>
-	</div>
-	<div class="content container">
 		<TagFilter tags={allTags} />
+		<hr>
 		<div class="post-list h-feed">
 			<data class="p-name" value="Crumpled Paper" hidden></data>
 			<a class="p-author h-card" href="/" hidden>JP Hutchins</a>
