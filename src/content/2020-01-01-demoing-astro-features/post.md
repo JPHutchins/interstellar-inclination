@@ -9,22 +9,6 @@ preview: |
     inline code, code blocks, etc.
 ---
 
-<style>
-	.panel-annotated {
-		border: 2px solid var(--background-color-aside);
-		overflow: hidden;
-        border-left: 2px solid black;
-	}
-
-	.panel-annotated .code-header {
-		font-family: "Libertinus Serif", serif;
-		font-weight: 700;
-		font-style: italic;
-		letter-spacing: 0.02em;
-		
-	}
-</style>
-
 This is a demo of some of the Astro features available to this website.
 
 ## Generate the Table of Contents

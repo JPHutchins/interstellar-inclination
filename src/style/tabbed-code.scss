@@ -1,34 +1,39 @@
 .tabbed-code-container {
 	margin-top: 22px;
 	margin-bottom: 22px;
+	border: 2px solid var(--background-color-aside);
+	overflow: hidden;
+	border-left: 2px solid black;
 }
 
 .tab-buttons {
 	display: flex;
 	flex-wrap: wrap;
-	background: #1a1a1a;
+	background: var(--background-color-aside);
 	overflow: hidden;
+	border-bottom: 1px solid #555;
 }
 
 .tab-button {
-	background: #333;
-	color: #ccc;
+	background: var(--background-color-aside);
+	color: var(--text-color-alt);
 	border: none;
 	padding: 8px 16px;
 	cursor: pointer;
 	font-family: "Fira Code", monospace;
 	font-size: 0.8rem;
 	border-right: 1px solid #555;
+
 	flex-shrink: 0;
 
 	&:hover {
-		background: #444;
-		color: #fff;
+		background: var(--background-color-alt);
+		color: var(--text-color);
 	}
 
 	&.active {
-		background: black;
-		color: #fff;
+		background: var(--background-color-alt);
+		color: var(--text-color);
 	}
 
 	&:last-child {
