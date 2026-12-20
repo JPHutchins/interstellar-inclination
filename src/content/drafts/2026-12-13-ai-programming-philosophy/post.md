@@ -87,13 +87,13 @@ Humans, for all of our limits, contain an ocean of context compared to an LLM's 
 
 <div class="button-container">
 	<div class="button">
-	Add To Cart
+	Add to Cart
 	</div>
 </div>
 
 <br>
 
-And so, imagine yourself gazing upon the stale salmon-orange hue of the button, rotting on the screen like the fallen leaves of the preceding season, assessing the provided design with its merry-rudolph-red background, and just _knowing_ that Meredith would NOT have signed off on this contrast ratio, let alone that it's RED AND GREEN as-in red-green-colorblind, and Jamal must not have seen it, because his team would have wanted to compare it to the late-winter color ways, and really, thank god that the design team sent this today, because I need to send a message to get everyone synced. Wait... what is this note in the design that says "jingle bells 🧑‍🎄 - seasonal quivering!!!"? What is "seasonal quivering"!?!?!?
+And so, imagine yourself gazing upon the stale salmon-orange hue of the button, rotting on the screen like the fallen leaves of the preceding season, assessing the provided design with its merry-rudolph-red background, and just _knowing_ that Meredith would NOT have signed off on this contrast ratio, let alone that it's RED AND GREEN as-in red-green-colorblind, and Jamal must not have seen it, because his team would have wanted to compare it to the late-winter color ways, and really, thank god that the design team sent this today, because I need to send a message to get everyone synced. Wait... what is this note in the design that says "jingle bells 🧑‍🎄 - festive quivering!!!"? What is "festive quivering"!?!?!?
 
 Meanwhile, your LLM gazes into its puddle, sees the specification, dredges up nothing to contradict it, and ships the design.
 
@@ -112,11 +112,12 @@ Meanwhile, your LLM gazes into its puddle, sees the specification, dredges up no
 		border-radius: 1em;
 		font-family: cursive;
 		scale: 1;
-  		transition: scale 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  		transition: scale 2.5s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
 	.bad-button:hover {
-		scale: 1.08;
+		scale: 1.5;
+		animation: quiver 0.25s infinite;
 	}
 
 	.is-animating {
@@ -150,7 +151,7 @@ Meanwhile, your LLM gazes into its puddle, sees the specification, dredges up no
 
 <div class="button-container">
 	<div class="bad-button">
-	Add To Cart
+	Add to Cart
 	</div>
 </div>
 
@@ -171,14 +172,14 @@ Meanwhile, your LLM gazes into its puddle, sees the specification, dredges up no
 	});
 </script>
 
-This is tongue-in-cheek, but consider what you know to be true: sure, architecture is so complicated that it's easy for LLMs to make bad choices, as Blow argues, but LLMs don't event stand a chance at coping with the context of your business, its products, your company's software requirements, and the interlocking teams, when all that they are given is a _simple specification_.
+This is tongue-in-cheek, inspired by [this satirical take on what it can feel like working with coding agents](https://opusfived.dev/), but consider what you know to be true: sure, architecture is so complicated that it's easy for LLMs to make bad choices, as Blow argues, but LLMs don't even stand a chance at coping with the context of your business, its products, your company's software requirements, and its interlocking teams, when all that they are given is a _simple specification_.
 
 Naturally, _your_ agent shipping the garish-quivering-inaccessible button is _your_ fault. In [The Reverse Centaur's Guide to Life After AI](https://shop.craphound.com/), Cory Doctorow theorizes that businesses will choose to place accountability for an LLM's mistakes on human workers, while any ([yet to be realized](https://mitsloan.mit.edu/ideas-made-to-matter/ai-boosts-worker-productivity-does-translate-to-final-outputs)) increases in profit flow to owners rather than the responsible workers.
 
 > <span class="quote-mark" aria-hidden="true">&ldquo;</span>In the space of just a few months, Google declared its first dividend, fired twelve thousand workers (including many of its most senior—and thus most mouthy—technical staff), and declared a $70 billion stock buyback, which would have paid those workers’ wages for the next twenty-seven years.
 > <cite>Cory Doctorow (The Reverse Centaur's Guide to Life After AI)</cite>
 
-In Doctorow's framing, engineers and scientists are mostly Centaurs -- users of AI that retain control and agency, deploying AI with discretion to aid their work -- as opposed to Reverse Centaurs who instead _assist the AI_ with its task. Despite this freedom and professional experience, engineers' opinion on the technology are not relevant to the massive economic stakes that have been created by the AI bubble. The bubble is not about whether or not Agentic AI is good for its most apt use-case: computer programming (I will be arguing that it is good). It is about whether AI can profitably replace a large portion of the global labor force -- a broader problem than Large _Language_ Models working with programming _languages_ -- [within a few years](https://www.wheresyoured.at/ai-is-too-expensive/).
+In Doctorow's framing, engineers and scientists are mostly Centaurs -- users of AI that retain control and agency, deploying AI with discretion to aid their work -- as opposed to Reverse Centaurs who instead _assist the AI_ with its task. Despite their freedom and professional experience, engineers' opinions on LLMs is not relevant to the massive economic stakes that have been created by the AI bubble. The bubble is not about whether or not Agentic AI is good for its most apt use-case: computer programming (I will be arguing that it is good). It is about whether AI can profitably replace a large portion of the global labor force -- a broader problem than Large _Language_ Models working with programming _languages_ -- [within a few years](https://www.wheresyoured.at/ai-is-too-expensive/).
 
 > <span class="quote-mark" aria-hidden="true">&ldquo;</span>What we do know is that OpenAI, [per The Information](https://www.theinformation.com/articles/openai-boost-revenue-forecasts-predicts-112-billion-cash-burn-2030?rc=kz8jh3&ref=wheresyoured.at), plans to burn \$852 billion through the end of 2030, and [that as of March 6, 2026](https://www.wheresyoured.at/the-beginning-of-history/#anthropic%E2%80%99s-cfo-said-it-made-5-billion-in-lifetime-revenues-%E2%80%94-but-when-you-add-up-the-annualized-revenues-reported-they%E2%80%99re-in-excess-of-6-billion-suggesting-reporters-are-being-misled) (per CFO Krishna Rao’s sworn affidavit), Anthropic made “exceeding” (sigh) \$5 billion in revenue and spent \$10 billion on inference and training. 
 > <cite>Ed Zitron ([AI Is Too Expensive](https://www.wheresyoured.at/ai-is-too-expensive/), wheresyoured.at)</cite>
@@ -215,9 +216,11 @@ Inference and training costs are not declining.
 
 ## Users
 
+*Assuming more-or-less unlimited inference.*
+
 not more productive, not faster, but "better", in a hard to quantify way.
 
-compare it with other tooling: IDE, static analysis, formatters, type checkers, CI/CD, environment managers, faster CPUs, more RAM, more storage, better VMs, new programming languages, evolving programming languages.
+compare it with other tooling: IDE, static analysis, formatters, type checkers, CI/CD, environment managers, faster CPUs, more RAM, more storage, better VMs, new programming languages, evolving programming languages, new design patterns
 
 I suppose it would have some economic impact.
 
@@ -225,7 +228,7 @@ callback to Blow - explain how to get good architecture
 
 explain how to keep good architecture and correctness conformance
 
-LLMs cannot "prove anything" (Blow's "semblance of reasoning" - cite it) - but static analysis, type systems, and unit tests can. Proofs and fuzzing even further!
+LLMs cannot "prove anything" (Blow's "semblance of reasoning" - cite it - agree, and even cite AI researchers that agree) - but static analysis, type systems, unit tests can, and proof systems can. Proofs and fuzzing even further! Lauren Tan AI Engineer talk citations. Agree with Tan's "this is easier now" - show Kani proofs for cbor-static.
 
 Maybe find a way to point out that basically NONE of these things that make LLMs useful are available to other disciplines
 
@@ -233,7 +236,9 @@ Consumers don't see it because businesses don't incentivize good software, only 
 
 Thesis: qualified engineer with AI produces better quality (not necessarily more quickly) than without (ALL THINGS BEING EQUAL - e.g. not given greater workload, not forced to use tools, etc.)
 
-Capital, particularly venture capital, is not compatible with technological and scientific advancement.
+## An Incompatible Economic Model
+
+Capital, particularly venture capital, is not compatible with technological and scientific advancement. (doesn't care about software quality (cite doctorow))
 
 Empower the people that need technology and research to do it rather than capitalists. Cite python localization lady; cite the stupid fingernail date rape tech.
 
