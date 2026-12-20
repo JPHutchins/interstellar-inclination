@@ -1,11 +1,11 @@
 :root {
 	--background-color: hsl(43, 51%, 92%);
 	--background-color-aside: hsl(43, 32%, 87%);
-	--turquoise: #35cf9f;
+	--turquoise: #83ddc1;
 
-	--root-text-color: rgb(48, 63, 63);
+	--root-text-color: rgb(35, 46, 46);
 	--root-text-color-link: #185e48;
-	--root-text-color-link-hover: #00af78;
+	--root-text-color-link-hover: #029667;
 }
 
 [data-theme="light"] {
@@ -28,6 +28,6 @@
 	--text-color: hsl(99, 21%, 87%);
 	--text-color-inline-code: white;
 	--text-color-alt: hsl(188 12% 85%);
-	--text-color-link: #d8b9ec;
+	--text-color-link: #d9c0ea;
 	--text-color-link-hover: #f6e6ff;
 }

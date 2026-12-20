@@ -46,10 +46,36 @@ h6 {
 	margin: 0em;
 }
 
+.visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
 .post-header {
-	margin-top: 40px;
 	margin-bottom: 40px;
 	width: 100%;
+}
+
+.post-list {
+	.post-preview:last-child {
+		hr {
+			display: none;
+		}
+	}
+}
+
+hr {
+	background-color: var(--turquoise);
+	height: 2px;
+	border: none;
+	margin: 0.5em 0;
 }
 
 @media (max-width: 1024px) {
@@ -64,5 +90,8 @@ h6 {
 		.astro-code span {
 			font-size: 0.7rem;
 		}
+	}
+	.post-title {
+		font-size: 1.5em;
 	}
 }

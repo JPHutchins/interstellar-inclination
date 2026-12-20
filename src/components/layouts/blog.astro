@@ -49,7 +49,9 @@ const ogImage = new URL(image ?? "/crumpledpaper_500x500.png", Astro.site).href;
 	<body>
 		<div class="main">
 			<Top />
-			<slot />
+			<main>
+				<slot />
+			</main>
 			<Bottom />
 		</div>
 		<script is:inline>
