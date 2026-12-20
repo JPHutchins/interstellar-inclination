@@ -25,6 +25,7 @@ preview: "Specification-driven development, documentation, and verbose code comm
 		line-height: 1;
 		margin: -0.4em 0.2em -0.3em -0.2em;
 		opacity: 0.6;
+		height: 4rem;
 	}
 
 	.quote img {
