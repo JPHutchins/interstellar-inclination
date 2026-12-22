@@ -7,6 +7,7 @@
 	border: 2px solid var(--background-color-aside);
 	border-left-color: black;
 	overflow: hidden;
+
 	@include full-width-on-mobile;
 
 	.astro-code {

@@ -7,19 +7,17 @@ interface Props {
 const { tags, base = "/?tag=" } = Astro.props;
 ---
 
-{
-	tags.length > 0 ? (
-		<ul class="tags" aria-label="Tags">
-			{tags.map((tag) => (
-				<li>
-					<a class="tag" href={`${base}${encodeURIComponent(tag)}`} data-tag={tag}>
-						{tag}
-					</a>
-				</li>
-			))}
-		</ul>
-	) : null
-}
+{tags.length > 0 ? (
+	<ul class="tags" aria-label="Tags">
+		{tags.map((tag) => (
+			<li>
+				<a class="tag" href={`${base}${encodeURIComponent(tag)}`} data-tag={tag}>
+					{tag}
+				</a>
+			</li>
+		))}
+	</ul>
+) : null}
 
 <style lang="scss">
 	@use "../../style/mixins" as *;
@@ -39,6 +37,7 @@ const { tags, base = "/?tag=" } = Astro.props;
 
 	.tag {
 		@include pill;
+
 		display: inline-block;
 		padding: 0.35em 0.6em;
 		text-decoration: none;

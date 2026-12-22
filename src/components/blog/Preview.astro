@@ -11,14 +11,16 @@ const { icon = "/crumpledpaper_100x100.png" } = post;
 ---
 
 <div class="article-title">
-	{
-		post.emoji ? (
-			<span class="article-emoji">{post.emoji}</span>
-		) : (
-			<img src={icon} alt="Article icon" class="article-icon" />
-		)
-	}
-	<h2><a class="u-url p-name" href={`/${post.slug}`}>{post.title}</a></h2>
+	{post.emoji ? (
+		<span class="article-emoji">{post.emoji}</span>
+	) : (
+		<img src={icon} alt="Article icon" class="article-icon" />
+	)}
+	<h2>
+		<a class="u-url p-name" href={`/${post.slug}`}>
+			{post.title}
+		</a>
+	</h2>
 </div>
 <PostMeta post={post} />
 <p class="p-summary">{post.preview}</p>
@@ -39,11 +41,13 @@ const { icon = "/crumpledpaper_100x100.png" } = post;
 		gap: 0.5em;
 		margin-top: 1em;
 	}
+
 	.article-icon {
 		width: 24px;
 		height: 24px;
 		object-fit: contain;
 	}
+
 	.article-emoji {
 		font-size: 1.5rem;
 		margin-right: 0.1em;

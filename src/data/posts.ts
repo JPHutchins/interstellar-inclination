@@ -16,7 +16,7 @@ export const publishedPosts = async (): Promise<readonly Post[]> =>
 		.map((entry) => toPost("published", entry.id, entry))
 		.toSorted(newestFirst);
 
-export const draftPosts = async (): Promise<readonly Post[]> =>
+const draftPosts = async (): Promise<readonly Post[]> =>
 	(await getCollection("drafts"))
 		.filter(isArticleDraft)
 		.map((entry) => toPost("draft", obfuscatedPath(entry), entry))

@@ -13,14 +13,14 @@ const { post } = Astro.props;
 
 <div class="post-date">
 	<DateTime date={post.date.toISOString()} class="dt-published" />
-	<span class="meta-sep" aria-hidden="true">·</span>
+	<span class="meta-sep" aria-hidden="true">
+		·
+	</span>
 	<ReadingTime minutes={post.readMinutes} />
-	{
-		post.tags.length > 0 && (
-			<span class="meta-sep" aria-hidden="true">
-				·
-			</span>
-		)
-	}
+	{post.tags.length > 0 && (
+		<span class="meta-sep" aria-hidden="true">
+			·
+		</span>
+	)}
 	<Tags tags={post.tags} />
 </div>

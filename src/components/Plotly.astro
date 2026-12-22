@@ -32,9 +32,11 @@ const spec = JSON.stringify({ data, layout });
 	.plotly-figure {
 		margin: 2rem 0;
 	}
+
 	.plotly-chart {
 		width: 100%;
 	}
+
 	.plotly-figure figcaption {
 		margin-top: 0.5rem;
 		font-size: 0.85rem;
@@ -44,7 +46,9 @@ const spec = JSON.stringify({ data, layout });
 </style>
 
 <script>
-	import Plotly from "plotly.js-dist-min";
+	import Plotly, { type Data, type Layout } from "plotly.js-dist-min";
+
+	type Spec = { data: Data[]; layout: Partial<Layout> };
 
 	const cssVar = (name: string, fallback: string) =>
 		getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
@@ -58,8 +62,7 @@ const spec = JSON.stringify({ data, layout });
 			plot_bgcolor: "rgba(0,0,0,0)",
 			font: {
 				color: text,
-				family:
-					"ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+				family: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
 			},
 			xaxis: { gridcolor: grid, zerolinecolor: grid, fixedrange: true },
 			yaxis: { gridcolor: grid, zerolinecolor: grid, fixedrange: true },
@@ -70,30 +73,31 @@ const spec = JSON.stringify({ data, layout });
 
 	// Deep-merge theme axis colors into each spec axis (incl. x2/y2…) without
 	// clobbering the spec's own axis settings (type, tickvals, title…).
-	const mergeTheme = (layout: Record<string, any>) => {
-		const t = themeLayout() as Record<string, any>;
-		const out: Record<string, any> = { ...t, ...layout };
-		for (const key of Object.keys(out)) {
-			if (/^[xy]axis\d*$/.test(key)) {
-				out[key] = { ...t.xaxis, ...out[key] };
-			}
-		}
-		out.font = { ...t.font, ...(layout.font ?? {}) };
-		out.margin = { ...t.margin, ...(layout.margin ?? {}) };
-		return out;
+	const mergeTheme = (layout: Partial<Layout>): Partial<Layout> => {
+		const theme = themeLayout();
+		return {
+			...Object.fromEntries(
+				Object.entries({ ...theme, ...layout }).map(([key, value]) =>
+					/^[xy]axis\d*$/.test(key)
+						? [key, { ...theme.xaxis, ...(value as object) }]
+						: [key, value],
+				),
+			),
+			font: { ...theme.font, ...layout.font },
+			margin: { ...theme.margin, ...layout.margin },
+		};
 	};
 
 	const render = (el: HTMLElement) => {
-		const spec = JSON.parse(el.dataset.plotly!);
-		Plotly.react(el, spec.data, mergeTheme(spec.layout ?? {}), {
+		if (el.dataset.plotly === undefined) return;
+		const { data, layout } = JSON.parse(el.dataset.plotly) as Spec;
+		void Plotly.react(el, data, mergeTheme(layout), {
 			responsive: true,
 			displayModeBar: false,
 		});
 	};
 
-	const charts = Array.from(
-		document.querySelectorAll<HTMLElement>(".plotly-chart[data-plotly]"),
-	);
+	const charts = Array.from(document.querySelectorAll<HTMLElement>(".plotly-chart[data-plotly]"));
 	if (charts.length) {
 		charts.forEach(render);
 		// Re-theme on dark-mode toggle.

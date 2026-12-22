@@ -13,17 +13,15 @@ const configured = repoId !== "REPLACE_WITH_REPO_ID" && categoryId !== "REPLACE_
 const settings = JSON.stringify({ repo, repoId, category, categoryId, mapping, lang });
 ---
 
-{
-	configured ? (
-		<div class="giscus" data-giscus={settings} />
-	) : (
-		<p class="giscus-unconfigured">
-			GitHub comments aren’t configured yet — add your <code>repoId</code> and{" "}
-			<code>categoryId</code> in <code>src/data/comments-config.ts</code> (see{" "}
-			<code>SETUP-COMMENTS.md</code>).
-		</p>
-	)
-}
+{configured ? (
+	<div class="giscus" data-giscus={settings} />
+) : (
+	<p class="giscus-unconfigured">
+		GitHub comments aren’t configured yet — add your <code>repoId</code> and{" "}
+		<code>categoryId</code> in <code>src/data/comments-config.ts</code> (see{" "}
+		<code>SETUP-COMMENTS.md</code>).
+	</p>
+)}
 
 <script>
 	const root = document.querySelector<HTMLElement>(".giscus[data-giscus]");

@@ -1,3 +1,7 @@
+---
+import { site } from "@data/site";
+---
+
 <footer class="bottom">
 	<div class="social-links">
 		<a href="https://github.com/JPHutchins" rel="me">
@@ -18,17 +22,15 @@
 	</div>
 	<p class="h-card byline">
 		&copy;
-		<a class="p-name u-url" rel="me" href="/about">JP Hutchins</a>
+		<a class="p-name u-url" rel="me" href="/about" set:text={site.author} />
 		2020-{new Date().getFullYear()}
-		<img class="u-photo" src="/crumpledpaper_100x100.png" alt="JP Hutchins" />
+		<img class="u-photo" src="/crumpledpaper_100x100.png" alt={site.author} />
 	</p>
 	<p>All posts written without LLM assistance unless otherwise noted.</p>
 	<p>
 		Made with <a href="https://astro.build/">Astro</a> and lots of OSS.
 	</p>
-	<p>
-		🏳️‍⚧️
-	</p>
+	<p>🏳️‍⚧️</p>
 </footer>
 
 <style>
@@ -53,9 +55,11 @@
 		display: flex;
 		gap: 0.5rem;
 		margin-bottom: 0.25rem;
+
 		a {
 			display: flex;
 			align-items: center;
+
 			img {
 				max-height: 1rem;
 			}

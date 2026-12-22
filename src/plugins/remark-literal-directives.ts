@@ -16,6 +16,9 @@ export const remarkLiteralDirectives = () => (tree: Root, file: VFile) => {
 			case "containerDirective":
 				if (node.data?.hName === undefined)
 					file.fail(`Unknown directive "${node.name}"`, node);
+				return;
+			default:
+				return;
 		}
 	});
 };

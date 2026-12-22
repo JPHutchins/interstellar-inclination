@@ -1,6 +1,6 @@
 {
 	"extends": "astro/tsconfigs/strictest",
-	"include": [".astro/types.d.ts", "astro.config.ts", "eslint.config.ts", "src", "tests"],
+	"include": [".astro/types.d.ts", "*.config.ts", "src", "tests"],
 	"compilerOptions": {
 		"types": ["node", "astro/client"],
 		"paths": {

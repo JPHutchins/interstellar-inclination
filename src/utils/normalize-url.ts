@@ -4,6 +4,7 @@ export const normalizeUrl = (raw: string): string => {
 };
 
 const apexHost = ({ hostname, port }: URL): string =>
-	hostname.replace(/^www\./, "") + (port === "" || port === "80" || port === "443" ? "" : `:${port}`);
+	hostname.replace(/^www\./, "") +
+	(port === "" || port === "80" || port === "443" ? "" : `:${port}`);
 
 const withoutTrailingSlash = (pathname: string): string => pathname.replace(/\/+$/, "") || "/";

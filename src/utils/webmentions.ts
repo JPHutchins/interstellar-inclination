@@ -1,24 +1,18 @@
 import rawCache from "../data/webmentions.json";
 import { normalizeUrl } from "@utils/normalize-url";
 
-export type WebmentionAuthor = {
+type WebmentionAuthor = {
 	readonly name?: string;
 	readonly photo?: string;
 	readonly url?: string;
 };
 
-export type WebmentionContent = {
+type WebmentionContent = {
 	readonly html?: string;
 	readonly text?: string;
 };
 
-export type WmProperty =
-	| "in-reply-to"
-	| "mention-of"
-	| "like-of"
-	| "repost-of"
-	| "bookmark-of"
-	| "rsvp";
+type WmProperty = "in-reply-to" | "mention-of" | "like-of" | "repost-of" | "bookmark-of" | "rsvp";
 
 export type WebmentionEntry = {
 	readonly "wm-id": number;

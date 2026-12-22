@@ -16,4 +16,6 @@ const formattedDate = new Intl.DateTimeFormat("en-US", {
 }).format(Date.parse(date));
 ---
 
-<time datetime={date} class={className}>{formattedDate}</time>
+<time datetime={date} class={className}>
+	{formattedDate}
+</time>

@@ -110,7 +110,7 @@ ol.webmention-list li {
 
 .webmention {
 	background: var(--background-color-aside);
-	padding: 0.75rem 0.75rem;
+	padding: 0.75rem;
 	border-left: 3px solid var(--turquoise);
 }
 
@@ -143,7 +143,7 @@ a.webmention-avatar img {
 
 a.webmention-author,
 .webmention-meta {
-	font-family: "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 a.webmention-author {

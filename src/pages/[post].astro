@@ -21,25 +21,29 @@ const postUrl = new URL(post.slug, requireSite(Astro.site)).href;
 
 <Blog title={post.title} description={post.preview} image={post.icon} type="article">
 	<article class="h-entry">
-		<a class="u-url" href={postUrl} hidden>{post.title}</a>
-		<a class="p-author h-card" href="/" hidden>{post.author}</a>
-		<a href="https://fed.brid.gy/" hidden></a>
+		<a class="u-url" href={postUrl} hidden>
+			{post.title}
+		</a>
+		<a class="p-author h-card" href="/" hidden>
+			{post.author}
+		</a>
+		<a href="https://fed.brid.gy/" hidden>
+			Bridgy Fed
+		</a>
 		<div class="post-header container">
 			<h1 class="post-title p-name">{post.title}</h1>
 			<PostMeta post={post} />
 		</div>
 		<div class="content container">
-			{
-				post.kind === "draft" ? (
-					<p class="aside caution" style="color: var(--text-color);">
-						This post was shared privately and the link must not be shared with any
-						third parties without approval of the Author. Furthermore, this post is a
-						draft "work in progress" and may contain misstatements, errors,
-						inaccuracies, or other unverified information, and should not be construed
-						as representative of the Author's opinion.
-					</p>
-				) : null
-			}
+			{post.kind === "draft" ? (
+				<p class="aside caution" style="color: var(--text-color);">
+					This post was shared privately and the link must not be shared with any third
+					parties without approval of the Author. Furthermore, this post is a draft "work
+					in progress" and may contain misstatements, errors, inaccuracies, or other
+					unverified information, and should not be construed as representative of the
+					Author's opinion.
+				</p>
+			) : null}
 			<div class="e-content">
 				<Content />
 			</div>
@@ -47,21 +51,19 @@ const postUrl = new URL(post.slug, requireSite(Astro.site)).href;
 			<hr />
 			<br />
 
-			{
-				post.kind === "draft" ? (
-					<p>
-						© {year} by {post.author}. All Rights Reserved.
-					</p>
-				) : (
-					// prettier-ignore
-					<p>
+			{post.kind === "draft" ? (
+				<p>
+					© {year} by {post.author}. All Rights Reserved.
+				</p>
+			) : (
+				// prettier-ignore
+				<p>
 					© {year} by {post.author}. Published under a Creative Commons
 					Attribution-NonCommercial 4.0 International
 					(<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)
 					license.
 				</p>
-				)
-			}
+			)}
 			<hr />
 		</div>
 	</article>

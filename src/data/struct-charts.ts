@@ -244,11 +244,15 @@ export const orderedConstructs = order(ORDER);
 // dataclass, the one construct the table splits into mutable + frozen, which
 // contributes two bars. Names come from the canonical labels above.
 type Row = { name: string; v: Variant };
+const measured = <T>(value: T | null): T => {
+	if (value === null) throw new Error("This chart needs a measurement that was not taken");
+	return value;
+};
 const ROWS: Row[] = [
 	{ name: byKey.native.label, v: byKey.native.frozen },
 	{ name: byKey.manualrecord.label, v: byKey.manualrecord.frozen },
 	{ name: byKey.namedtuple.label, v: byKey.namedtuple.frozen },
-	{ name: "dataclass", v: byKey.dataclass.mutable as Variant },
+	{ name: "dataclass", v: measured(byKey.dataclass.mutable) },
 	{ name: byKey.dataclass.label, v: byKey.dataclass.frozen },
 	{ name: byKey.recordtype.label, v: byKey.recordtype.frozen },
 	{ name: byKey.recordc.label, v: byKey.recordc.frozen },
@@ -356,7 +360,7 @@ const groupedBar = (
 
 // --- Figure 1: import / type-construction --------------------------------
 
-export const marginalPerType = groupedBar(
+const marginalPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -369,7 +373,7 @@ export const marginalPerType = groupedBar(
 	{ showlegend: false },
 );
 
-export const mypycPerType = groupedBar(
+const mypycPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -386,7 +390,7 @@ export const mypycPerType = groupedBar(
 	"microseconds per type (import, warm)",
 );
 
-export const coldWarmPerType = groupedBar(
+const coldWarmPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -408,7 +412,7 @@ export const coldWarmPerType = groupedBar(
 	"microseconds per type",
 );
 
-export const depImport = groupedBar(
+const depImport = groupedBar(
 	order(ORDER).map((c) => c.depLabel),
 	[
 		{
@@ -430,7 +434,7 @@ export const depImport = groupedBar(
 // mypyc, dataclass split into mutable + frozen like the other per-construct
 // charts. (Cold/warm is a bytecode-cache effect on import, not on a runtime
 // per-instance op, so it does not apply here.)
-export const instCost = groupedBar(
+const instCost = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -448,7 +452,7 @@ export const instCost = groupedBar(
 );
 
 // --- Figure 2: per-instance memory (bytes → integers) --------------------
-export const memFootprint = groupedBar(
+const memFootprint = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -470,7 +474,7 @@ export const memFootprint = groupedBar(
 const mut = <T>(c: Construct, pick: (v: Variant) => T): T | null =>
 	c.mutable ? pick(c.mutable) : null;
 
-export const immMemory = groupedBar(
+const immMemory = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -493,7 +497,7 @@ export const immMemory = groupedBar(
 	{ fmt: ".0f" },
 );
 
-export const immInstantiation = groupedBar(
+const immInstantiation = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -515,7 +519,7 @@ export const immInstantiation = groupedBar(
 	"nanoseconds per instantiation",
 );
 
-export const immImport = groupedBar(
+const immImport = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -556,8 +560,8 @@ const band = (c: Construct): CrossSeries => ({
 });
 const nativeMypyc = (c: Construct): CrossSeries => ({
 	color: PALETTE.compiled,
-	cold: [c.depMs.warm, c.frozen.importUs.mypyc as number],
-	warm: [c.depMs.warm, c.frozen.importUs.mypyc as number],
+	cold: [c.depMs.warm, measured(c.frozen.importUs.mypyc)],
+	warm: [c.depMs.warm, measured(c.frozen.importUs.mypyc)],
 });
 
 const CROSS: Record<string, CrossSeries> = {
@@ -620,7 +624,7 @@ const startupTraces = () =>
 const X_TICKS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096];
 const Y_TICKS = [0.01, 0.1, 1, 10, 100, 1000];
 
-export const startup: Spec = {
+const startup: Spec = {
 	data: startupTraces(),
 	layout: {
 		legend: {

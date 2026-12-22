@@ -49,7 +49,7 @@ const markerOf = (node: ElementContent | undefined): Kind | undefined => {
 	if (node?.type !== "element" || node.tagName !== "p") return undefined;
 	const [first] = node.children;
 	return first?.type === "text"
-		? (first.value.match(MARKER)?.[1]?.toLowerCase() as Kind | undefined)
+		? (MARKER.exec(first.value)?.[1]?.toLowerCase() as Kind | undefined)
 		: undefined;
 };
 
@@ -68,11 +68,7 @@ const titled = (paragraph: Element): Element => ({
 	properties: { ...paragraph.properties, class: "aside-title" },
 });
 
-const element = (
-	tagName: string,
-	className: string,
-	children: ElementContent[],
-): Element => ({
+const element = (tagName: string, className: string, children: ElementContent[]): Element => ({
 	type: "element",
 	tagName,
 	properties: { class: className },

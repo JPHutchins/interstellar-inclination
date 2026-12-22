@@ -23,7 +23,9 @@ $mobile-gutter: 0.75rem;
 @mixin callout-box($accent) {
 	background-color: var(--background-color-aside);
 	border-left: 2px solid $accent;
+
 	@include full-width-on-mobile;
+
 	@include mobile {
 		padding-left: $mobile-gutter;
 		padding-right: $mobile-gutter;

@@ -3,7 +3,11 @@ import { SKIP, visit } from "unist-util-visit";
 
 export const rehypeTocWrap = () => (tree: Root) => {
 	visit(tree, "element", (node, index, parent) => {
-		if (node.properties.id !== "table-of-contents" || parent === undefined || index === undefined)
+		if (
+			node.properties.id !== "table-of-contents" ||
+			parent === undefined ||
+			index === undefined
+		)
 			return;
 
 		const listIndex = parent.children.findIndex(

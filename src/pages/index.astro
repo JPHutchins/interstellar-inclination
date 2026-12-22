@@ -19,7 +19,9 @@ const allTags = [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => 
 		<hr />
 		<div class="post-list h-feed">
 			<data class="p-name" value={site.name} hidden></data>
-			<a class="p-author h-card" href="/" hidden>{site.author}</a>
+			<a class="p-author h-card" href="/" hidden>
+				{site.author}
+			</a>
 			{posts.map((post) => (
 				<div class="post-preview h-entry" data-tags={JSON.stringify(post.tags)}>
 					<Preview post={post} />
@@ -27,7 +29,9 @@ const allTags = [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => 
 				</div>
 			))}
 		</div>
-		<p class="no-results" hidden>No posts match the selected tags.</p>
+		<p class="no-results" hidden>
+			No posts match the selected tags.
+		</p>
 	</div>
 </Blog>
 

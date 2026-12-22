@@ -18,7 +18,9 @@ if (!DOMAIN) {
 }
 
 if (!TOKEN) {
-	console.warn("WEBMENTION_TOKEN not set — skipping refresh until configured (see SETUP-COMMENTS.md).");
+	console.warn(
+		"WEBMENTION_TOKEN not set — skipping refresh until configured (see SETUP-COMMENTS.md).",
+	);
 	process.exit(0);
 }
 

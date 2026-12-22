@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from typing import Final
 
-from camas import Claude, Config, Parallel, Sequential, Task
+from camas import Claude, Config, Parallel, Sequential, Task, by_suffix
 
 ROOT: Final = Path(__file__).parent
 
@@ -26,18 +26,71 @@ dev: Final = Task(
 build: Final = Task("npm run build", env=NODE, mutates=True)
 preview: Final = Task("npm run preview", env=NODE, help="serve the last build")
 
-ruff_format: Final = Task("uv run ruff format {paths}", mutates=True, paths=".")
-ruff_format_check: Final = Task("uv run ruff format --check {paths}", paths=".")
-ruff_fix: Final = Task("uv run ruff check --fix-only {paths}", mutates=True, paths=".")
-ruff_check: Final = Task(
-	"uv run ruff check {paths}", paths=".", agent_format=("--output-format sarif", "sarif")
+PYTHON_FILES: Final = by_suffix((".py",))
+ESLINT_FILES: Final = by_suffix((".astro", ".ts", ".js", ".mjs"))
+STYLELINT_FILES: Final = by_suffix((".astro", ".scss"), default=("src/**/*.{astro,scss}",))
+PRETTIER_FILES: Final = by_suffix(
+	(".astro", ".ts", ".js", ".mjs", ".scss", ".json", ".md", ".yaml", ".yml")
 )
-mypy: Final = Task("uv run mypy")
-actionlint: Final = Task("uv run actionlint")
+SITE_SOURCES: Final = ("src", "tests", "package.json", "tsconfig.json", "astro.config.ts")
 
-fix: Final = Sequential(ruff_fix, ruff_format)
-lint: Final = Parallel(ruff_check, mypy, actionlint)
-check: Final = Parallel(ruff_format_check, lint)
+ruff_format: Final = Task("uv run ruff format {paths}", mutates=True, paths=PYTHON_FILES)
+ruff_format_check: Final = Task("uv run ruff format --check {paths}", paths=PYTHON_FILES)
+ruff_fix: Final = Task("uv run ruff check --fix-only {paths}", mutates=True, paths=PYTHON_FILES)
+ruff_check: Final = Task(
+	"uv run ruff check {paths}", paths=PYTHON_FILES, agent_format=("--output-format sarif", "sarif")
+)
+mypy: Final = Task("uv run mypy", when=("tasks.py", "pyproject.toml"))
+actionlint: Final = Task("uv run actionlint", when=".github")
+
+prettier: Final = Task(
+	"npx prettier --write --log-level warn {paths}", env=NODE, mutates=True, paths=PRETTIER_FILES
+)
+prettier_check: Final = Task("npx prettier --check {paths}", env=NODE, paths=PRETTIER_FILES)
+eslint_fix: Final = Task(
+	"npx eslint --fix --quiet --no-warn-ignored {paths}",
+	env=NODE,
+	mutates=True,
+	paths=ESLINT_FILES,
+)
+eslint: Final = Task(
+	"npx eslint --max-warnings 0 --no-warn-ignored {paths}", env=NODE, paths=ESLINT_FILES
+)
+stylelint_fix: Final = Task(
+	"npx stylelint --fix --allow-empty-input {paths}",
+	env=NODE,
+	mutates=True,
+	paths=STYLELINT_FILES,
+)
+stylelint: Final = Task(
+	"npx stylelint --max-warnings 0 --allow-empty-input {paths}", env=NODE, paths=STYLELINT_FILES
+)
+astro_check: Final = Task(
+	"npx astro check --minimumFailingSeverity hint", env=NODE, when=SITE_SOURCES
+)
+knip: Final = Task(
+	"npx knip",
+	env=NODE,
+	when=(*SITE_SOURCES, "knip.config.ts"),
+	help="find unused files, exports and dependencies",
+)
+spell: Final = Task(
+	"npx cspell --no-progress --no-summary --no-must-find-files --dot --exclude src/content {paths}",
+	env=NODE,
+	paths="**",
+)
+spell_posts: Final = Task(
+	"npx cspell --no-progress --unique src/content/**",
+	env=NODE,
+	help="report possible typos in the posts, which nothing else checks or edits",
+)
+
+fix: Final = Parallel(
+	Sequential(ruff_fix, ruff_format),
+	Sequential(eslint_fix, stylelint_fix, prettier),
+)
+lint: Final = Parallel(ruff_check, mypy, actionlint, eslint, stylelint, astro_check, knip, spell)
+check: Final = Parallel(ruff_format_check, prettier_check, lint)
 all: Final = Sequential(fix, lint)
 
 _: Final = Config(default_task=all, github_task=check, agent=Claude(fix=fix, check=check))

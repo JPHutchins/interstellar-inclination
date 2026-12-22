@@ -25,6 +25,7 @@ $asides:
 
 	.quote {
 		@include callout-box(#bca9bd);
+
 		position: relative;
 
 		cite {
@@ -59,7 +60,7 @@ $asides:
 	.pull-quote {
 		margin: 1.5rem 0;
 		padding: 0.25rem 0 0.25rem 1rem;
-		border-left: 2px solid currentcolor;
+		border-left: 2px solid currentColor;
 		font-family: var(--font-quote);
 		font-size: 1.4rem;
 		font-style: italic;
@@ -117,6 +118,7 @@ $asides:
 .toc {
 	padding: 0.5em 0 0.5em 1em;
 	font-size: 0.9em;
+
 	@include callout-box(#888);
 
 	h2 {

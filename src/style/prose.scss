@@ -93,7 +93,7 @@
 	}
 
 	math {
-		font-family: "Libertinus Math", "math";
+		font-family: "Libertinus Math", math;
 		font-size: 1.3rem;
 	}
 
@@ -136,7 +136,9 @@
 		background-color: black !important;
 		border-radius: 0;
 		padding: 1rem 0.75rem;
+
 		@include full-width-on-mobile;
+
 		@include mobile {
 			tab-size: 2;
 		}

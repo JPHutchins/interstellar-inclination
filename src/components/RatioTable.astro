@@ -78,51 +78,47 @@ const bgStyle = (r: number | null): string => {
 		<thead>
 			<tr>
 				<th scope="col">{rowHeader}</th>
-				{
-					columns.map((c) => (
-						<th scope="col" aria-sort={c.key === initialKey ? "ascending" : "none"}>
-							<button
-								type="button"
-								class="ratio-table__sort"
-								aria-label={`Sort by ${c.label}`}
-							>
-								{c.label}
-								<span class="ratio-table__arrow" aria-hidden="true" />
-							</button>
-						</th>
-					))
-				}
+				{columns.map((c) => (
+					<th scope="col" aria-sort={c.key === initialKey ? "ascending" : "none"}>
+						<button
+							type="button"
+							class="ratio-table__sort"
+							aria-label={`Sort by ${c.label}`}
+						>
+							{c.label}
+							<span class="ratio-table__arrow" aria-hidden="true" />
+						</button>
+					</th>
+				))}
 			</tr>
 		</thead>
 		<tbody>
-			{
-				sorted.map((row) => {
-					const isBase = row.label === unit;
-					return (
-						<tr class={isBase ? "ratio-table__unit" : undefined}>
-							<td>
-								<button
-									type="button"
-									class="ratio-table__pick"
-									aria-pressed={isBase ? "true" : "false"}
-									aria-label={`Use ${row.label} as the baseline`}
-								>
-									{row.label}
-								</button>
-							</td>
-							{columns.map((c) => {
-								const a = row.cells[c.key];
-								const r = ratioOf(row, c.key);
-								return (
-									<td data-abs={a == null ? "" : String(a)} style={bgStyle(r)}>
-										{formatRatio(r)}
-									</td>
-								);
-							})}
-						</tr>
-					);
-				})
-			}
+			{sorted.map((row) => {
+				const isBase = row.label === unit;
+				return (
+					<tr class={isBase ? "ratio-table__unit" : undefined}>
+						<td>
+							<button
+								type="button"
+								class="ratio-table__pick"
+								aria-pressed={isBase ? "true" : "false"}
+								aria-label={`Use ${row.label} as the baseline`}
+							>
+								{row.label}
+							</button>
+						</td>
+						{columns.map((c) => {
+							const a = row.cells[c.key];
+							const r = ratioOf(row, c.key);
+							return (
+								<td data-abs={a == null ? "" : String(a)} style={bgStyle(r)}>
+									{formatRatio(r)}
+								</td>
+							);
+						})}
+					</tr>
+				);
+			})}
 		</tbody>
 	</table>
 </div>
@@ -141,26 +137,31 @@ const bgStyle = (r: number | null): string => {
 		cursor: pointer;
 		text-align: inherit;
 	}
+
 	.ratio-table__sort {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35em;
 	}
+
 	.ratio-table__sort:hover,
 	.ratio-table__pick:hover {
 		text-decoration: underline;
 	}
+
 	.ratio-table__sort:focus-visible,
 	.ratio-table__pick:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 2px;
 	}
+
 	/* the chosen baseline */
 	.ratio-table__pick[aria-pressed="true"] {
 		font-weight: 700;
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
+
 	/* Always-present, fixed-width arrow box → headers never reflow on re-sort. */
 	.ratio-table__arrow {
 		display: inline-block;
@@ -169,22 +170,28 @@ const bgStyle = (r: number | null): string => {
 		font-size: 0.8em;
 		opacity: 0.4;
 	}
+
 	.ratio-table__arrow::after {
 		content: "⇅";
 	}
+
 	.ratio-table th[aria-sort="ascending"] .ratio-table__arrow,
 	.ratio-table th[aria-sort="descending"] .ratio-table__arrow {
 		opacity: 1;
 	}
+
 	.ratio-table th[aria-sort="ascending"] .ratio-table__arrow::after {
 		content: "▲";
 	}
+
 	.ratio-table th[aria-sort="descending"] .ratio-table__arrow::after {
 		content: "▼";
 	}
+
 	.ratio-table__unit {
 		font-weight: 700;
 	}
+
 	.ratio-table__cap {
 		font-size: 0.85rem;
 		color: var(--text-color-alt);
