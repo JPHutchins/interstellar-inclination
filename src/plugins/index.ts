@@ -10,6 +10,7 @@ import { rehypeTableWrap } from "./rehype-table-wrap.ts";
 import { rehypeTocWrap } from "./rehype-toc-wrap.ts";
 import { remarkAnnotatedCode } from "./remark-annotated-code.ts";
 import { remarkBlockDirectives, remarkRejectUnknownDirectives } from "./remark-block-directives.ts";
+import { remarkDropCap } from "./remark-drop-cap.ts";
 import { remarkMermaid } from "./remark-mermaid.ts";
 import { remarkTabbedCode } from "./remark-tabbed-code.ts";
 
@@ -18,6 +19,7 @@ export const remarkPlugins: RemarkPlugins = [
 	remarkGfm,
 	remarkBlockDirectives,
 	remarkTabbedCode,
+	remarkDropCap,
 	remarkRejectUnknownDirectives,
 	remarkAnnotatedCode,
 	remarkMath,

@@ -86,6 +86,24 @@ suite("annotated code", () => {
 	});
 });
 
+suite("drop cap", () => {
+	test("the paragraph keeps its inline markdown and gains no wrapper", async () => {
+		assert.equal(
+			await render(":::drop-cap", "Once _upon_ a time", ":::"),
+			'<p class="drop-cap">Once <em>upon</em> a time</p>',
+		);
+	});
+
+	for (const [name, body] of [
+		["nothing", []],
+		["two paragraphs", ["One", "", "Two"]],
+		["a heading", ["# One"]],
+	] as const)
+		test(`${name} fails the build`, async () => {
+			await assert.rejects(render(":::drop-cap", ...body, ":::"), /exactly one paragraph/);
+		});
+});
+
 suite("directives", () => {
 	for (const prose of ["the year:2024 edition", "a 1:1 match", "std::vector", ":name{a=b}"])
 		test(`"${prose}" is prose`, async () => {

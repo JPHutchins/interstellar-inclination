@@ -52,6 +52,19 @@
 		margin-bottom: 1em;
 	}
 
+	.drop-cap {
+		display: flow-root;
+
+		&::first-letter {
+			float: left;
+			margin: 0 0.03em 0 -0.05em;
+			font-family: "Libertinus Serif Initials", var(--font-serif);
+			font-size: 4.97em;
+			font-synthesis: none;
+			line-height: 0.83;
+		}
+	}
+
 	sup {
 		font-size: 1em;
 		vertical-align: super;
