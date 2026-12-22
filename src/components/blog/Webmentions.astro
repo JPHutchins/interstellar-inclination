@@ -28,7 +28,7 @@ const reactions = [...reposts, ...likes];
 const hostOf = (url: string): string => URL.parse(url)?.hostname ?? "";
 ---
 
-<section class="webmentions" aria-label="Responses from the fediverse and Bluesky">
+<section class="webmentions" data-third-party aria-label="Responses from the fediverse and Bluesky">
 	<h3 class="webmentions-title">From the fediverse &amp; Bluesky</h3>
 
 	{count === 0 ? (

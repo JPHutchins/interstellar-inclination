@@ -17,6 +17,14 @@ export default defineConfig(
 			"no-param-reassign": "error",
 			"@typescript-eslint/consistent-type-definitions": "off",
 			"@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+			"@typescript-eslint/no-floating-promises": [
+				"error",
+				{
+					allowForKnownSafeCalls: [
+						{ from: "package", package: "node:test", name: ["suite", "test"] },
+					],
+				},
+			],
 			"@typescript-eslint/prefer-nullish-coalescing": [
 				"error",
 				{ ignorePrimitives: { string: true } },

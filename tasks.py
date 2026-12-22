@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from typing import Final
 
-from camas import Claude, Config, Parallel, Sequential, Task, by_suffix
+from camas import Claude, Command, Config, Parallel, Sequential, Task, by_suffix
 
 ROOT: Final = Path(__file__).parent
 
@@ -20,11 +20,21 @@ NODE: Final = pinned_node_first_on_path(
 	version=(ROOT / ".nvmrc").read_text().strip(),
 )
 
-dev: Final = Task(
+dev: Final = Command(
 	"npm run dev", env=NODE, help="serve the site, drafts included, at localhost:4321"
 )
+preview: Final = Command("npm run preview", env=NODE, help="serve the last build")
+federate: Final = Command(
+	"uv run python -m crumpled_paper.federate",
+	help="ask Bridgy Fed to federate every published post now",
+)
+
 build: Final = Task("npm run build", env=NODE, mutates=True)
-preview: Final = Task("npm run preview", env=NODE, help="serve the last build")
+audit: Final = Task(
+	"uv run python -m crumpled_paper.audit dist",
+	help="find leaked drafts and broken internal links in the last build",
+)
+site: Final = Sequential(build, audit)
 
 PYTHON_FILES: Final = by_suffix((".py",))
 ESLINT_FILES: Final = by_suffix((".astro", ".ts", ".js", ".mjs"))
@@ -32,15 +42,16 @@ STYLELINT_FILES: Final = by_suffix((".astro", ".scss"), default=("src/**/*.{astr
 PRETTIER_FILES: Final = by_suffix(
 	(".astro", ".ts", ".js", ".mjs", ".scss", ".json", ".md", ".yaml", ".yml")
 )
+PYTHON_SOURCES: Final = ("crumpled_paper", "tests", "tasks.py", "pyproject.toml")
 SITE_SOURCES: Final = ("src", "tests", "package.json", "tsconfig.json", "astro.config.ts")
 
 ruff_format: Final = Task("uv run ruff format {paths}", mutates=True, paths=PYTHON_FILES)
 ruff_format_check: Final = Task("uv run ruff format --check {paths}", paths=PYTHON_FILES)
 ruff_fix: Final = Task("uv run ruff check --fix-only {paths}", mutates=True, paths=PYTHON_FILES)
 ruff_check: Final = Task(
-	"uv run ruff check {paths}", paths=PYTHON_FILES, agent_format=("--output-format sarif", "sarif")
+	"uv run ruff check {paths}", paths=PYTHON_FILES, agent_format=("--output-format concise", "raw")
 )
-mypy: Final = Task("uv run mypy", when=("tasks.py", "pyproject.toml"))
+mypy: Final = Task("uv run mypy", when=PYTHON_SOURCES)
 actionlint: Final = Task("uv run actionlint", when=".github")
 
 prettier: Final = Task(
@@ -85,12 +96,23 @@ spell_posts: Final = Task(
 	help="report possible typos in the posts, which nothing else checks or edits",
 )
 
+pytest: Final = Task(
+	"uv run pytest", when=PYTHON_SOURCES, agent_format=("--junitxml {report}", "junit")
+)
+node_test: Final = Task(
+	"node --test tests/**/*.test.ts",
+	env=NODE,
+	when=SITE_SOURCES,
+	agent_format=("--test-reporter=junit --test-reporter-destination={report}", "junit"),
+)
+
 fix: Final = Parallel(
 	Sequential(ruff_fix, ruff_format),
 	Sequential(eslint_fix, stylelint_fix, prettier),
 )
 lint: Final = Parallel(ruff_check, mypy, actionlint, eslint, stylelint, astro_check, knip, spell)
-check: Final = Parallel(ruff_format_check, prettier_check, lint)
-all: Final = Sequential(fix, lint)
+test: Final = Parallel(pytest, node_test)
+check: Final = Parallel(ruff_format_check, prettier_check, lint, test)
+all: Final = Sequential(fix, Parallel(lint, test))
 
 _: Final = Config(default_task=all, github_task=check, agent=Claude(fix=fix, check=check))
