@@ -53,7 +53,7 @@ No server, no database. The site stays static and portable. Everything below is 
    (Settings → Secrets and variables → Actions → New repository secret).
 
 The receiving endpoint `https://webmention.io/www.crumpledpaper.tech/webmention` is
-already advertised in the page `<head>` (see `src/components/layouts/blog.astro`).
+already advertised in the page `<head>` (see `src/components/layouts/Blog.astro`).
 
 ## 2. Bridgy Fed (bridge fediverse + Bluesky)
 
@@ -112,11 +112,7 @@ the updated cache and then dispatches a build — because a push made with the d
 
 ## Verify end-to-end
 
-1. **Local build:** `npm run build`, then confirm the feeds exist and exclude drafts:
-    ```sh
-    test -f dist/rss.xml && test -f dist/atom.xml
-    ! grep -q "draft-" dist/rss.xml dist/atom.xml
-    ```
+1. **Local build:** `uv run camas site`
 2. **Microformats / endpoint:** run the deployed homepage + a post through
    <https://indiewebify.me> — it should find the `h-card`, `h-entry`, and the webmention endpoint.
 3. **Webmention receipt:** after Bridgy Fed is connected, reply to a post from a fediverse
@@ -125,7 +121,7 @@ the updated cache and then dispatches a build — because a push made with the d
    it commits the cache and triggers a deploy. The reply then shows under the post.
 5. **Giscus:** open a published post, confirm the widget mounts, post a test comment, and
    toggle dark mode to confirm the iframe re-themes.
-6. **Drafts:** open a draft URL in `npm run dev` — there must be **no** Responses section.
+6. **Drafts:** open a draft URL in `uv run camas dev` — there must be **no** Responses section.
 
 ## Files involved
 
