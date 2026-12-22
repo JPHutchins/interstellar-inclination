@@ -6,39 +6,29 @@ interface Props {
 const { tags } = Astro.props;
 ---
 
-{
-	tags.length > 0 ? (
-		<details class="tag-filter-details">
-			<summary>Filter by tagged topics</summary>
-			<div class="tag-filter" role="group" aria-label="Filter posts by tag">
-				<button type="button" class="filter-pill is-active" data-tag="" aria-pressed="true">
-					All
+{tags.length > 0 ? (
+	<details class="tag-filter-details">
+		<summary>Filter by tagged topics</summary>
+		<div class="tag-filter" role="group" aria-label="Filter posts by tag">
+			<button type="button" class="filter-pill is-active" data-tag="" aria-pressed="true">
+				All
+			</button>
+			{tags.map((tag) => (
+				<button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
+					{tag}
 				</button>
-				{tags.map((tag) => (
-					<button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
-						{tag}
-					</button>
-				))}
-			</div>
-		</details>
-	) : null
-}
+			))}
+		</div>
+	</details>
+) : null}
 
 <style lang="scss">
-	@use "../../style/pill" as *;
+	@use "../../style/mixins" as *;
 
 	.tag-filter-details {
 		font-size: 0.9rem;
-		font-family:
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			Segoe UI,
-			Roboto,
-			Helvetica Neue,
-			Arial,
-			Noto Sans,
-			sans-serif;
+		font-family: var(--font-sans);
+
 		summary {
 			cursor: pointer;
 			margin-bottom: 0.5rem;
@@ -54,6 +44,7 @@ const { tags } = Astro.props;
 
 	.filter-pill {
 		@include pill;
+
 		padding: 0.45em 0.7em;
 		background: transparent;
 		cursor: pointer;

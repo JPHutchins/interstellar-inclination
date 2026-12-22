@@ -1,97 +1,12 @@
 @use "fonts";
-@use "reset";
 @use "variables";
+@use "reset";
+@use "base";
 @use "layout";
-@use "content";
+@use "post-header";
+@use "prose";
+@use "callouts";
 @use "table";
-@use "tabbed-code";
-@use "annotated-code";
+@use "code-blocks";
 @use "responses";
-@import url("https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css");
-
-html {
-	font-size: 112.5%;
-	scroll-behavior: smooth;
-	scroll-margin-top: 1em;
-	scrollbar-gutter: stable;
-	-webkit-text-size-adjust: 100%; /* Prevent font scaling in landscape while allowing user zoom */
-}
-
-body {
-	tab-size: 4;
-	font-weight: 400;
-	font-family: "Libertinus Serif", serif;
-	background: var(--background-color);
-	color: var(--text-color);
-	text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-family:
-		ui-sans-serif,
-		system-ui,
-		-apple-system,
-		Segoe UI,
-		Roboto,
-		Helvetica Neue,
-		Arial,
-		Noto Sans,
-		sans-serif;
-	color: var(--text-color);
-	margin: 0em;
-}
-
-.visually-hidden {
-	position: absolute !important;
-	width: 1px !important;
-	height: 1px !important;
-	padding: 0 !important;
-	margin: -1px !important;
-	overflow: hidden !important;
-	clip: rect(0, 0, 0, 0) !important;
-	white-space: nowrap !important;
-	border: 0 !important;
-}
-
-.post-header {
-	margin-bottom: 40px;
-	width: 100%;
-}
-
-.post-list {
-	.post-preview:last-child {
-		hr {
-			display: none;
-		}
-	}
-}
-
-hr {
-	background-color: var(--turquoise);
-	height: 2px;
-	border: none;
-	margin: 0.5em 0;
-}
-
-@media (max-width: 1024px) {
-	.content,
-	.responses {
-		font-size: 1rem;
-
-		code {
-			font-size: 0.75rem;
-		}
-
-		.astro-code span {
-			font-size: 0.7rem;
-		}
-	}
-	.post-title {
-		font-size: 1.5em;
-	}
-}
+@import "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css";

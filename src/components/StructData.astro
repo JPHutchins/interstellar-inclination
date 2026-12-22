@@ -38,20 +38,24 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 	>
 		<table>
 			<thead>
-				<tr><th>construct</th><th>variant</th><th>warm</th><th>cold</th><th>mypyc</th></tr>
+				<tr>
+					<th>construct</th>
+					<th>variant</th>
+					<th>warm</th>
+					<th>cold</th>
+					<th>mypyc</th>
+				</tr>
 			</thead>
 			<tbody>
-				{
-					rows.map((r) => (
-						<tr>
-							<td>{r.construct}</td>
-							<td>{r.variant}</td>
-							<td>{num(r.v.importUs.warm)}</td>
-							<td>{num(r.v.importUs.cold)}</td>
-							<td>{num(r.v.importUs.mypyc)}</td>
-						</tr>
-					))
-				}
+				{rows.map((r) => (
+					<tr>
+						<td>{r.construct}</td>
+						<td>{r.variant}</td>
+						<td>{num(r.v.importUs.warm)}</td>
+						<td>{num(r.v.importUs.cold)}</td>
+						<td>{num(r.v.importUs.mypyc)}</td>
+					</tr>
+				))}
 			</tbody>
 		</table>
 	</div>
@@ -69,18 +73,20 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 	>
 		<table>
 			<thead>
-				<tr><th>library</th><th>warm</th><th>cold</th></tr>
+				<tr>
+					<th>library</th>
+					<th>warm</th>
+					<th>cold</th>
+				</tr>
 			</thead>
 			<tbody>
-				{
-					orderedConstructs.map((c) => (
-						<tr>
-							<td>{strip(c.depLabel)}</td>
-							<td>{num(c.depMs.warm)}</td>
-							<td>{num(c.depMs.cold)}</td>
-						</tr>
-					))
-				}
+				{orderedConstructs.map((c) => (
+					<tr>
+						<td>{strip(c.depLabel)}</td>
+						<td>{num(c.depMs.warm)}</td>
+						<td>{num(c.depMs.cold)}</td>
+					</tr>
+				))}
 			</tbody>
 		</table>
 	</div>
@@ -98,19 +104,22 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 	>
 		<table>
 			<thead>
-				<tr><th>construct</th><th>variant</th><th>interpreted</th><th>mypyc</th></tr>
+				<tr>
+					<th>construct</th>
+					<th>variant</th>
+					<th>interpreted</th>
+					<th>mypyc</th>
+				</tr>
 			</thead>
 			<tbody>
-				{
-					rows.map((r) => (
-						<tr>
-							<td>{r.construct}</td>
-							<td>{r.variant}</td>
-							<td>{int(r.v.memBytes.interp)}</td>
-							<td>{int(r.v.memBytes.mypyc)}</td>
-						</tr>
-					))
-				}
+				{rows.map((r) => (
+					<tr>
+						<td>{r.construct}</td>
+						<td>{r.variant}</td>
+						<td>{int(r.v.memBytes.interp)}</td>
+						<td>{int(r.v.memBytes.mypyc)}</td>
+					</tr>
+				))}
 			</tbody>
 		</table>
 	</div>
@@ -119,8 +128,8 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 		<strong>Table 4 — Instantiation</strong>, nanoseconds (min of 7 timeit repeats of 1e6
 		iterations). The timeit loop is interpreted, so a compiled class called from it shows no
 		mypyc speedup — and can read <em>noticeably</em> slower from the per-call interpreter↔native
-		boundary (e.g. mutable dataclass 87.5→109.5). Treat these as ±10%; the construct-to-construct
-		shape is the robust signal, not small interpreted-vs-mypyc deltas.
+		boundary (e.g. mutable dataclass 87.5→109.5). Treat these as ±10%; the
+		construct-to-construct shape is the robust signal, not small interpreted-vs-mypyc deltas.
 	</p>
 	<div
 		class="table-wrapper"
@@ -130,19 +139,22 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 	>
 		<table>
 			<thead>
-				<tr><th>construct</th><th>variant</th><th>interpreted</th><th>mypyc</th></tr>
+				<tr>
+					<th>construct</th>
+					<th>variant</th>
+					<th>interpreted</th>
+					<th>mypyc</th>
+				</tr>
 			</thead>
 			<tbody>
-				{
-					rows.map((r) => (
-						<tr>
-							<td>{r.construct}</td>
-							<td>{r.variant}</td>
-							<td>{num(r.v.instNs.interp)}</td>
-							<td>{num(r.v.instNs.mypyc)}</td>
-						</tr>
-					))
-				}
+				{rows.map((r) => (
+					<tr>
+						<td>{r.construct}</td>
+						<td>{r.variant}</td>
+						<td>{num(r.v.instNs.interp)}</td>
+						<td>{num(r.v.instNs.mypyc)}</td>
+					</tr>
+				))}
 			</tbody>
 		</table>
 	</div>
@@ -162,33 +174,37 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 	>
 		<table>
 			<thead>
-				<tr
-					><th>construct</th><th><code>__new__</code></th><th
-						><code>__init__</code> (mutable)</th
-					><th><code>__init__</code> (frozen)</th></tr
-				>
+				<tr>
+					<th>construct</th>
+					<th>
+						<code>__new__</code>
+					</th>
+					<th>
+						<code>__init__</code> (mutable)
+					</th>
+					<th>
+						<code>__init__</code> (frozen)
+					</th>
+				</tr>
 			</thead>
 			<tbody>
-				{
-					orderedConstructs.map((c) => (
-						<tr>
-							<td>{strip(c.tableLabel)}</td>
-							<td>{bc(c.newBytecode)}</td>
-							<td>{c.mutable ? bc(c.mutable.initBytecode) : "—"}</td>
-							<td>{bc(c.frozen.initBytecode)}</td>
-						</tr>
-					))
-				}
+				{orderedConstructs.map((c) => (
+					<tr>
+						<td>{strip(c.tableLabel)}</td>
+						<td>{bc(c.newBytecode)}</td>
+						<td>{c.mutable ? bc(c.mutable.initBytecode) : "—"}</td>
+						<td>{bc(c.frozen.initBytecode)}</td>
+					</tr>
+				))}
 			</tbody>
 		</table>
 	</div>
 
 	<p class="struct-data__cap">
-		Derived: the NamedTuple ↔ msgspec startup crossover sits at <strong
-			>{crossover.warm.toLocaleString()}</strong
-		>
-		types (warm) and <strong>{crossover.cold.toLocaleString()}</strong> types (cold), computed from
-		Tables 1 and 2.
+		Derived: the NamedTuple ↔ msgspec startup crossover sits at{" "}
+		<strong>{crossover.warm.toLocaleString()}</strong>
+		types (warm) and <strong>{crossover.cold.toLocaleString()}</strong> types (cold), computed
+		from Tables 1 and 2.
 	</p>
 </div>
 
@@ -197,30 +213,30 @@ const bc = (x: number | "C") => (x === "C" ? "C" : String(x));
 		margin: 2rem 0;
 		font-size: 0.9rem;
 	}
+
 	.struct-data .table-wrapper {
 		margin: 0.5rem 0 1.5rem;
 	}
-	.struct-data table {
-		width: 100%;
-		border-collapse: collapse;
-		margin: 0;
-	}
+
 	.struct-data th,
 	.struct-data td {
 		padding: 0.3rem 0.6rem;
-		border-bottom: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
+		border-bottom: 1px solid rgb(128 128 128 / 25%);
 		text-align: right;
 	}
+
 	.struct-data th:first-child,
 	.struct-data td:first-child,
 	.struct-data th:nth-child(2),
 	.struct-data td:nth-child(2) {
 		text-align: left;
 	}
+
 	.struct-data thead th {
-		border-bottom: 2px solid var(--border-color, rgba(128, 128, 128, 0.4));
+		border-bottom: 2px solid rgb(128 128 128 / 40%);
 		font-weight: 600;
 	}
+
 	.struct-data__cap {
 		font-size: 0.85rem;
 		color: var(--text-color-alt);

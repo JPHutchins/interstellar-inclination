@@ -7,33 +7,6 @@ preview: "Specification-driven development, documentation, and verbose code comm
 ---
 
 <style>
-	.pull-quote {
-		display: block;
-		font-family: Georgia, serif;
-		font-size: 1.4rem;
-		line-height: 1.35;
-		font-style: italic;
-		border-left: 2px solid currentColor;
-		padding: 0.25rem 0 0.25rem 1rem;
-		margin: 1.5rem 0;
-	}
-
-	.quote-mark {
-		float: left;
-		font-family: Georgia, serif;
-		font-size: 5rem;
-		line-height: 1;
-		margin: -0.4em 0.2em -0.3em -0.2em;
-		opacity: 0.6;
-		height: 4rem;
-	}
-
-	.quote img {
-		display: block;
-		margin-left: auto;
-		margin-right: auto;
-	}
-
 	.quote img[alt*="Screenshot"] {
 		max-width: 550px;
 		width: 100%;
@@ -44,7 +17,8 @@ I'd love to take more time with this and develop a more nuanced take, backed up 
 
 ## The Single Source of Truth
 
-<span class="pull-quote">Humans are the architects and maintainers regardless of how much code is written by an LLM.</span>
+> [!PULL-QUOTE]
+> Humans are the architects and maintainers regardless of how much code is written by an LLM.
 
 Software development has a principle that some (TODO: joke citation "me") hold sacred: the "**S**ingle **S**ource **O**f **T**ruth" principle, usually abbreviated to "SSOT". SSOT is the philosophy that expands _The Pragmatic Programmer's_ (TODO: citation) "**D**on't **R**epeat **Y**ourself" ("DRY") beyond the code and into the documentation and other long-lived assets like databases or other records.
 
@@ -69,7 +43,8 @@ SSOT is the principle that makes humans capable of having meaningful context for
 
 ## This is a New Problem
 
-<span class="pull-quote">An existential risk to computer programs and systems that rely on them</span>
+> [!PULL-QUOTE]
+> An existential risk to computer programs and systems that rely on them
 
 I know there were some folks "vibe-coding" or doing AI-assisted development for years before 2026, but I think that my experience is shared with others to some extent: I found LLM-generated code completely unusable until the release of Anthropic's Claude Code Opus 4.5 on November 24th, 2025. Prior to this, I had been using various agents and harnesses primarily as a rubber-ducky (citation), research aid, code-completer (GH Copilot), and syntax- or api-lookup machine. Sometimes I might give it a sandbox to experiment in and bring back its kills (TODO improve cat metaphor) but I was always reading and applying the changes myself.
 
@@ -77,16 +52,19 @@ I know there were some folks "vibe-coding" or doing AI-assisted development for 
 
 The industry response to Opus 4.5 was rapid, and this was not a collective hallucination: agents could ship _good_ code. Enjoy some selected (over)reactions from within a _month_ of Opus 4.5's release.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>A few software engineers at some of the best tech cos told me this week "My entire job these days is prompting Cursor or Claude Code with Opus 4.5 to do what I need and sanity checking it."
+> [!QUOTE]
+> A few software engineers at some of the best tech cos told me this week "My entire job these days is prompting Cursor or Claude Code with Opus 4.5 to do what I need and sanity checking it."
 >
 > We've crossed some intangible threshold of AI generalizing to "most" software.
 > <cite>Deedy ([X, 2025-12-14](https://x.com/deedydas/status/2000472514854825985))</cite>
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>I've never felt this much behind as a programmer. The profession is being dramatically refactored as the bits contributed by the programmer are increasingly sparse and between. I have a sense that I could be 10X more powerful if I just properly string together what has become available over the last ~year and a failure to claim the boost feels decidedly like skill issue. There's a new programmable layer of abstraction to master (in addition to the usual layers below) involving agents, subagents, their prompts, contexts, memory, modes, permissions, tools, plugins, skills, hooks, MCP, LSP, slash commands, workflows, IDE integrations, and a need to build an all-encompassing mental model for strengths and pitfalls of fundamentally stochastic, fallible, unintelligible and changing entities suddenly intermingled with what used to be good old fashioned engineering. Clearly some powerful alien tool was handed around except it comes with no manual and everyone has to figure out how to hold it and operate it, while the resulting magnitude 9 earthquake is rocking the profession. Roll up your sleeves to not fall behind.
+> [!QUOTE]
+> I've never felt this much behind as a programmer. The profession is being dramatically refactored as the bits contributed by the programmer are increasingly sparse and between. I have a sense that I could be 10X more powerful if I just properly string together what has become available over the last ~year and a failure to claim the boost feels decidedly like skill issue. There's a new programmable layer of abstraction to master (in addition to the usual layers below) involving agents, subagents, their prompts, contexts, memory, modes, permissions, tools, plugins, skills, hooks, MCP, LSP, slash commands, workflows, IDE integrations, and a need to build an all-encompassing mental model for strengths and pitfalls of fundamentally stochastic, fallible, unintelligible and changing entities suddenly intermingled with what used to be good old fashioned engineering. Clearly some powerful alien tool was handed around except it comes with no manual and everyone has to figure out how to hold it and operate it, while the resulting magnitude 9 earthquake is rocking the profession. Roll up your sleeves to not fall behind.
 > <cite>Andrej Karpathy ([X, 2025-12-26](https://x.com/karpathy/status/2004607146781278521))</cite>
 >
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>**Claude Code is writing itself.** 
+> [!QUOTE]
+> **Claude Code is writing itself.** 
 >
 > Claude Code’s creator: 
 >
@@ -117,7 +95,8 @@ TODO: move to footnote
 
 Checkout this reply to Karpathy's tweet from Yuchen Jin.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>AI didn't replace programmers. It replaced the programming language.
+> [!QUOTE]
+> AI didn't replace programmers. It replaced the programming language.
 >
 > ![Screenshot attached to Yuchen Jin's tweet reply](yuchen-jin-screenshot.jpg "Screenshot attached to Yuchen Jin's tweet, 2025-12-26: Andrej Karpathy tweeted on 2023-01-24 The hottest new programming language is English")
 >
@@ -133,7 +112,8 @@ A new paradigm instead of progress. A cash-in instead of continued investment. R
 
 So, why is code better than prose for defining computer programs?
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span><span style="font-size:1.4rem; font-weight: bold">A sufficiently detailed spec is code</span>
+> [!QUOTE]
+> <span style="font-size:1.4rem; font-weight: bold">A sufficiently detailed spec is code</span>
 > 
 > <cite>Gabriella Gonzalez, [Haskell for all, 2026-03-24](https://haskellforall.com/2026/03/a-sufficiently-detailed-spec-is-code)</cite>
 
@@ -151,7 +131,8 @@ Gonzalez argues that there are two primary misconceptions that advocates of spec
 >
 > She demonstrates that by the time the specification document sufficiently covers the required specificity, not only has it become complex, but it has stumbled and can only prop itself up on the crutches of _code snippets themselves_.
 
-<span class="pull-quote">Code without a program</span>
+> [!PULL-QUOTE]
+> Code without a program
 
 For my thesis, I'll add that the code snippets are remarkably dangerous _because they are not treated as code_. They are never type checked, never analyzed, never compiled or run -- they are code without a program, and if they are added to a code base repository then they become a critical failure to maintain a coherent SSOT.
 
@@ -466,7 +447,8 @@ def split(self, inputs: GroupSplit, /) -> Iterator[Fold]:
 
 :::
 
-<span class="pull-quote">The code is the documentation.</span>
+> [!PULL-QUOTE]
+> The code is the documentation.
 
 ### Code Comments
 
@@ -474,7 +456,8 @@ Because code comments exist in a channel outside of the program itself, they are
 
 Fast forward again to today, the summer of 2026, and I think that the saying should be:
 
-<span class="pull-quote">"Comments are future context rot."</span>
+> [!PULL-QUOTE]
+> "Comments are future context rot."
 
 And that context rot will likely cause bugs because judgement is no longer held by a meticulous maintainer but instead a stochastic agent easily swayed by an overspecified code comment, perhaps written by an LLM itself.
 
@@ -534,7 +517,8 @@ Where Gjengset and I diverge is in the chosen _channel_ for this prose; Gjengset
 
 Before I suggest alternative channels and the coercion of agent compliance, let's explore the channels already discussed that are _usually_ more appropriate than inline comments: the language itself -- its syntax, type system, doctests and docstrings. Indeed it's another point of agreement between Gjengset and I:
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>Hopefully it goes without saying that you should avoid writing code with such invisible invariants if at all possible (eg, using types in languages with expressive type systems). And that having good assertions and testing is important to catch things like this. After all, sometimes people don't read comments even if they're perfectly placed and phrased. But sometimes the best we can do is a strategically placed comment.
+> [!QUOTE]
+> Hopefully it goes without saying that you should avoid writing code with such invisible invariants if at all possible (eg, using types in languages with expressive type systems). And that having good assertions and testing is important to catch things like this. After all, sometimes people don't read comments even if they're perfectly placed and phrased. But sometimes the best we can do is a strategically placed comment.
 >
 > <cite>Jon Gjengset (["On comments", helsing.ai, 2026-08-07](https://blog.helsing.ai/posts/on-comments/))</cite>
 

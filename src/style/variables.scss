@@ -1,33 +1,31 @@
 :root {
-	--background-color: hsl(43, 51%, 92%);
-	--background-color-aside: hsl(43, 32%, 87%);
+	--font-serif: "Libertinus Serif", serif;
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans,
+		sans-serif;
+	--font-mono: "Fira Code", monospace;
+	--font-quote: Georgia, serif;
 	--turquoise: #83ddc1;
-
-	--root-text-color: rgb(35, 46, 46);
-	--root-text-color-link: #185e48;
-	--root-text-color-link-hover: #029667;
-}
-
-[data-theme="light"] {
-	--background-color-alt: hsl(175, 22%, 90%);
-	--background-color-inline-code: hsl(300, 35%, 94%);
-	--text-color-header: rgb(57, 71, 71);
+	--root-text-color: rgb(35 46 46);
+	--background-color: hsl(43deg 51% 92%);
+	--background-color-alt: hsl(175deg 22% 90%);
+	--background-color-aside: hsl(43deg 32% 87%);
+	--background-color-inline-code: hsl(300deg 35% 94%);
 	--text-color: var(--root-text-color);
+	--text-color-alt: hsl(188deg 12% 24%);
 	--text-color-inline-code: black;
-	--text-color-alt: hsl(188 12% 24%);
-	--text-color-link: var(--root-text-color-link);
-	--text-color-link-hover: var(--root-text-color-link-hover);
+	--text-color-link: #185e48;
+	--text-color-link-hover: #029667;
 }
 
 [data-theme="dark"] {
-	--background-color-alt: hsl(168, 15%, 13%);
-	--background-color-inline-code: hsl(171, 48%, 5%);
-	--background-color: hsl(180, 7%, 5%);
-	--background-color-aside: hsl(90, 7%, 8%);
-	--text-color-header: white;
-	--text-color: hsl(99, 21%, 87%);
+	--background-color: hsl(180deg 7% 5%);
+	--background-color-alt: hsl(168deg 15% 13%);
+	--background-color-aside: hsl(90deg 7% 8%);
+	--background-color-inline-code: hsl(171deg 48% 5%);
+	--text-color: hsl(99deg 21% 87%);
+	--text-color-alt: hsl(188deg 12% 85%);
 	--text-color-inline-code: white;
-	--text-color-alt: hsl(188 12% 85%);
 	--text-color-link: #d9c0ea;
 	--text-color-link-hover: #f6e6ff;
 }

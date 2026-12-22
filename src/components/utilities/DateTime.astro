@@ -1,0 +1,21 @@
+---
+interface Props {
+	date: string;
+	class?: string;
+	time?: boolean;
+}
+
+const { date, class: className, time = false } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat("en-US", {
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+	timeZone: "UTC",
+	...(time ? { hour: "numeric", minute: "2-digit", timeZoneName: "short" } : {}),
+}).format(Date.parse(date));
+---
+
+<time datetime={date} class={className}>
+	{formattedDate}
+</time>

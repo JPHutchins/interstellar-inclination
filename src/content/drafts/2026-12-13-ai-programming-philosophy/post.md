@@ -6,47 +6,14 @@ tags: [rant, ai, llm]
 preview: "This post explores three distinct philosophies about the present and future role of agentic AI in software: those that think it will never be useful, those that use it as a tool, and those that believe it represents a paradigm shift for the construction of programs."
 ---
 
-<style>
-	.pull-quote {
-		display: block;
-		font-family: Georgia, serif;
-		font-size: 1.4rem;
-		line-height: 1.35;
-		font-style: italic;
-		border-left: 2px solid currentColor;
-		padding: 0.25rem 0 0.25rem 1rem;
-		margin: 1.5rem 0;
-	}
-
-	.quote-mark {
-		float: left;
-		font-family: Georgia, serif;
-		font-size: 5rem;
-		line-height: 1;
-		margin: -0.4em 0.2em -0.3em -0.2em;
-		opacity: 0.6;
-		height: 4rem;
-	}
-
-	.quote img {
-		display: block;
-		margin-left: auto;
-		margin-right: auto;
-	}
-
-	.quote img[alt*="Screenshot"] {
-		max-width: 550px;
-		width: 100%;
-	}
-</style>
-
 I've noticed lately that programmers' philosophies about the role of agentic AI in software are splitting into three camps: those that think it is not useful for writing programs, those that believe it represents a paradigm shift capable of replacing programming languages -- or even engineering labor -- entirely, and those that use it as a tool. Let's call them the __Skeptics__, the __Believers__, and the __Users__.
 
 Of course, these are broad categories containing diverse opinions about a rapidly changing technology, and as such there will be many overlapping ideas between the camps. For example, a Skeptic may concede that certain aspects of LLMs are helpful -- perhaps research, code review, rubber-ducky, unit tests, refactoring, code completions, etc. -- while maintaining the stance that LLM-generated programs do not improve program correctness nor their own workflow efficiency. Likewise, a Believer may acknowledge that agentic AI and its harnesses have not _yet_ replaced programming languages, while believing that this will be possible in the future, as evidenced by the proliferation of spec-driven development and vibe-coding. The Users, ideologically in the middle, and arguably passive, will inevitably overlap with both schools of thought, and indeed that's where I am myself.
 
 ## Skeptics
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span> If productivity has gone up, where is the output?
+> [!QUOTE]
+> If productivity has gone up, where is the output?
 > 
 > ...
 > 
@@ -57,16 +24,18 @@ Jonathan Blow -- [game developer and creator of the Jai programming language](ht
 
 In the first part of the the YouTube video linked above, Blow discusses his theories about why agentic AI falls short when it comes to architecture. He argues that programmers are better able to choose the level of abstraction at which they are thinking about their program architecture: its entirety, its components, and the connections between those components. In contrast, he says, LLMs incrementally bring small portions of the code into context at a time -- a module, file, or even a few lines -- and may fail to contemplate broader design questions that the addition of a new requirement raises.
 
-Skeptics like Blow and Users like myself may only differ in how absolute our skepticism is. Where Blow sees no use for AI -- he remarked in early 2026 that he [_"would fire anyone at [his] company who uses LLM-generated code in a game, because it is so obviously terrible"_]((https://x.com/Jonathan_Blow/status/2009314098002174457)). Users, on the other hand, hold that agentic AI enhances their productivity and that of other experienced engineers. My own common ground with Blow is on architecture. I do not _let the agent design the system_ (popularly: [vibe code](https://en.wikipedia.org/wiki/Vibe_coding)). This rejection reveals the important distinction between Users and Believers: Users enhance their own capabilities with LLMs, maintaining control and responsibility; Believers seek to replace engineering labor itself.
+Skeptics like Blow and Users like myself may only differ in how absolute our skepticism is. Where Blow sees no use for AI -- he remarked in early 2026 that he [_"would fire anyone at [his] company who uses LLM-generated code in a game, because it is so obviously terrible"_](https://x.com/Jonathan_Blow/status/2009314098002174457). Users, on the other hand, hold that agentic AI enhances their productivity and that of other experienced engineers. My own common ground with Blow is on architecture. I do not _let the agent design the system_ (popularly: [vibe code](https://en.wikipedia.org/wiki/Vibe_coding)). This rejection reveals the important distinction between Users and Believers: Users enhance their own capabilities with LLMs, maintaining control and responsibility; Believers seek to replace engineering labor itself.
 
 Jonathan Blow extends his criticism to the use of AI to research and author mathematical proofs. Responding to a tweet by X-user Sharif Elfouly in which Elfouly stated, [_"claude solved riemann today and you think it can not do software architecture"_](https://x.com/shafu0x/status/2123862214037659838), Blow attacked the _architecture_ of the proof, not the discovery itself.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span> I mean, just look at the architecture of the proof... it's complete nonsense structurally, it just manages to get to the endpoint, eventually.
+> [!QUOTE]
+> I mean, just look at the architecture of the proof... it's complete nonsense structurally, it just manages to get to the endpoint, eventually.
 > <cite>Jonathan Blow ([X (formerly Twitter), 2026-11-22](https://x.com/Jonathan_Blow/status/2124636968466448833)), on [Alpöge's proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis)</cite>
 
 Despite his differing vocation, Blow does find company among professional mathematicians here. Just barely preceding the high-profile LLM-assisted math papers of fall 2026, [Bryna Kra (Northwestern)](https://en.wikipedia.org/wiki/Bryna_Kra) warned of AI "breaking the system" by which the field of mathematics measures progress.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>For generations, mathematicians have treated the production of theorems as a clear measure of success. The stronger the theorem, the deeper the proof, the more surprising the connections, the greater the achievement. Positions and prizes are based on these theorems and the mathematicians making the breakthroughs set the directions for future research.
+> [!QUOTE]
+> For generations, mathematicians have treated the production of theorems as a clear measure of success. The stronger the theorem, the deeper the proof, the more surprising the connections, the greater the achievement. Positions and prizes are based on these theorems and the mathematicians making the breakthroughs set the directions for future research.
 >
 > But theorem production was only part of what we cared about. It was a proxy for something harder to measure: understanding. A major breakthrough meant that years were invested in learning a subject and uncovering hidden aspects, accompanied by work to make the answer apparent to the community. Deep theorems were scarce and difficult and so became an effective mechanism to identify deep thought.
 >
@@ -78,7 +47,8 @@ Despite his differing vocation, Blow does find company among professional mathem
 
 Next, she sounds the same theme that we heard in Blow's reaction to Alpöge's Riemann hypothesis proof; that human understanding is the essential product, the necessary output of the process, not some antiquated input. In mathematics, that understanding is what allows for application and relation to other fields and research; in software architecture, understanding is required for trust and safety.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>A proof is more than a certificate that something is true. Instead, it is a story, a picture, an insight, an explanation. A proof highlights novel ideas and opens new directions for what we should ask next. It becomes part of the toolkit of the community. A deep theorem changes how we think, not because of its statement, but because of what it teaches us. As Bill Thurston wrote on [MathOverflow](https://mathoverflow.net/a/44213) in a 2010 response to a question about what mathematicians do: “The product of mathematics is clarity and understanding. Not theorems, by themselves.”
+> [!QUOTE]
+> A proof is more than a certificate that something is true. Instead, it is a story, a picture, an insight, an explanation. A proof highlights novel ideas and opens new directions for what we should ask next. It becomes part of the toolkit of the community. A deep theorem changes how we think, not because of its statement, but because of what it teaches us. As Bill Thurston wrote on [MathOverflow](https://mathoverflow.net/a/44213) in a 2010 response to a question about what mathematicians do: “The product of mathematics is clarity and understanding. Not theorems, by themselves.”
 >
 > <cite>Bryna Kra ("Deep theorems were scarce and difficult and so became an effective mechanism to identify deep thought. AI has broken this system.", 2026-09-13, [terrytao.wordpress.com](https://terrytao.wordpress.com/2026/09/13/deep-theorems-were-scarce-and-difficult-and-so-became-an-effective-mechanism-to-identify-deep-thought-ai-has-broken-this-system/))</cite>
 
@@ -86,7 +56,8 @@ LLM's inability to organize concepts, even if they are _proven_, results in a pr
 
 [Terence Tao, UCLA](https://en.wikipedia.org/wiki/Terence_Tao), reacted to the recent LLM-assisted proofs by acknowledging that much work has been left undone in these LLM-assisted proofs, continuing with sober optimism that completing the work will require the labor of mathematicians.  
 
->  <span class="quote-mark" aria-hidden="true">&ldquo;</span>Now we have these machines that can give us all these answers[. It] used to be that we understand the problem first and then solve it. This was how we did things for thousands of years. And now we have this upside down situation where answers are coming in and our job will be to understand this whole new sort of landscape of mathematics that we've found, but we don't understand.
+> [!QUOTE]
+> Now we have these machines that can give us all these answers[. It] used to be that we understand the problem first and then solve it. This was how we did things for thousands of years. And now we have this upside down situation where answers are coming in and our job will be to understand this whole new sort of landscape of mathematics that we've found, but we don't understand.
 >
 > Maybe it's like in comedy, if you had a machine that gave us all these punchlines -- these punchlines would cover like hundreds of pages of setup and you don't understand the joke yet, so it's not funny yet. But we have to make it funny.
 >
@@ -235,12 +206,14 @@ This is tongue-in-cheek, inspired by [this satirical take on what it can feel li
 
 Naturally, _your_ agent shipping the garish-quivering-inaccessible button is _your_ fault. In [The Reverse Centaur's Guide to Life After AI](https://shop.craphound.com/), Cory Doctorow theorizes that businesses will choose to place accountability for an LLM's mistakes on human workers, while any ([yet to be realized](https://mitsloan.mit.edu/ideas-made-to-matter/ai-boosts-worker-productivity-does-translate-to-final-outputs)) increases in profit flow to owners rather than the responsible workers.
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>In the space of just a few months, Google declared its first dividend, fired twelve thousand workers (including many of its most senior—and thus most mouthy—technical staff), and declared a $70 billion stock buyback, which would have paid those workers’ wages for the next twenty-seven years.
+> [!QUOTE]
+> In the space of just a few months, Google declared its first dividend, fired twelve thousand workers (including many of its most senior—and thus most mouthy—technical staff), and declared a $70 billion stock buyback, which would have paid those workers’ wages for the next twenty-seven years.
 > <cite>Cory Doctorow (The Reverse Centaur's Guide to Life After AI)</cite>
 
 In Doctorow's framing, engineers and scientists are mostly Centaurs -- users of AI that retain control and agency, deploying AI with discretion to aid their work -- as opposed to Reverse Centaurs who instead _assist the AI_ with its task. Despite their freedom and professional experience, engineers' opinions on LLMs is not relevant to the massive economic stakes that have been created by the AI bubble. The bubble is not about whether or not Agentic AI is good for its most apt use-case: computer programming (I will be arguing that it is good). It is about whether AI can profitably replace a large portion of the global labor force -- a broader problem than Large _Language_ Models working with programming _languages_ -- [within a few years](https://www.wheresyoured.at/ai-is-too-expensive/).
 
-> <span class="quote-mark" aria-hidden="true">&ldquo;</span>What we do know is that OpenAI, [per The Information](https://www.theinformation.com/articles/openai-boost-revenue-forecasts-predicts-112-billion-cash-burn-2030?rc=kz8jh3&ref=wheresyoured.at), plans to burn \$852 billion through the end of 2030, and [that as of March 6, 2026](https://www.wheresyoured.at/the-beginning-of-history/#anthropic%E2%80%99s-cfo-said-it-made-5-billion-in-lifetime-revenues-%E2%80%94-but-when-you-add-up-the-annualized-revenues-reported-they%E2%80%99re-in-excess-of-6-billion-suggesting-reporters-are-being-misled) (per CFO Krishna Rao’s sworn affidavit), Anthropic made “exceeding” (sigh) \$5 billion in revenue and spent \$10 billion on inference and training. 
+> [!QUOTE]
+> What we do know is that OpenAI, [per The Information](https://www.theinformation.com/articles/openai-boost-revenue-forecasts-predicts-112-billion-cash-burn-2030?rc=kz8jh3&ref=wheresyoured.at), plans to burn \$852 billion through the end of 2030, and [that as of March 6, 2026](https://www.wheresyoured.at/the-beginning-of-history/#anthropic%E2%80%99s-cfo-said-it-made-5-billion-in-lifetime-revenues-%E2%80%94-but-when-you-add-up-the-annualized-revenues-reported-they%E2%80%99re-in-excess-of-6-billion-suggesting-reporters-are-being-misled) (per CFO Krishna Rao’s sworn affidavit), Anthropic made “exceeding” (sigh) \$5 billion in revenue and spent \$10 billion on inference and training. 
 > <cite>Ed Zitron ([AI Is Too Expensive](https://www.wheresyoured.at/ai-is-too-expensive/), wheresyoured.at)</cite>
 
 Think back to Blow's question: "If productivity has gone up, where is the output?" What about your own recent experiences with technology? Have you noticed that the software you use day-in and and day-out is better? Are websites less buggy? Phone apps? The phones themselves? Your wireless gadgets? Are operating systems and the internet more secure? Do you feel safer from online scams and crime?

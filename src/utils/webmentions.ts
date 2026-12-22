@@ -1,23 +1,18 @@
 import rawCache from "../data/webmentions.json";
+import { normalizeUrl } from "@utils/normalize-url";
 
-export type WebmentionAuthor = {
+type WebmentionAuthor = {
 	readonly name?: string;
 	readonly photo?: string;
 	readonly url?: string;
 };
 
-export type WebmentionContent = {
+type WebmentionContent = {
 	readonly html?: string;
 	readonly text?: string;
 };
 
-export type WmProperty =
-	| "in-reply-to"
-	| "mention-of"
-	| "like-of"
-	| "repost-of"
-	| "bookmark-of"
-	| "rsvp";
+type WmProperty = "in-reply-to" | "mention-of" | "like-of" | "repost-of" | "bookmark-of" | "rsvp";
 
 export type WebmentionEntry = {
 	readonly "wm-id": number;
@@ -41,21 +36,6 @@ export type PostResponses = {
 const allWebmentions: readonly WebmentionEntry[] = ((
 	rawCache as { webmentions?: readonly unknown[] }
 ).webmentions ?? []) as readonly WebmentionEntry[];
-
-const normalizeUrl = (raw: string): string => {
-	try {
-		const u = new URL(raw);
-		u.protocol = "https:";
-		u.hostname = u.hostname.replace(/^www\./, "").toLowerCase();
-		u.hash = "";
-		u.search = "";
-		if (u.port === "80" || u.port === "443") u.port = "";
-		u.pathname = u.pathname.replace(/\/+$/, "") || "/";
-		return u.toString();
-	} catch {
-		return raw;
-	}
-};
 
 const receivedTime = (entry: WebmentionEntry): number =>
 	globalThis.Date.parse(entry["wm-received"] ?? entry.published ?? "") || 0;

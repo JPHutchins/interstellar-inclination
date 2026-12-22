@@ -1,88 +1,79 @@
 ---
-import Blog from "@layouts/blog";
-import Date from "@components/utilities/Date";
-import ReadingTime from "@components/blog/ReadingTime";
-import Tags from "@components/blog/Tags";
-import Responses from "@components/blog/Responses";
-import { published, getRSS, drafted } from "@data/post";
-import { getPosts } from "src/utils/get-posts";
 import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Blog from "@layouts/Blog";
+import PostMeta from "@components/blog/PostMeta";
+import Responses from "@components/blog/Responses";
+import { allPosts } from "@data/posts";
+import { requireSite } from "@utils/site-url";
 
-export const getStaticPaths = (async () => {
-	// rss(getRSS(postsArray));
-	const posts = await getPosts();
-
-	return [...published(posts), ...drafted(posts)].map((post) => ({
+export const getStaticPaths = (async () =>
+	(await allPosts()).map((post) => ({
 		params: { post: post.slug },
 		props: { post },
-	}));
-}) satisfies GetStaticPaths;
+	}))) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
-const year = new Intl.DateTimeFormat("en-US", {
-	year: "numeric",
-	timeZone: "UTC",
-}).format(globalThis.Date.parse(post.date));
-const postUrl = new URL(post.slug, Astro.site).href;
+const { Content } = await render(post.entry);
+const year = post.date.getUTCFullYear();
+const postUrl = new URL(post.slug, requireSite(Astro.site)).href;
 ---
 
 <Blog title={post.title} description={post.preview} image={post.icon} type="article">
 	<article class="h-entry">
-		<a class="u-url" href={postUrl} hidden>{post.title}</a>
-		<a class="p-author h-card" href="/" hidden>{post.author}</a>
-		<a href="https://fed.brid.gy/" hidden></a>
+		<a class="u-url" href={postUrl} hidden>
+			{post.title}
+		</a>
+		<a class="p-author h-card" href="/" hidden>
+			{post.author}
+		</a>
+		<a href="https://fed.brid.gy/" hidden>
+			Bridgy Fed
+		</a>
 		<div class="post-header container">
 			<h1 class="post-title p-name">{post.title}</h1>
-			<div class="post-date">
-				<Date date={post.date} class="dt-published" />
-				<span class="meta-sep" aria-hidden="true">·</span>
-				<ReadingTime minutes={post.readMinutes} />
-				{
-					post.tags.length > 0 && (
-						<span class="meta-sep" aria-hidden="true">
-							·
-						</span>
-					)
-				}
-				<Tags tags={post.tags} />
-			</div>
+			<PostMeta post={post} />
 		</div>
 		<div class="content container">
-			{
-				post.draft ? (
-					<p class="aside caution" style="color: var(--text-color);">
-						This post was shared privately and the link must not be shared with any
-						third parties without approval of the Author. Furthermore, this post is a
-						draft "work in progress" and may contain misstatements, errors,
-						inaccuracies, or other unverified information, and should not be construed
-						as representative of the Author's opinion.
-					</p>
-				) : null
-			}
+			{post.kind === "draft" ? (
+				<p class="aside caution" style="color: var(--text-color);">
+					This post was shared privately and the link must not be shared with any third
+					parties without approval of the Author. Furthermore, this post is a draft "work
+					in progress" and may contain misstatements, errors, inaccuracies, or other
+					unverified information, and should not be construed as representative of the
+					Author's opinion.
+				</p>
+			) : null}
 			<div class="e-content">
-				<post.Content />
+				<Content />
 			</div>
 
 			<hr />
 			<br />
 
-			{
-				post.draft ? (
-					<p>
-						© {year} by {post.author}. All Rights Reserved.
-					</p>
-				) : (
-					// prettier-ignore
-					<p>
+			{post.kind === "draft" ? (
+				<p>
+					© {year} by {post.author}. All Rights Reserved.
+				</p>
+			) : (
+				// prettier-ignore
+				<p>
 					© {year} by {post.author}. Published under a Creative Commons
 					Attribution-NonCommercial 4.0 International
 					(<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)
 					license.
 				</p>
-				)
-			}
+			)}
 			<hr />
 		</div>
 	</article>
-	{!post.draft && post.comments !== false && <Responses postUrl={postUrl} />}
+	{post.kind === "published" && post.comments && <Responses postUrl={postUrl} />}
 </Blog>
+
+<script>
+	import { renderDiagrams } from "../scripts/mermaid";
+	import { activateTabs } from "../scripts/tabbed-code";
+
+	activateTabs();
+	await renderDiagrams();
+</script>

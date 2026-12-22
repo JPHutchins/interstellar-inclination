@@ -5,27 +5,29 @@ import DarkModeToggle from "@components/DarkModeToggle";
 <header class="top">
 	<div class="container">
 		<img src="/crumpledpaper_100x100.png" alt="" />
-		<a href="/">Crumpled<br />Paper</a>
+		<a href="/">
+			Crumpled
+			<br />
+			Paper
+		</a>
 		<DarkModeToggle />
 	</div>
 </header>
 
-<script>
-	document.querySelector(".hamburger")?.addEventListener("click", () => {
-		document.querySelector(".nav-links")?.classList.toggle("expanded");
-	});
-</script>
+<style lang="scss">
+	@use "../style/mixins" as *;
 
-<style>
 	.top {
 		background-color: var(--turquoise);
 		color: var(--root-text-color);
 		margin-bottom: 20px;
+
 		.container {
 			display: flex;
 			justify-content: flex-start;
 			align-items: center;
 			gap: 1rem;
+
 			img {
 				max-height: 4rem;
 			}
@@ -33,7 +35,7 @@ import DarkModeToggle from "@components/DarkModeToggle";
 	}
 
 	a {
-		font-family: "Fira Code", monospace;
+		font-family: var(--font-mono);
 		font-size: 1.4rem;
 		font-weight: bold;
 		line-height: 1;
@@ -41,8 +43,8 @@ import DarkModeToggle from "@components/DarkModeToggle";
 		text-decoration: none;
 	}
 
-	@media (max-width: 1024px) {
-		.top {
+	.top {
+		@include mobile {
 			height: 72px;
 		}
 	}

@@ -1,9 +1,7 @@
-@use "content";
+@use "mixins" as *;
 
 .responses {
 	margin-bottom: 3rem;
-
-	@extend %content-base;
 }
 
 .responses-title {
@@ -90,14 +88,6 @@ ul.facepile {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.3rem;
-
-	img {
-		width: 40px;
-		height: 40px;
-		border-radius: 50%;
-		object-fit: cover;
-		display: block;
-	}
 }
 
 ol.webmention-list {
@@ -108,11 +98,7 @@ ol.webmention-list {
 	flex-direction: column;
 	gap: 1.25rem;
 
-	@media (max-width: 1024px) {
-		padding: 0;
-		margin-left: -0.75rem;
-		margin-right: -0.75rem;
-	}
+	@include full-width-on-mobile;
 }
 
 // These are flex UI lists, not prose — opt their items out of the
@@ -124,7 +110,7 @@ ol.webmention-list li {
 
 .webmention {
 	background: var(--background-color-aside);
-	padding: 0.75rem 0.75rem;
+	padding: 0.75rem;
 	border-left: 3px solid var(--turquoise);
 }
 
@@ -137,14 +123,14 @@ ol.webmention-list li {
 a.webmention-avatar {
 	flex-shrink: 0;
 	line-height: 0;
+}
 
-	img {
-		width: 40px;
-		height: 40px;
-		border-radius: 50%;
-		object-fit: cover;
-		display: block;
-	}
+ul.facepile img,
+a.webmention-avatar img {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 .webmention-byline {
@@ -155,11 +141,15 @@ a.webmention-avatar {
 	min-width: 0;
 }
 
+a.webmention-author,
+.webmention-meta {
+	font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 a.webmention-author {
 	font-weight: bold;
 	text-decoration: none;
 	color: var(--text-color);
-	font-family: "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .webmention-body {
@@ -181,7 +171,6 @@ a.webmention-author {
 	gap: 0.5rem;
 	font-size: 0.8rem;
 	color: var(--text-color-alt);
-	font-family: "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 a.webmention-source {

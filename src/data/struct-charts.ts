@@ -42,7 +42,7 @@ type Variant = {
 };
 
 type Construct = {
-	key: string;
+	key: ConstructKey;
 	label: string; // import/memory charts (native framing), multi-line
 	immLabel: string; // immutability charts (mutable+frozen framing)
 	depLabel: string; // dependency-import chart / table
@@ -217,7 +217,10 @@ export const CONSTRUCTS: Construct[] = [
 	},
 ];
 
-const byKey: Record<string, Construct> = Object.fromEntries(CONSTRUCTS.map((c) => [c.key, c]));
+const byKey = Object.fromEntries(CONSTRUCTS.map((c) => [c.key, c])) as Record<
+	ConstructKey,
+	Construct
+>;
 // Canonical implementation order — matches the SUTs table in the post. One list,
 // used everywhere, so chart/table ordering can't drift.
 const ORDER = [
@@ -229,8 +232,9 @@ const ORDER = [
 	"recordc",
 	"attrs",
 	"msgspec",
-];
-const order = (keys: string[]): Construct[] => keys.map((k) => byKey[k]);
+] as const;
+type ConstructKey = (typeof ORDER)[number];
+const order = (keys: readonly ConstructKey[]): Construct[] => keys.map((k) => byKey[k]);
 
 // Constructs in canonical order, for the raw-data tables (<StructData />).
 export const orderedConstructs = order(ORDER);
@@ -240,11 +244,15 @@ export const orderedConstructs = order(ORDER);
 // dataclass, the one construct the table splits into mutable + frozen, which
 // contributes two bars. Names come from the canonical labels above.
 type Row = { name: string; v: Variant };
+const measured = <T>(value: T | null): T => {
+	if (value === null) throw new Error("This chart needs a measurement that was not taken");
+	return value;
+};
 const ROWS: Row[] = [
 	{ name: byKey.native.label, v: byKey.native.frozen },
 	{ name: byKey.manualrecord.label, v: byKey.manualrecord.frozen },
 	{ name: byKey.namedtuple.label, v: byKey.namedtuple.frozen },
-	{ name: "dataclass", v: byKey.dataclass.mutable as Variant },
+	{ name: "dataclass", v: measured(byKey.dataclass.mutable) },
 	{ name: byKey.dataclass.label, v: byKey.dataclass.frozen },
 	{ name: byKey.recordtype.label, v: byKey.recordtype.frozen },
 	{ name: byKey.recordc.label, v: byKey.recordc.frozen },
@@ -257,9 +265,10 @@ const ROWS: Row[] = [
 // numbers per metric; <RatioTable> normalizes each column against the `unit`
 // row. Add a metric by giving it columns + a picker — nothing here is hardcoded.
 const stripBr = (s: string) => s.replace(/<br\s*\/?>/g, " ");
+type Column = { key: string; label: string };
 const ratioTable = (
 	unit: string,
-	columns: { key: string; label: string }[],
+	columns: readonly [Column, ...Column[]],
 	pick: (v: Variant) => Record<string, number | null>,
 ) => ({
 	unit,
@@ -351,7 +360,7 @@ const groupedBar = (
 
 // --- Figure 1: import / type-construction --------------------------------
 
-export const marginalPerType = groupedBar(
+const marginalPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -364,7 +373,7 @@ export const marginalPerType = groupedBar(
 	{ showlegend: false },
 );
 
-export const mypycPerType = groupedBar(
+const mypycPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -381,7 +390,7 @@ export const mypycPerType = groupedBar(
 	"microseconds per type (import, warm)",
 );
 
-export const coldWarmPerType = groupedBar(
+const coldWarmPerType = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -403,7 +412,7 @@ export const coldWarmPerType = groupedBar(
 	"microseconds per type",
 );
 
-export const depImport = groupedBar(
+const depImport = groupedBar(
 	order(ORDER).map((c) => c.depLabel),
 	[
 		{
@@ -425,7 +434,7 @@ export const depImport = groupedBar(
 // mypyc, dataclass split into mutable + frozen like the other per-construct
 // charts. (Cold/warm is a bytecode-cache effect on import, not on a runtime
 // per-instance op, so it does not apply here.)
-export const instCost = groupedBar(
+const instCost = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -443,7 +452,7 @@ export const instCost = groupedBar(
 );
 
 // --- Figure 2: per-instance memory (bytes → integers) --------------------
-export const memFootprint = groupedBar(
+const memFootprint = groupedBar(
 	ROWS.map((r) => r.name),
 	[
 		{
@@ -465,7 +474,7 @@ export const memFootprint = groupedBar(
 const mut = <T>(c: Construct, pick: (v: Variant) => T): T | null =>
 	c.mutable ? pick(c.mutable) : null;
 
-export const immMemory = groupedBar(
+const immMemory = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -488,7 +497,7 @@ export const immMemory = groupedBar(
 	{ fmt: ".0f" },
 );
 
-export const immInstantiation = groupedBar(
+const immInstantiation = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -510,7 +519,7 @@ export const immInstantiation = groupedBar(
 	"nanoseconds per instantiation",
 );
 
-export const immImport = groupedBar(
+const immImport = groupedBar(
 	order(ORDER).map((c) => c.immLabel),
 	[
 		{
@@ -545,14 +554,14 @@ const hexToRgba = (hex: string, a: number) => {
 // mypyc transforms, so it is the only one drawn twice.
 type CrossSeries = { color: string; cold: [number, number]; warm: [number, number] };
 const band = (c: Construct): CrossSeries => ({
-	color: (PALETTE as Record<string, string>)[c.key],
+	color: PALETTE[c.key],
 	cold: [c.depMs.cold, c.frozen.importUs.cold],
 	warm: [c.depMs.warm, c.frozen.importUs.warm],
 });
 const nativeMypyc = (c: Construct): CrossSeries => ({
 	color: PALETTE.compiled,
-	cold: [c.depMs.warm, c.frozen.importUs.mypyc as number],
-	warm: [c.depMs.warm, c.frozen.importUs.mypyc as number],
+	cold: [c.depMs.warm, measured(c.frozen.importUs.mypyc)],
+	warm: [c.depMs.warm, measured(c.frozen.importUs.mypyc)],
 });
 
 const CROSS: Record<string, CrossSeries> = {
@@ -568,10 +577,10 @@ const CROSS: Record<string, CrossSeries> = {
 };
 
 const N_POINTS = Array.from({ length: 90 }, (_, i) => 2 ** ((i / 89) * 12.4));
-const totalMs = ([fixed, marg]: readonly number[], n: number) => fixed + (n * marg) / 1000;
+const totalMs = ([fixed, marg]: readonly [number, number], n: number) => fixed + (n * marg) / 1000;
 
 const startupTraces = () =>
-	Object.entries(CROSS).flatMap(([name, m]) => {
+	Object.entries(CROSS).flatMap(([name, m]): Record<string, unknown>[] => {
 		const lower = N_POINTS.map((n) => totalMs(m.warm, n));
 		// compiled constructs have no cold/warm spread → draw a single solid line
 		if (m.cold[0] === m.warm[0] && m.cold[1] === m.warm[1]) {
@@ -615,7 +624,7 @@ const startupTraces = () =>
 const X_TICKS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096];
 const Y_TICKS = [0.01, 0.1, 1, 10, 100, 1000];
 
-export const startup: Spec = {
+const startup: Spec = {
 	data: startupTraces(),
 	layout: {
 		legend: {

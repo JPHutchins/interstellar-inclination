@@ -1,9 +1,8 @@
-import type { APIContext } from "astro";
-import { buildFeed } from "src/utils/feed";
+import type { APIRoute } from "astro";
+import { buildFeed } from "@utils/feed";
+import { requireSite } from "@utils/site-url";
 
-export async function GET(context: APIContext): Promise<Response> {
-	const feed = await buildFeed(context.site!);
-	return new Response(feed.rss2(), {
+export const GET: APIRoute = async ({ site }) =>
+	new Response((await buildFeed(requireSite(site))).rss2(), {
 		headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
 	});
-}

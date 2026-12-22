@@ -1,38 +1,33 @@
 import { Feed } from "feed";
-import { published } from "@data/post";
-import { getPosts } from "src/utils/get-posts";
+import { publishedPosts } from "@data/posts";
+import { site } from "@data/site";
 
-const TITLE = "Crumpled Paper";
-const DESCRIPTION = "Technical writing on software, firmware, and Python by JP Hutchins.";
-const AUTHOR = "JP Hutchins";
-
-export const buildFeed = async (site: URL): Promise<Feed> => {
-	const home = site.href;
-	const posts = published(await getPosts()).filter((post) => !post.draft);
+export const buildFeed = async (home: URL): Promise<Feed> => {
+	const posts = await publishedPosts();
 
 	const feed = new Feed({
-		title: TITLE,
-		description: DESCRIPTION,
-		id: home,
-		link: home,
+		title: site.name,
+		description: `Technical writing on software, firmware, and Python by ${site.author}.`,
+		id: home.href,
+		link: home.href,
 		language: "en",
-		copyright: `© ${new Date().getFullYear()} ${AUTHOR}`,
-		updated: posts.length ? new Date(posts[0].date) : new Date(),
+		copyright: `© ${new Date().getFullYear()} ${site.author}`,
+		updated: posts[0]?.date ?? new Date(),
 		feedLinks: {
-			atom: new URL("atom.xml", site).href,
-			rss: new URL("rss.xml", site).href,
+			atom: new URL("atom.xml", home).href,
+			rss: new URL("rss.xml", home).href,
 		},
-		author: { name: AUTHOR, link: home },
+		author: { name: site.author, link: home.href },
 	});
 
 	for (const post of posts) {
-		const url = new URL(post.slug, site).href;
+		const url = new URL(post.slug, home).href;
 		feed.addItem({
 			title: post.title,
 			id: url,
 			link: url,
 			description: post.preview,
-			date: new Date(post.date),
+			date: post.date,
 			category: post.tags.map((name) => ({ name })),
 			author: [{ name: post.author }],
 		});
