@@ -200,7 +200,7 @@ Now that we've discussed some of the security risks involved in distributing a P
 
 ### Create an Account at PyPI.org
 
-Create an account at [PyPI.org](https://pypi.org/) and remember to use a strong password that is secured by a password manager and enable 2FA, as discussed [above](#4-Protecting-your-PyPI-Account).
+Create an account at [PyPI.org](https://pypi.org/) and remember to use a strong password that is secured by a password manager and enable 2FA, as discussed [above](#4-protecting-your-pypi-account).
 
 ### Add a Trusted Publisher at PyPI.org
 
