@@ -42,7 +42,7 @@ type Variant = {
 };
 
 type Construct = {
-	key: string;
+	key: ConstructKey;
 	label: string; // import/memory charts (native framing), multi-line
 	immLabel: string; // immutability charts (mutable+frozen framing)
 	depLabel: string; // dependency-import chart / table
@@ -217,7 +217,10 @@ export const CONSTRUCTS: Construct[] = [
 	},
 ];
 
-const byKey: Record<string, Construct> = Object.fromEntries(CONSTRUCTS.map((c) => [c.key, c]));
+const byKey = Object.fromEntries(CONSTRUCTS.map((c) => [c.key, c])) as Record<
+	ConstructKey,
+	Construct
+>;
 // Canonical implementation order — matches the SUTs table in the post. One list,
 // used everywhere, so chart/table ordering can't drift.
 const ORDER = [
@@ -229,8 +232,9 @@ const ORDER = [
 	"recordc",
 	"attrs",
 	"msgspec",
-];
-const order = (keys: string[]): Construct[] => keys.map((k) => byKey[k]);
+] as const;
+type ConstructKey = (typeof ORDER)[number];
+const order = (keys: readonly ConstructKey[]): Construct[] => keys.map((k) => byKey[k]);
 
 // Constructs in canonical order, for the raw-data tables (<StructData />).
 export const orderedConstructs = order(ORDER);
@@ -257,9 +261,10 @@ const ROWS: Row[] = [
 // numbers per metric; <RatioTable> normalizes each column against the `unit`
 // row. Add a metric by giving it columns + a picker — nothing here is hardcoded.
 const stripBr = (s: string) => s.replace(/<br\s*\/?>/g, " ");
+type Column = { key: string; label: string };
 const ratioTable = (
 	unit: string,
-	columns: { key: string; label: string }[],
+	columns: readonly [Column, ...Column[]],
 	pick: (v: Variant) => Record<string, number | null>,
 ) => ({
 	unit,
@@ -545,7 +550,7 @@ const hexToRgba = (hex: string, a: number) => {
 // mypyc transforms, so it is the only one drawn twice.
 type CrossSeries = { color: string; cold: [number, number]; warm: [number, number] };
 const band = (c: Construct): CrossSeries => ({
-	color: (PALETTE as Record<string, string>)[c.key],
+	color: PALETTE[c.key],
 	cold: [c.depMs.cold, c.frozen.importUs.cold],
 	warm: [c.depMs.warm, c.frozen.importUs.warm],
 });
@@ -568,10 +573,10 @@ const CROSS: Record<string, CrossSeries> = {
 };
 
 const N_POINTS = Array.from({ length: 90 }, (_, i) => 2 ** ((i / 89) * 12.4));
-const totalMs = ([fixed, marg]: readonly number[], n: number) => fixed + (n * marg) / 1000;
+const totalMs = ([fixed, marg]: readonly [number, number], n: number) => fixed + (n * marg) / 1000;
 
 const startupTraces = () =>
-	Object.entries(CROSS).flatMap(([name, m]) => {
+	Object.entries(CROSS).flatMap(([name, m]): Record<string, unknown>[] => {
 		const lower = N_POINTS.map((n) => totalMs(m.warm, n));
 		// compiled constructs have no cold/warm spread → draw a single solid line
 		if (m.cold[0] === m.warm[0] && m.cold[1] === m.warm[1]) {

@@ -1,15 +1,13 @@
 {
+	"extends": "astro/tsconfigs/strictest",
+	"include": [".astro/types.d.ts", "astro.config.ts", "eslint.config.ts", "src", "tests"],
 	"compilerOptions": {
-		"moduleResolution": "node",
-		"module": "ES2022",
-		"target": "es2022",
-		"resolveJsonModule": true,
-		"types": ["vite/client"],
-		"baseUrl": ".",
+		"types": ["node", "astro/client"],
 		"paths": {
-			"@components/*": ["src/components/*.astro"],
-			"@layouts/*": ["src/components/layouts/*.astro"],
-			"@data/*": ["src/data/*.ts"]
+			"@components/*": ["./src/components/*.astro"],
+			"@layouts/*": ["./src/components/layouts/*.astro"],
+			"@data/*": ["./src/data/*.ts"],
+			"@utils/*": ["./src/utils/*.ts"]
 		}
 	}
 }

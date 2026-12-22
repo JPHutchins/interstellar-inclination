@@ -1,0 +1,53 @@
+---
+import type { Post } from "@data/posts";
+import PostMeta from "@components/blog/PostMeta";
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const { icon = "/crumpledpaper_100x100.png" } = post;
+---
+
+<div class="article-title">
+	{
+		post.emoji ? (
+			<span class="article-emoji">{post.emoji}</span>
+		) : (
+			<img src={icon} alt="Article icon" class="article-icon" />
+		)
+	}
+	<h2><a class="u-url p-name" href={`/${post.slug}`}>{post.title}</a></h2>
+</div>
+<PostMeta post={post} />
+<p class="p-summary">{post.preview}</p>
+
+<style>
+	h2 {
+		margin: 0;
+		font-size: 1.125em;
+	}
+
+	p {
+		margin-top: 0.75rem;
+	}
+
+	.article-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin-top: 1em;
+	}
+	.article-icon {
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+	}
+	.article-emoji {
+		font-size: 1.5rem;
+		margin-right: 0.1em;
+		vertical-align: middle;
+		line-height: 1;
+	}
+</style>

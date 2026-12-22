@@ -1,4 +1,5 @@
 import rawCache from "../data/webmentions.json";
+import { normalizeUrl } from "@utils/normalize-url";
 
 export type WebmentionAuthor = {
 	readonly name?: string;
@@ -41,21 +42,6 @@ export type PostResponses = {
 const allWebmentions: readonly WebmentionEntry[] = ((
 	rawCache as { webmentions?: readonly unknown[] }
 ).webmentions ?? []) as readonly WebmentionEntry[];
-
-const normalizeUrl = (raw: string): string => {
-	try {
-		const u = new URL(raw);
-		u.protocol = "https:";
-		u.hostname = u.hostname.replace(/^www\./, "").toLowerCase();
-		u.hash = "";
-		u.search = "";
-		if (u.port === "80" || u.port === "443") u.port = "";
-		u.pathname = u.pathname.replace(/\/+$/, "") || "/";
-		return u.toString();
-	} catch {
-		return raw;
-	}
-};
 
 const receivedTime = (entry: WebmentionEntry): number =>
 	globalThis.Date.parse(entry["wm-received"] ?? entry.published ?? "") || 0;

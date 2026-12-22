@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
@@ -9,11 +8,11 @@ import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import remarkDirective from "remark-directive";
-import rehypeAside from "./src/utils/rehype-aside.ts";
-import rehypeTocWrap from "./src/utils/rehype-toc-wrap.ts";
-import rehypeTableWrap from "./src/utils/rehype-table-wrap.ts";
 import sitemap from "@astrojs/sitemap";
-import { mermaid } from "./src/plugins/mermaid";
+import { rehypeCallouts } from "./src/plugins/rehype-callouts.ts";
+import { rehypeTableWrap } from "./src/plugins/rehype-table-wrap.ts";
+import { rehypeTocWrap } from "./src/plugins/rehype-toc-wrap.ts";
+import { remarkMermaid } from "./src/plugins/remark-mermaid.ts";
 import { remarkAnnotatedCode } from "./src/plugins/remark-annotated-code.ts";
 import { remarkLiteralDirectives } from "./src/plugins/remark-literal-directives.ts";
 import { remarkTabbedCode } from "./src/plugins/remark-tabbed-code.ts";
@@ -30,7 +29,7 @@ export default defineConfig({
 		mdx({ extendMarkdownConfig: true, syntaxHighlight: "shiki" }),
 		sitemap({
 			filter: (page) =>
-				page.search("draft-") === -1 &&
+				!page.includes("/draft-") &&
 				!page.endsWith("/rss.xml") &&
 				!page.endsWith("/atom.xml"),
 		}),
@@ -38,7 +37,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			remarkPlugins: [
-				mermaid,
+				remarkMermaid,
 				remarkGfm,
 				remarkDirective,
 				remarkTabbedCode,
@@ -47,9 +46,8 @@ export default defineConfig({
 				remarkMath,
 				[remarkToc, { heading: "Table of Contents", maxDepth: 3 }],
 			],
-			gfm: true,
 			rehypePlugins: [
-				rehypeAside,
+				rehypeCallouts,
 				rehypeKatex,
 				rehypeSlug,
 				[

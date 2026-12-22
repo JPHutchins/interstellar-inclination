@@ -7,10 +7,10 @@ import {
 	responseLink,
 	publishedAt,
 	fediverseThreadFor,
-} from "src/utils/webmentions";
-import Date from "@components/utilities/Date";
-import { sanitizeWebmentionHtml } from "src/utils/sanitize-webmention";
-import { blueskyUrlFor } from "src/utils/bluesky-links";
+} from "@utils/webmentions";
+import DateTime from "@components/utilities/DateTime";
+import { sanitizeWebmentionHtml } from "@utils/sanitize-webmention";
+import { blueskyUrlFor } from "@utils/bluesky-links";
 import { commentsConfig } from "@data/comments-config";
 
 interface Props {
@@ -25,14 +25,7 @@ const fediverseThread = fediverseThreadFor(postUrl);
 const fallbackAvatar = "/crumpledpaper_100x100.png";
 const reactions = [...reposts, ...likes];
 
-const hostOf = (url?: string): string => {
-	if (!url) return "";
-	try {
-		return new URL(url).hostname;
-	} catch {
-		return "";
-	}
-};
+const hostOf = (url: string): string => URL.parse(url)?.hostname ?? "";
 ---
 
 <section class="webmentions" aria-label="Responses from the fediverse and Bluesky">
@@ -104,7 +97,7 @@ const hostOf = (url?: string): string => {
 									{link || posted ? (
 										<span class="webmention-meta">
 											{posted ? (
-												<Date date={posted} time class="webmention-time" />
+												<DateTime date={posted} time class="webmention-time" />
 											) : null}
 											{link ? (
 												<a
