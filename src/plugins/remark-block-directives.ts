@@ -19,4 +19,8 @@ export const remarkRejectUnknownDirectives = () => (tree: Root, file: VFile) => 
 		if ("name" in node && node.data?.hName === undefined)
 			file.fail(`Unknown directive "${node.name}"`, node);
 	});
+	visit(tree, "text", (node) => {
+		const malformed = /^:::.*/m.exec(node.value)?.[0];
+		if (malformed !== undefined) file.fail(`Malformed directive "${malformed}"`, node);
+	});
 };

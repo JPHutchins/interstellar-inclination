@@ -100,6 +100,11 @@ suite("directives", () => {
 	test("a misspelled block directive fails the build", async () => {
 		await assert.rejects(render(":::tabbed-cod", ":::"), /Unknown directive "tabbed-cod"/);
 	});
+
+	for (const fence of [":::drop-cap:", "::: drop-cap", ":::"])
+		test(`"${fence}" in prose fails the build`, async () => {
+			await assert.rejects(render("Before", fence, "After"), /Malformed directive ":::/);
+		});
 });
 
 suite("wrappers", () => {
