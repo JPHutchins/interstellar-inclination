@@ -1,0 +1,129 @@
+@use "mixins" as *;
+
+$asides:
+	"note" "info" #007acc,
+	"tip" "lightbulb" #22c55e,
+	"important" "flag" #9333ea,
+	"warning" "warning" #d97706,
+	"caution" "dangerous" #b91c1c;
+
+.content,
+.responses {
+	.aside,
+	.quote {
+		padding: 1em 1em 1em 2em;
+		margin: 1em 0;
+
+		p:last-child {
+			margin: 0;
+		}
+	}
+
+	.aside {
+		@include callout-box(#888);
+	}
+
+	.quote {
+		@include callout-box(#bca9bd);
+		position: relative;
+
+		cite {
+			display: block;
+			margin-top: 0.5em;
+			font-size: 0.875em;
+			text-align: right;
+
+			&::before {
+				content: "— ";
+			}
+		}
+
+		img {
+			display: block;
+			margin-left: auto;
+			margin-right: auto;
+		}
+	}
+
+	.quote.marked > p:first-child::before {
+		content: "“" / "";
+		float: left;
+		height: 4rem;
+		margin: -0.4em 0.2em -0.3em -0.2em;
+		font-family: var(--font-quote);
+		font-size: 5rem;
+		line-height: 1;
+		opacity: 0.6;
+	}
+
+	.pull-quote {
+		margin: 1.5rem 0;
+		padding: 0.25rem 0 0.25rem 1rem;
+		border-left: 2px solid currentcolor;
+		font-family: var(--font-quote);
+		font-size: 1.4rem;
+		font-style: italic;
+		line-height: 1.35;
+
+		p:last-child {
+			margin: 0;
+		}
+	}
+
+	.aside::before,
+	.aside-title::before {
+		font-family: "Material Symbols Outlined";
+		font-weight: normal;
+		font-variation-settings:
+			"FILL" 0,
+			"wght" 400,
+			"GRAD" 0,
+			"opsz" 24;
+		font-size: 1.25em;
+		display: block;
+		margin-bottom: 0.5em;
+	}
+
+	// When a title is present, the icon rides on the title line instead
+	.aside:has(.aside-title)::before {
+		display: none;
+	}
+
+	.aside-title {
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+		font-weight: 600;
+		margin: 0 0 0.5em;
+
+		&::before {
+			margin-bottom: 0;
+		}
+	}
+
+	@each $kind, $icon, $accent in $asides {
+		.aside.#{$kind} {
+			border-color: $accent;
+
+			&::before,
+			.aside-title::before {
+				content: $icon;
+				color: $accent;
+			}
+		}
+	}
+}
+
+.toc {
+	padding: 0.5em 0 0.5em 1em;
+	font-size: 0.9em;
+	@include callout-box(#888);
+
+	h2 {
+		margin-top: 0;
+	}
+
+	ul {
+		margin-bottom: 0;
+	}
+}

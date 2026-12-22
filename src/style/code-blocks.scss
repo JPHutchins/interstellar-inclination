@@ -1,0 +1,76 @@
+@use "mixins" as *;
+
+.tabbed-code-container,
+.annotated-code {
+	margin-top: 22px;
+	margin-bottom: 22px;
+	border: 2px solid var(--background-color-aside);
+	border-left-color: black;
+	overflow: hidden;
+	@include full-width-on-mobile;
+
+	.astro-code {
+		margin: 0;
+	}
+}
+
+.tab-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	overflow: hidden;
+	background: var(--background-color-aside);
+	border-bottom: 1px solid #555;
+}
+
+.tab-button {
+	flex-shrink: 0;
+	padding: 8px 16px;
+	border: none;
+	border-right: 1px solid #555;
+	background: var(--background-color-aside);
+	color: var(--text-color-alt);
+	cursor: pointer;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+
+	&:hover,
+	&.active {
+		background: var(--background-color-alt);
+		color: var(--text-color);
+	}
+
+	&:last-child {
+		border-right: none;
+	}
+}
+
+.tab-pane:not(.active) {
+	display: none;
+}
+
+.annotated-code {
+	background-color: var(--background-color-aside);
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+
+	@include mobile {
+		font-size: 0.75rem;
+	}
+
+	.tabbed-code-container & {
+		margin: 0;
+		border: none;
+	}
+}
+
+.code-header,
+.code-footer {
+	padding: 0.5rem 0.75rem;
+}
+
+.panel-annotated .code-header {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	font-style: italic;
+	letter-spacing: 0.02em;
+}

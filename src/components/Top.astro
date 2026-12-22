@@ -10,12 +10,6 @@ import DarkModeToggle from "@components/DarkModeToggle";
 	</div>
 </header>
 
-<script>
-	document.querySelector(".hamburger")?.addEventListener("click", () => {
-		document.querySelector(".nav-links")?.classList.toggle("expanded");
-	});
-</script>
-
 <style>
 	.top {
 		background-color: var(--turquoise);
@@ -33,7 +27,7 @@ import DarkModeToggle from "@components/DarkModeToggle";
 	}
 
 	a {
-		font-family: "Fira Code", monospace;
+		font-family: var(--font-mono);
 		font-size: 1.4rem;
 		font-weight: bold;
 		line-height: 1;

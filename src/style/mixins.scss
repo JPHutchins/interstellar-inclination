@@ -1,0 +1,50 @@
+$mobile-max-width: 1024px;
+$mobile-gutter: 0.75rem;
+
+@mixin mobile {
+	@media (max-width: $mobile-max-width) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media (min-width: ($mobile-max-width + 1px)) {
+		@content;
+	}
+}
+
+@mixin full-width-on-mobile {
+	@include mobile {
+		margin-left: -$mobile-gutter;
+		margin-right: -$mobile-gutter;
+	}
+}
+
+@mixin callout-box($accent) {
+	background-color: var(--background-color-aside);
+	border-left: 2px solid $accent;
+	@include full-width-on-mobile;
+	@include mobile {
+		padding-left: $mobile-gutter;
+		padding-right: $mobile-gutter;
+	}
+}
+
+// Shared "pill" shape for tag chips (Tags.astro) and filter buttons (TagFilter.astro).
+@mixin pill {
+	line-height: 1;
+	border-radius: 999px;
+	border: 1px solid var(--text-color-link);
+	color: var(--text-color-link);
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+	font-size: 0.8rem;
+	font-family: var(--font-sans);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--text-color-link);
+		color: var(--background-color);
+	}
+}

@@ -1,0 +1,35 @@
+@use "mixins" as *;
+
+.post-header {
+	margin-bottom: 40px;
+	width: 100%;
+
+	h1 {
+		line-height: 1.25;
+	}
+}
+
+.post-title {
+	@include mobile {
+		font-size: 1.5em;
+	}
+}
+
+.post-date {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 0.4rem;
+	margin-top: 0.5rem;
+	font-size: 1rem;
+	font-family: var(--font-sans);
+}
+
+.meta-sep {
+	margin: 0 0.4rem;
+	opacity: 0.6;
+}
+
+.post-list .post-preview:last-child hr {
+	display: none;
+}

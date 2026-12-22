@@ -25,20 +25,12 @@ const { tags } = Astro.props;
 }
 
 <style lang="scss">
-	@use "../../style/pill" as *;
+	@use "../../style/mixins" as *;
 
 	.tag-filter-details {
 		font-size: 0.9rem;
-		font-family:
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			Segoe UI,
-			Roboto,
-			Helvetica Neue,
-			Arial,
-			Noto Sans,
-			sans-serif;
+		font-family: var(--font-sans);
+
 		summary {
 			cursor: pointer;
 			margin-bottom: 0.5rem;
