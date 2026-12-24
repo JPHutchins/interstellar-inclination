@@ -1,18 +1,18 @@
 ---
-title: "My CLAUDE.md Fights LLM Doc-slop"
+title: "CLAUDE.md Fights LLM Doc-slop"
 author: JP Hutchins
-date: 2026-12-22
+date: 2026-12-23
 tags: [rant, llm, "Claude Code", agent, harness, ai, prose]
 preview: "I've had success in limiting the amount of prose that agents add to repositories by giving them alternative places to dump context."
 ---
 
 :::drop-cap
-I began writing a rant about the creeping effects of LLM-written prose in early August of 2026. By then, I had already been using an earlier version of the CLAUDE.md discussed here for a few months, and I was quite happy with the state of my agentic workflows and the quality of the code being produced. The catalyst for publishing my ideas on the subject came as I took over an unstaffed project for one of my company's clients. This project had LLM-generated specification documents (from `/plan` or [grilling](https://www.aihero.dev/skills-grilling), techniques that I support) scattered across our client's ticketing and documentation systems, and committed to the repository as what can best be described as a "vibe-coded" python implementation. The requirements and design were fragmented and duplicated in four places: the ticket, the published documentation, the specification documents committed to the repository, and the implementation itself. Appalled, I realized that this was a logical, but not inevitable, progression in agentic workflows, hastened by programmers' adoption of spec-driven development. But how could I be responsible for these disparate tomes of dense, insufferable, claudish, prose? How could I have confidence that the program, written as the ineloquent slop that the "stop looking at the code" crowd craves, met the requirements? Did the architecture -- _was there a design?_ -- provide a firm foundation for the deliverable milestones?
+I began writing a rant about the creeping effects of LLM-written prose in early August of 2026. By then, I had already been using an earlier version of the CLAUDE.md discussed here for a few months, and I was quite happy with the state of my agentic workflows and the quality of the code being produced. The catalyst for publishing my ideas on the subject came as I took over an unstaffed project for one of my company's clients. This project had LLM-generated specification documents (from `/plan` or [grilling](https://www.aihero.dev/skills-grilling), techniques that I support) scattered across our client's ticketing and documentation systems, and committed to the repository in what can best be described as a "vibe-coded" python implementation. The requirements and design were fragmented and duplicated in four places: the ticket, the published documentation, the specification documents committed to the repository, and the implementation itself. Appalled, I realized that this was a logical, but not inevitable, progression in agentic workflows; perhaps it was hastened by programmers' adoption of spec-driven development. But how could I be responsible for these disparate tomes of dense, insufferable, claudish prose? How could I have confidence that the program, written as the ineloquent slop that the "stop looking at the code" crowd craves, met the requirements? Did the architecture -- _was there a design?_ -- provide a firm foundation for the deliverable milestones?
 :::
 
-At the time, I felt that the rot caused by excess LLM-written prose contaminating software was urgent, so I began writing about it. Over weeks, I began to see that what had started as a rant was revealing a nuanced thesis that deserved support from a much longer paper. Which, in turn, brought the need for more research, reading, citations, and editing. And, so it goes: that paper, a manifesto against specifications, documentation, and code comments, remains in draft. But, it's long past time to share the approach that has been working(-ish) for me this past year. This time, properly as a _rant_.
+At the time, I felt that the rot caused by bloated LLM-written prose's contamination of software was urgent, so I began writing about it. Over weeks, I began to see that what had started as a rant was revealing a nuanced thesis that deserved support from a much longer paper. Which, in turn, brought the need for more research, reading, citations, and editing. And, so it goes: that paper, a manifesto against specifications, documentation, and code comments, remains in draft. But, it's long past time to share the approach that has been working(-ish) for me this past year. This time, properly as a _rant_.
 
-The aforementioned paper will illuminate the dangers of prose and present my "Sampling Theory of Prose", but first, until that paper is published, you must accept (or at least tolerate) the following statements as axiomatic:
+The aforementioned paper will illuminate the dangers of prose and present my "Sampling Theory of Prose", but for now, until that paper is published (I'll update this post when it is), you must accept (or at least tolerate) the following statements as axiomatic:
 
 
 <style>
@@ -27,8 +27,8 @@ The aforementioned paper will illuminate the dangers of prose and present my "Sa
 <div id="llm-axioms">
 
 1. LLMs cannot know,[^1] understand,[^2] or _prove_[^3] anything.
-2. The limitations imposed by 1. are mitigated by agent harnesses;[^4] their ability to execute deterministic experiments -- tests, analysis, proofs[^5] -- enables LLMs to make repeatable and traceable "decisions".[^6]
-3. Prose is uncheckable[^7] by 2. and therefore its use in a repository[^8] should be limited,[^9] and subject to the engineer's discretion, authoring, and approval.[^10]
+2. The limitations imposed by **1.** are mitigated by agent harnesses;[^4] their ability to execute deterministic experiments such as tests, analysis, and proofs[^5], enables LLMs to make repeatable and traceable "decisions".[^6]
+3. Prose is uncheckable[^7] by **2.** and therefore its use in a repository[^8] should be limited,[^9] and subject to the engineer's discretion, authoring, and approval.[^10]
 
 </div>
 
@@ -52,16 +52,22 @@ The aforementioned paper will illuminate the dangers of prose and present my "Sa
 
 [^10]: ["LLVM AI Tool Use Policy"](https://llvm.org/docs/AIToolPolicy.html). llvm.org. Retrieved 2026-12-22. "Contributors must read and review all AI-generated code or text before they ask other project members to review it. The contributor is always the author and is fully accountable for their contributions."
 
-I already opposed code comments and over-documentation before the introduction of generative AI to software development. LLMs simply lowered the cost of mixing prose with your code to near-zero. Consider: code comments and documentation are commonly taught as a "best practice", yet, in practice, they are often low priority[^11], due to limited engineering labor and businesses not especially caring how your CS prof might have graded your PR. Further, experienced programmers have been bitten by reading documentation or code comments that are _wrong and wasted time_, and it may even become company culture that prose should be limited. Not because of a concern that the prose may be wrong when it's written, but because nothing, other than code review and discretion (more labor), is available to check that the prose has been _maintained_.
+I already opposed code comments and over-documentation before the introduction of generative AI. LLMs simply lowered the cost of mixing prose with your code to near-zero. Consider: code comments and documentation are commonly taught as a "best practice", yet, in practice, that task is often deprioritized[^11] because engineering labor is scarce and businesses don't especially care how your CS prof would have graded your PR. Further, experienced programmers have been bitten by reading documentation or code comments that are _wrong and wasted time_, and it may even become company culture that prose should be limited. Not because of a concern that the prose may be wrong when it's written, but because nothing -- other than code review and discretion (more labor) -- is available to check that the prose has been _maintained_.
 
 [^11]: ["Open Source Survey"](https://opensourcesurvey.org/2017/), GitHub, 2017. opensourcesurvey.org. Retrieved 2026-12-22. "Incomplete or outdated documentation is a pervasive problem, observed by 93% of respondents, yet 60% of contributors say they rarely or never contribute to documentation."
+
+> [!NOTE] The Sampling Theory of Prose
+> 
+> Like a discrete sample of a continuous signal, prose corresponding to code is only representative of the code at that singular point in revision history. Git commit messages[^18] provide the perfect means of attaching prose to that discrete moment instead of blurring it across history.
+
+You might wonder where the specification, comments, and documentation go? They go to the abstraction layers provided by the programming language and the design patterns available to all; ignorance of which leads to what the Linux style guide calls "badly written code". 
 
 > [!QUOTE]
 > NEVER try to explain HOW your code works in a comment: it's much better to write the code so that the working is obvious, and it's a waste of time to explain badly written code.
 >
 > <cite>[Linux kernel coding style](https://www.kernel.org/doc/html/latest/process/coding-style.html), kernel.org</cite>
 
-You might wonder where the specification, comments, and documentation go? They go to the abstraction layers provided by the programming language and the design patterns available to all; ignorance of which leads to what the Linux style guide calls "badly written code". The specification [IS the code](https://web.archive.org/web/20260521130335/https://www.commitstrip.com/en/2016/08/25/a-very-comprehensive-and-precise-spec/), comments are not necessary because the code is expressive, and internal documentation is less valuable than the contracts that the type (or even effect-) system[^12] can express.[^13] I consider losses of clarity a combined defect of **1.** my limited capabilities as a programmer, **2.** flaws of the programming language, and **3.** the eternal, but beautiful, wait for new programming language principles. Point **3.** is quite important; it acknowledges that our programming languages are at all moments worse than they will ever be. That acceptance is what creates the path for prose to record the reasoning that cannot _yet_ be expressed by the language itself. For example, I think threads are a bad abstraction[^14] for a bad, lazy design,[^15] but I use them because it's what I've got, and you better believe that if I'm using them in an unsafe language, some prose is necessary[^16] to explain "why this mutex is needed", or "why this one is _not_".
+The specification [IS the code](https://web.archive.org/web/20260521130335/https://www.commitstrip.com/en/2016/08/25/a-very-comprehensive-and-precise-spec/), comments are not necessary because the code is expressive, and internal documentation is less valuable than the contracts that the type (or even effect-) system[^12] can express because those types are verified deterministically.[^13] I consider losses of clarity a combined defect of **1.** my limited capabilities as a programmer, **2.** flaws of the programming language, and **3.** the eternal, but beautiful, wait for new programming language principles. Point **3.** is quite important; it acknowledges that our programming languages are at all moments worse than they will ever be. The gap between what we can _design_ and what we can _code_ is what justifies the use of prose to record the reasoning or proof that cannot _yet_ be expressed by the language itself. For example, I think threads are a bad abstraction[^14] for a bad, lazy design,[^15] but I use them anyway because it's what I've got, and _if I'm using them in an unsafe language_, some prose is necessary[^16] to explain "why this mutex is needed", or "why this one is _not_".
 
 [^12]: ["An empirical study on the impact of static typing on software maintainability"](https://doi.org/10.1007/s10664-013-9289-1), Stefan Hanenberg et al., 2014. Empirical Software Engineering. Retrieved 2026-12-22. "This paper describes an experiment that tests whether static type systems improve the maintainability of software systems, in terms of understanding undocumented code, fixing type errors, and fixing semantic errors. The results show rigorous empirical evidence that static types are indeed beneficial to these activities, except when fixing semantic errors."
 
@@ -73,19 +79,17 @@ You might wonder where the specification, comments, and documentation go? They g
 
 [^16]: With `--strict`, the Linux kernel's patch checker flags mutex definitions that have no comment: [`checkpatch.pl`](https://github.com/torvalds/linux/blob/453cf5ed1430f5943f319719d9e0136dddd0f75a/scripts/checkpatch.pl#L6767-L6773). github.com/torvalds/linux. Retrieved 2026-12-22. "$1 definition without comment"
 
-If you cannot understand the program without prose, it's because of poor code quality, your own shortcomings, or the constraints of the programming language.
+If you cannot understand the program without prose, it's because of poor code quality, your own shortcomings, or the constraints of the programming language itself.
 
-Analogous to your ability to design and understand a program, LLMs are able to interpret the program from nothing but the code.[^17]
+Fortunately, analogous to your ability to design and understand a program, LLMs are also able to interpret the program from the code alone.[^17]
 
 [^17]: ["Testing the Effect of Code Documentation on Large Language Model Code Understanding"](https://aclanthology.org/2024.findings-naacl.66/), William Macke and Michael Doyle, 2024. aclanthology.org. Retrieved 2026-12-22. "We show that providing an LLM with 'incorrect' documentation can greatly hinder code understanding, while incomplete or missing documentation does not seem to significantly affect an LLM's ability to understand code."
 
-> [!NOTE] The Sampling Theory of Prose
-> 
-> Like a discrete sample of a continuous signal, prose corresponding to code is only representative of the code at that singular point in revision history. Git commit messages[^18] provide the perfect means of attaching prose to that discrete moment instead of blurring it across history.
+
 
 [^18]: ["Submitting patches: the essential guide to getting your code into the kernel"](https://www.kernel.org/doc/html/latest/process/submitting-patches.html). kernel.org. Retrieved 2026-12-22. "The text should be written in such detail so that when read weeks, months or even years later, it can give the reader the needed details to grasp the reasoning for why the patch was created."
 
-Finally, here is the excerpt from my otherwise brief CLAUDE.md. It acknowledges the necessity of prose as context for humans and LLMs and introduces the concept of "human readers" and "LLM readers", illustrating how the LLM should write for each. Committed prose is strongly discouraged, and alternative context storage locations are provided.
+Here are the anti-LLM-doc-slop excerpts from my otherwise brief CLAUDE.md. It acknowledges the necessity of prose as context for humans and LLMs and introduces the concept of "human readers" and "LLM readers", illustrating how the LLM should write for each. Committed prose is strongly discouraged, and alternative context storage locations are provided. In the future, I may add a clause prohibiting agents from writing anything in user-facing prose docs like README.md, not because what it writes is _wrong_, but because it's _unreadable rubbish_, and that's worse.
 
 > Ellipsis (...) is used to indicate that content unrelated to this post was cut.[^19] The item about `/code-review --include-nits` is essential because otherwise your `/code-review` passes may not raise violations.
 
@@ -214,9 +218,7 @@ It's far from perfect, but I have been happy that this has restrained the LLM's 
 
 <dinkus></dinkus>
 
-So, what came of the project that first motivated me to write on this subject? I dropped the existing specifications and code but kept the original deliverables as the canonical requirements. From those, I rewrote the broadest architectural specifications using [grilling](https://www.aihero.dev/skills-grilling). Those design specifications were made durable in Linear (any ticketing system would work), and its host issue became the parent of a tree of sub-issues. In turn, each sub-issue was grilled and updated with its own, much more precise, specification. Hosting on Linear allowed humans and LLMs alike to audit decision history and to keep track of overall project status. Durable specifications available to the entire organization made handoffs to other engineer's agents seamless and lowered the risk of missing context that an LLM is likely to "guess at".
-
-That software suite keeps adapting to new features and is now deployed in continuous integration where it orchestrates hardware-in-the-loop (HIL) testing across hardware and firmware version permutations of a group of interconnected consumer products.
+So, what came of the project that first motivated me to write on this subject? I dropped the existing specifications and code but kept the original deliverables as the canonical requirements. From those, I rewrote the broadest architectural specifications using [grilling](https://www.aihero.dev/skills-grilling). Those design specifications were made durable in Linear (any ticketing system would work), and its host issue became the root of a tree of sub-issues. In turn, each sub-issue was grilled and updated with its own, much more precise, specification. Hosting on Linear allowed humans and LLMs alike to audit decision history and to keep track of overall project status. Durable specifications available to the entire organization made handoffs to other engineers and their agents seamless, and lowered the risk of missing context that an LLM is likely to "guess at". The initial project phase was completed and the software continues to adapt to new requirements. It is now deployed in continuous integration where it orchestrates hardware-in-the-loop (HIL) testing across hardware and firmware version permutations of a group of interconnected consumer products.
 
 > [!WARNING] LLM Disclosure
 > 
