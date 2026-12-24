@@ -3,7 +3,7 @@ title: "CLAUDE.md Fights LLM Doc-slop"
 author: JP Hutchins
 date: 2026-12-23
 tags: [rant, llm, "Claude Code", agent, harness, ai, prose]
-preview: "I've had success in limiting the amount of prose that agents add to repositories by giving them alternative places to dump context."
+preview: "I've had success in limiting the amount of prose that agents add to repositories by giving them alternative places to store context."
 ---
 
 :::drop-cap
